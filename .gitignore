@@ -1,0 +1,5 @@
+# mac junk file
+.DS_Store
+
+# vscode settings/preferences folder
+.vscode
