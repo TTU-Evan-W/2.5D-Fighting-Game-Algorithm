@@ -24,7 +24,7 @@ jobs:
       - name: Build binary
         run: |
           cd code_examples/get_windows_pid
-          x86_64-w64-mingw32-gcc -Wall get_pid.cpp -o get_pid.exe
+          x86_64-w64-mingw32-g++ -Wall get_pid.cpp -o get_pid.exe
 
   build_gui_string_list:
     runs-on: ubuntu-latest
@@ -41,4 +41,4 @@ jobs:
       - name: Build binary
         run: |
           cd code_examples/gui_string_list
-          x86_64-w64-mingw32-gcc -Wall gui_list.cpp -o gui_list.exe
+          x86_64-w64-mingw32-g++ -Wall gui_list.cpp -o gui_list.exe
