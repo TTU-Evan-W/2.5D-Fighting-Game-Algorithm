@@ -1,0 +1,44 @@
+# .github/workflows/linux-action.yml
+name: Test Compile Code Examples
+
+# Controls when the workflow will run
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
+jobs:
+  build_get_windows_pid:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Install apt dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential mingw-w64
+
+      - name: Build binary
+        run: |
+          cd get_windows_pid
+          x86_64-w64-mingw32-gcc -Wall get_pid.cpp -o get_pid.exe
+
+
+  build_gui_string_list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+        
+      - name: Install apt dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential mingw-w64
+
+      - name: Build binary
+        run: |
+          cd gui_string_list
+          x86_64-w64-mingw32-gcc -Wall gui_list.cpp -o gui_list.exe
