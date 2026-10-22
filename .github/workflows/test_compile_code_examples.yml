@@ -16,9 +16,6 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      - name: test ls command
-        run: |
-          ls -a
       - name: Install apt dependencies
         run: |
           sudo apt-get update
@@ -26,5 +23,22 @@ jobs:
 
       - name: Build binary
         run: |
-          cd CSC2400-FinalProject/get_windows_pid
+          cd code_examples/get_windows_pid
           x86_64-w64-mingw32-gcc -Wall get_pid.cpp -o get_pid.exe
+
+  build_gui_string_list:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+        
+      - name: Install apt dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64
+
+      - name: Build binary
+        run: |
+          cd code_examples/gui_string_list
+          x86_64-w64-mingw32-gcc -Wall gui_list.cpp -o gui_list.exe
