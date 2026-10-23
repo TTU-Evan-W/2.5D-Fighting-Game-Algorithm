@@ -3,6 +3,9 @@
 #include <vector>
 #include <string>
 
+#define WIN32_LEAN_AND_MEAN
+#define NOMINAX
+
 // Callback function executed for every top-level window found
 BOOL CALLBACK EnumWindowsProc(HWND hwnd, LPARAM lParam) {
     // Filter 1: Skip windows that are hidden or invisible
@@ -50,3 +53,4 @@ int main() {
 
     return 0;
 }
+
