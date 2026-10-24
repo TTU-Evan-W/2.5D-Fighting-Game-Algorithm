@@ -1,0 +1,37 @@
+{
+  "environments": [
+    {
+      "PYTHON_39_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python39\\include",
+      "PYTHON_310_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python310\\include",
+      "PYTHON_311_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python311\\include",
+      "PYTHON_312_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python312\\include",
+      "PYTHON_313_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python313\\include"
+    }
+  ],
+  "configurations": [
+    {
+      "inheritEnvironments": [
+        "msvc_x64"
+      ],
+      "name": "x64-Release",
+      "includePath": [
+        "${env.INCLUDE}",
+        "${workspaceRoot}\\**",
+        // "${workspaceRoot}\\..\\additional_cpp_libraries\\pybind11-3.1.0\\include\\", // Not needed because of the below marker
+        "${workspaceRoot}\\..\\additional_cpp_libraries\\**",
+        "${env.PYTHON_39_INC}",
+        "${env.PYTHON_310_INC}",
+        "${env.PYTHON_311_INC}",
+        "${env.PYTHON_312_INC}",
+        "${env.PYTHON_313_INC}"
+      ],
+      "defines": [
+        "WIN32",
+        "NDEBUG",
+        "UNICODE",
+        "_UNICODE"
+      ],
+      "intelliSenseMode": "windows-msvc-x64"
+    }
+  ]
+}

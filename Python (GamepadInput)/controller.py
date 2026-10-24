@@ -1,9 +1,9 @@
 import vgamepad as vg
 
 if 'gamepad' not in globals():
-    gamepad = vg.VDS4Gamepad
+    gamepad = vg.VDS4Gamepad()
 
-buttons = {
+buttons = [
     vg.DS4_BUTTONS.DS4_BUTTON_CROSS,            # 0
     vg.DS4_BUTTONS.DS4_BUTTON_SQUARE,           # 1
     vg.DS4_BUTTONS.DS4_BUTTON_TRIANGLE,         # 2
@@ -16,24 +16,24 @@ buttons = {
     vg.DS4_BUTTONS.DS4_BUTTON_THUMB_RIGHT,      # 9
     vg.DS4_BUTTONS.DS4_BUTTON_OPTIONS,          # 10
     vg.DS4_BUTTONS.DS4_BUTTON_SHARE,            # 11
-}
+]
 
-special_buttons = {
+special_buttons = [
     vg.DS4_SPECIAL_BUTTONS.DS4_SPECIAL_BUTTON_TOUCHPAD, # 0
     vg.DS4_SPECIAL_BUTTONS.DS4_SPECIAL_BUTTON_PS,       # 1
-}
+]
 
-DPAD_directions = {
-    vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NORTH,       # 0
-    vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_EAST,        # 1
-    vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NONE,        # 2
+DPAD_directions = [
+    vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NONE,        # 0
+    vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NORTH,       # 1
+    vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_EAST,        # 2
     vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_WEST,        # 3
     vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTH,       # 4
     vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NORTHEAST,   # 5
     vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_NORTHWEST,   # 6
     vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTHEAST,   # 7
     vg.DS4_DPAD_DIRECTIONS.DS4_BUTTON_DPAD_SOUTHWEST,   # 8
-}
+]
 
 
 def get_buttons():
@@ -55,7 +55,7 @@ def press_special(s):
     gamepad.press_special_button(special_button=s)
 
 def release_special(s):
-    gamepad.press_special_button(special_button=s)
+    gamepad.release_special_button(special_button=s)
 
 def dpad(d):
     gamepad.directional_pad(direction=d)
