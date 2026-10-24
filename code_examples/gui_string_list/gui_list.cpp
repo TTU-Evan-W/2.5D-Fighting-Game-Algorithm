@@ -1,6 +1,8 @@
-
 #include <windows.h>
 #include <string>
+
+#define WIN32_LEAN_AND_MEAN
+#define NOMINAX
 
 #define ID_LISTBOX  1001
 #define ID_SELECT   1002
@@ -160,3 +162,4 @@ int WINAPI WinMain(
 
     return (int)msg.wParam;
 }
+
