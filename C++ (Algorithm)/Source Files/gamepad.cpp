@@ -16,7 +16,7 @@ Gamepad::Gamepad(const char* pyScriptPath)
 		// Get the path for the script and add it 
 		// (in case we use subdirectories)
 		py::module_ sys = py::module_::import("sys");
-
+		
 		sys.attr("path").attr("append")(pyScriptPath);
 
 		gamepad = py::module_::import("controller");

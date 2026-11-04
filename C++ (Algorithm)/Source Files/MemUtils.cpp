@@ -7,21 +7,10 @@
  */
 #include "MemUtils.h"
 
-// If we ever decide to write memory (DWORD writeAccess = PROCESS_VM_WRITE + PROCESS_VM_OPERATION;)
-#define writeAccess PROCESS_VM_WRITE + PROCESS_VM_OPERATION
 
 
-#pragma region Pointers Injustice
-#define INJ_P2 {0x04346970, 0x108, 0x1420, 0x1498, 0x3F8, 0xD0, 0xB0, 0}
-#define INJ_P1_OFF 0x0 // Offset from player 2 base address to player 1 base address
-#define INJ_HEALTH_OFF 0x0 // Offset from each player base address to the health value
-#define INJ_X_OFF 0x0 // Offset from each player base address to the x position
-#define INJ_Y_OFF 0x0 // Offset from each player base address to the y position
-#pragma endregion
 
-#pragma region Pointers Mortal Kombat
 
-#pragma endregion
 
 
 
@@ -41,10 +30,6 @@ MemUtil::MemUtil(const int pID, const std::string pName)
 
     if (moduleBaseAddress != 0) {
         this->isBaseAddressValid = true;
-
-        std::vector<uintptr_t> player2PointerChain = INJ_P2;
-		player2PointerChain[0] += this->moduleBaseAddress; // Add the base address to the first element of the pointer chain
-		this->player2Pointer = PointerChainToAddress(player2PointerChain);
     }
 }
 
@@ -104,11 +89,45 @@ uintptr_t MemUtil::PointerChainToAddress(std::vector<uintptr_t> intVector)
     return newAddress;
 }
 
-MapPlayers MemUtil::readPlayerDataInjustice()
+bool MemUtil::readPlayerDataInjustice(IJ2_MapPlayers& gameMap)
 {
-    MapPlayers players = MapPlayers();
+    IJ2_MapPlayers gameMap = IJ2_MapPlayers();
 
-    
+    if (hProcess == NULL)
+    {
+        // Invalid function call
+        return false;
+	}
 
-    return MapPlayers();
+    if (!isProcessOpen || !isBaseAddressValid)
+    {
+        // Invalid function call
+        return false;
+    }
+
+    std::vector<uintptr_t> offsets_gameInfo = IJ2_GAMEINFO;
+    offsets_gameInfo[0] += this->moduleBaseAddress;
+
+	uintptr_t GameInfoAddress = PointerChainToAddress(offsets_gameInfo);
+
+    if (!ReadProcessMemory(hProcess, (LPCVOID)GameInfoAddress, &gameMap.gameInfo, sizeof(IJ2_GameInfoData), nullptr))
+        return false;
+
+    if (gameMap.gameInfo.p1InfoPtr == 0 || gameMap.gameInfo.p2InfoPtr == 0)
+    {
+        // Probably not in a game.
+        return false;
+	}
+
+    if (!ReadProcessMemory(hProcess, (LPCVOID)gameMap.gameInfo.p1InfoPtr, &gameMap.p1Info, sizeof(IJ2_PlayerInfoData), nullptr))
+		return false;
+    if (!ReadProcessMemory(hProcess, (LPCVOID)gameMap.gameInfo.p2InfoPtr, &gameMap.p2Info, sizeof(IJ2_PlayerInfoData), nullptr))
+		return false;
+
+    if (!ReadProcessMemory(hProcess, (LPCVOID)gameMap.p1Info.objPtr, &gameMap.p1, sizeof(IJ2_PlayerEntity), nullptr))
+        return false;
+    if (!ReadProcessMemory(hProcess, (LPCVOID)gameMap.p2Info.objPtr, &gameMap.p2, sizeof(IJ2_PlayerEntity), nullptr))
+		return false;
+
+    return true;
 }
