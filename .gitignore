@@ -3,3 +3,6 @@
 
 # vscode settings/preferences folder
 .vscode
+/C++ (Algorithm)/.vs
+/.vs
+/.idea
