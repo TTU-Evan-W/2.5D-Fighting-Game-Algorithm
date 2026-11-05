@@ -91,8 +91,6 @@ uintptr_t MemUtil::PointerChainToAddress(std::vector<uintptr_t> intVector)
 
 bool MemUtil::readPlayerDataInjustice(IJ2_MapPlayers& gameMap)
 {
-    IJ2_MapPlayers gameMap = IJ2_MapPlayers();
-
     if (hProcess == NULL)
     {
         // Invalid function call
