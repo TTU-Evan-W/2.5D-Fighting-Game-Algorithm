@@ -12,10 +12,21 @@
 ...
 
 ## Instructions for Installation and Execution
+
+### 1. Prerequisites
+Ensure you have **Python 3.9+** and 'pip' installed on your machine
+
+### 2. Environment Setup
+Run the following commands in your terminal:
 ```bash
 # Clone the repository
 git clone https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm.git
-# Install 
+
+# Move into root directory
+cd 2.5D-Fighting-Game-Algorithm
+
+# Install python dependencies
+pip install -r requirements.txt
 ```
 
 ---
