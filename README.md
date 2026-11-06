@@ -23,7 +23,7 @@ Run the following commands in your terminal:
 git clone https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm.git
 
 # Move into root directory
-cd 2.5D-Fighting-Game-Algorithm
+cd "2.5D-Fighting-Game-Algorithm"
 
 # Install python dependencies
 pip install -r requirements.txt
