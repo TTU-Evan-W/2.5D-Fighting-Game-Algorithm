@@ -1,0 +1,1163 @@
+{
+  "game": "Injustice 2",
+  "character": "Batman",
+  "notation": {
+    "1": "Light attack (PlayStation Square / Xbox X)",
+    "2": "Medium attack (PlayStation Triangle / Xbox Y)",
+    "3": "Heavy attack (PlayStation Cross / Xbox A)",
+    "4": "Character Power (PlayStation Circle / Xbox B)",
+    "F": "Forward",
+    "B": "Back",
+    "D": "Down",
+    "U": "Up",
+    "J": "Jumping / airborne",
+    "MB": "Meter Burn",
+    "FU": "Forward-up direction"
+  },
+  "moves": [
+    {
+      "name": "Palm Strike",
+      "category": "basic_attack",
+      "input": "1",
+      "lookupName": "Palm Strike",
+      "hitArea": {
+        "hitLevel": "High",
+        "spatialHitbox": null
+      },
+      "damagePercent": 2,
+      "frameData": {
+        "startup": 7,
+        "active": 2,
+        "recovery": 13,
+        "blockAdvantage": 2,
+        "hitAdvantage": 10,
+        "cancel": 16
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Crusader Kick",
+      "category": "basic_attack",
+      "input": "B+1",
+      "lookupName": "Crusader Kick",
+      "hitArea": {
+        "hitLevel": "Low",
+        "spatialHitbox": null
+      },
+      "damagePercent": 2,
+      "frameData": {
+        "startup": 9,
+        "active": 2,
+        "recovery": 20,
+        "blockAdvantage": -5,
+        "hitAdvantage": 1,
+        "cancel": 16
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Low Jab",
+      "category": "basic_attack",
+      "input": "D+1",
+      "lookupName": "Low Jab",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 2,
+      "frameData": {
+        "startup": 7,
+        "active": 2,
+        "recovery": 14,
+        "blockAdvantage": -3,
+        "hitAdvantage": 12,
+        "cancel": 18
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Hammer Fist",
+      "category": "basic_attack",
+      "input": "2",
+      "lookupName": "Hammer Fist",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 3,
+      "frameData": {
+        "startup": 10,
+        "active": 2,
+        "recovery": 30,
+        "blockAdvantage": -5,
+        "hitAdvantage": 7,
+        "cancel": 19
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Batarang Swipe",
+      "category": "basic_attack",
+      "input": "B+2",
+      "lookupName": "Batarang Swipe",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 12,
+        "active": 3,
+        "recovery": 25,
+        "blockAdvantage": -12,
+        "hitAdvantage": 12,
+        "cancel": 22
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Face Bash",
+      "category": "basic_attack",
+      "input": "F+2",
+      "lookupName": "Face Bash",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 3,
+      "frameData": {
+        "startup": 14,
+        "active": 3,
+        "recovery": 25,
+        "blockAdvantage": -1,
+        "hitAdvantage": 11,
+        "cancel": 27
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Rising Gauntlet",
+      "category": "basic_attack",
+      "input": "D+2",
+      "lookupName": "Rising Gauntlet",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 6,
+        "active": 6,
+        "recovery": 27,
+        "blockAdvantage": -16,
+        "hitAdvantage": 54,
+        "cancel": 20
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Broken Strike",
+      "category": "basic_attack",
+      "input": "3",
+      "lookupName": "Broken Strike",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 13,
+        "active": 3,
+        "recovery": 23,
+        "blockAdvantage": 1,
+        "hitAdvantage": 7,
+        "cancel": 23
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Kryptonite Strike",
+      "category": "basic_attack",
+      "input": "B+3",
+      "lookupName": "Kryptonite Strike",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 11,
+      "frameData": {
+        "startup": 30,
+        "active": 2,
+        "recovery": 28,
+        "blockAdvantage": 7,
+        "hitAdvantage": 66,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Tumbler",
+      "category": "basic_attack",
+      "input": "F+3",
+      "lookupName": "Tumbler",
+      "hitArea": {
+        "hitLevel": "Overhead",
+        "spatialHitbox": null
+      },
+      "damagePercent": 11,
+      "frameData": {
+        "startup": 28,
+        "active": 2,
+        "recovery": 23,
+        "blockAdvantage": 7,
+        "hitAdvantage": 68,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Cape Sweep",
+      "category": "basic_attack",
+      "input": "D+3",
+      "lookupName": "Cape Sweep",
+      "hitArea": {
+        "hitLevel": "Low",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 15,
+        "active": 3,
+        "recovery": 22,
+        "blockAdvantage": -3,
+        "hitAdvantage": 29,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Brutal Knee",
+      "category": "basic_attack",
+      "input": "J+1",
+      "lookupName": "Brutal Knee",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 5,
+        "active": 13,
+        "recovery": 24,
+        "blockAdvantage": -10,
+        "hitAdvantage": 8,
+        "cancel": 40
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Straight Kick",
+      "category": "basic_attack",
+      "input": "J+2",
+      "lookupName": "Straight Kick",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 7,
+        "active": 8,
+        "recovery": 24,
+        "blockAdvantage": -6,
+        "hitAdvantage": 18,
+        "cancel": 37
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Flip Kick",
+      "category": "basic_attack",
+      "input": "J+3",
+      "lookupName": "Flip Kick",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 11,
+      "frameData": {
+        "startup": 10,
+        "active": 4,
+        "recovery": 24,
+        "blockAdvantage": -1,
+        "hitAdvantage": 45,
+        "cancel": 36
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Back Throw",
+      "category": "basic_attack",
+      "input": "Back + Throw",
+      "lookupName": "Back Throw",
+      "hitArea": {
+        "hitLevel": "Throw",
+        "spatialHitbox": null
+      },
+      "damagePercent": 11,
+      "frameData": {
+        "startup": 10,
+        "active": 2,
+        "recovery": 34,
+        "blockAdvantage": null,
+        "hitAdvantage": 4,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Forward Throw",
+      "category": "basic_attack",
+      "input": "Forward + Throw",
+      "lookupName": "Forward Throw",
+      "hitArea": {
+        "hitLevel": "Throw",
+        "spatialHitbox": null
+      },
+      "damagePercent": 11,
+      "frameData": {
+        "startup": 10,
+        "active": 2,
+        "recovery": 34,
+        "blockAdvantage": null,
+        "hitAdvantage": 4,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Kryptonite Strike (Bounce Cancel)",
+      "category": "basic_attack",
+      "input": "B,B+Meter / D,B+Meter",
+      "lookupName": "Kryptonite Strike (Bounce Cancel)",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 16.5,
+      "frameData": {
+        "startup": 30,
+        "active": 2,
+        "recovery": 28,
+        "blockAdvantage": 7,
+        "hitAdvantage": 66,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false,
+      "notes": "Bounce-cancel versions spend 2 bars of super meter."
+    },
+    {
+      "name": "Tumbler (Bounce Cancel)",
+      "category": "basic_attack",
+      "input": "F,F+Meter / D,F+Meter",
+      "lookupName": "Tumbler (Bounce Cancel)",
+      "hitArea": {
+        "hitLevel": "Overhead",
+        "spatialHitbox": null
+      },
+      "damagePercent": 16.5,
+      "frameData": {
+        "startup": 28,
+        "active": 2,
+        "recovery": 23,
+        "blockAdvantage": 7,
+        "hitAdvantage": 68,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false,
+      "notes": "Bounce-cancel versions spend 2 bars of super meter."
+    },
+    {
+      "name": "Showdown",
+      "category": "combo_string",
+      "input": "1,1",
+      "lookupName": "Showdown",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 2,
+      "frameData": {
+        "startup": 11,
+        "active": 2,
+        "recovery": 19,
+        "blockAdvantage": 1,
+        "hitAdvantage": 18,
+        "cancel": 22
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Injustice",
+      "category": "combo_string",
+      "input": "1,1,2",
+      "lookupName": "Injustice",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 9,
+        "active": 2,
+        "recovery": 33,
+        "blockAdvantage": -13,
+        "hitAdvantage": 4,
+        "cancel": 18
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Vengeance",
+      "category": "combo_string",
+      "input": "1,1,3",
+      "lookupName": "Vengeance",
+      "hitArea": {
+        "hitLevel": "Overhead",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 21,
+        "active": 5,
+        "recovery": 26,
+        "blockAdvantage": 6,
+        "hitAdvantage": 37,
+        "cancel": 34
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Intimidation",
+      "category": "combo_string",
+      "input": "1,2",
+      "lookupName": "Intimidation",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 2,
+      "frameData": {
+        "startup": 11,
+        "active": 3,
+        "recovery": 20,
+        "blockAdvantage": 4,
+        "hitAdvantage": 16,
+        "cancel": 21
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Mind Games",
+      "category": "combo_string",
+      "input": "1,2,3",
+      "lookupName": "Mind Games",
+      "hitArea": {
+        "hitLevel": "Low",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 17,
+        "active": 5,
+        "recovery": 21,
+        "blockAdvantage": -14,
+        "hitAdvantage": 69,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Tricky Bat",
+      "category": "combo_string",
+      "input": "1,2,2",
+      "lookupName": "Tricky Bat",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 23,
+        "active": 5,
+        "recovery": 24,
+        "blockAdvantage": -2,
+        "hitAdvantage": 25,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Millionaire",
+      "category": "combo_string",
+      "input": "B+1,1",
+      "lookupName": "Millionaire",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 2,
+      "frameData": {
+        "startup": 12,
+        "active": 2,
+        "recovery": 26,
+        "blockAdvantage": -6,
+        "hitAdvantage": 3,
+        "cancel": 19
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "High Tech",
+      "category": "combo_string",
+      "input": "B+1,1,2",
+      "lookupName": "High Tech",
+      "hitArea": {
+        "hitLevel": "Overhead",
+        "spatialHitbox": null
+      },
+      "damagePercent": 9,
+      "frameData": {
+        "startup": 20,
+        "active": 3,
+        "recovery": 24,
+        "blockAdvantage": 0,
+        "hitAdvantage": 31,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Darkness",
+      "category": "combo_string",
+      "input": "B+1,1,3",
+      "lookupName": "Darkness",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 17,
+        "active": 6,
+        "recovery": 29,
+        "blockAdvantage": -14,
+        "hitAdvantage": 57,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Tragic",
+      "category": "combo_string",
+      "input": "2,2",
+      "lookupName": "Tragic",
+      "hitArea": {
+        "hitLevel": "High",
+        "spatialHitbox": null
+      },
+      "damagePercent": 2,
+      "frameData": {
+        "startup": 9,
+        "active": 2,
+        "recovery": 21,
+        "blockAdvantage": -1,
+        "hitAdvantage": 12,
+        "cancel": 16
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Caped Crusader",
+      "category": "combo_string",
+      "input": "2,2,3",
+      "lookupName": "Caped Crusader",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 13,
+        "active": 2,
+        "recovery": 15,
+        "blockAdvantage": -2,
+        "hitAdvantage": 79,
+        "cancel": 26
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Stay Down",
+      "category": "combo_string",
+      "input": "B+2,3",
+      "lookupName": "Stay Down",
+      "hitArea": {
+        "hitLevel": "Overhead",
+        "spatialHitbox": null
+      },
+      "damagePercent": 11.55,
+      "frameData": {
+        "startup": 10,
+        "active": 29,
+        "recovery": 18,
+        "blockAdvantage": 1,
+        "hitAdvantage": 67,
+        "cancel": 47
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Winged Avenger",
+      "category": "combo_string",
+      "input": "F+2,3",
+      "lookupName": "Winged Avenger",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 8.65,
+      "frameData": {
+        "startup": 6,
+        "active": 7,
+        "recovery": 26,
+        "blockAdvantage": -1,
+        "hitAdvantage": 47,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Straight Grapple",
+      "category": "special_move",
+      "input": "D,F+1",
+      "lookupName": "Straight Grapple",
+      "hitArea": {
+        "hitLevel": "High",
+        "spatialHitbox": null
+      },
+      "damagePercent": 8.4,
+      "frameData": {
+        "startup": 21,
+        "active": 31,
+        "recovery": 27,
+        "blockAdvantage": -35,
+        "hitAdvantage": 11,
+        "cancel": 40
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Straight Grapple (Meter Burn)",
+      "category": "special_move",
+      "input": "D,F+1, MB",
+      "lookupName": "Straight Grapple",
+      "hitArea": {
+        "hitLevel": "N/A",
+        "spatialHitbox": null
+      },
+      "damagePercent": null,
+      "frameData": {
+        "startup": 1,
+        "active": null,
+        "recovery": 31,
+        "blockAdvantage": null,
+        "hitAdvantage": null,
+        "cancel": null
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": true,
+      "notes": "Meter-burn data is reported as listed in the 2017 community frame-data database; null means the source does not report a numeric value."
+    },
+    {
+      "name": "Sky Grapple",
+      "category": "special_move",
+      "input": "D,B+1",
+      "lookupName": "Sky Grapple",
+      "hitArea": {
+        "hitLevel": "High",
+        "spatialHitbox": null
+      },
+      "damagePercent": 9.6,
+      "frameData": {
+        "startup": 15,
+        "active": 16,
+        "recovery": 44,
+        "blockAdvantage": -43,
+        "hitAdvantage": 49,
+        "cancel": 59
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Sky Grapple (Meter Burn)",
+      "category": "special_move",
+      "input": "D,B+1, MB",
+      "lookupName": "Sky Grapple",
+      "hitArea": {
+        "hitLevel": "N/A",
+        "spatialHitbox": null
+      },
+      "damagePercent": 4.25,
+      "frameData": {
+        "startup": 1,
+        "active": null,
+        "recovery": 12,
+        "blockAdvantage": null,
+        "hitAdvantage": 74,
+        "cancel": null
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": true,
+      "notes": "Meter-burn data is reported as listed in the 2017 community frame-data database; null means the source does not report a numeric value."
+    },
+    {
+      "name": "Batarang",
+      "category": "special_move",
+      "input": "B,F+2",
+      "lookupName": "Batarang",
+      "hitArea": {
+        "hitLevel": "High",
+        "spatialHitbox": null
+      },
+      "damagePercent": 6,
+      "frameData": {
+        "startup": 16,
+        "active": null,
+        "recovery": null,
+        "blockAdvantage": -5,
+        "hitAdvantage": 8,
+        "cancel": 49
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Batarang (Meter Burn)",
+      "category": "special_move",
+      "input": "B,F+2, MB",
+      "lookupName": "Batarang",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 7,
+        "active": 8,
+        "recovery": 0,
+        "blockAdvantage": 19,
+        "hitAdvantage": 52,
+        "cancel": null
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": true,
+      "notes": "Meter-burn data is reported as listed in the 2017 community frame-data database; null means the source does not report a numeric value."
+    },
+    {
+      "name": "Up Batarang",
+      "category": "special_move",
+      "input": "D,B+2",
+      "lookupName": "Up Batarang",
+      "hitArea": {
+        "hitLevel": "High",
+        "spatialHitbox": null
+      },
+      "damagePercent": 6,
+      "frameData": {
+        "startup": 14,
+        "active": null,
+        "recovery": null,
+        "blockAdvantage": -4,
+        "hitAdvantage": 9,
+        "cancel": 46
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Up Batarang (Meter Burn)",
+      "category": "special_move",
+      "input": "D,B+2, MB",
+      "lookupName": "Up Batarang",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 7,
+        "active": 7,
+        "recovery": 0,
+        "blockAdvantage": 19,
+        "hitAdvantage": 75,
+        "cancel": null
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": true,
+      "notes": "Meter-burn data is reported as listed in the 2017 community frame-data database; null means the source does not report a numeric value."
+    },
+    {
+      "name": "Scatter Bombs (Air)",
+      "category": "special_move",
+      "input": "Air: D,B+2",
+      "lookupName": "Scatter Bombs (Air)",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 9,
+      "frameData": {
+        "startup": 8,
+        "active": 2,
+        "recovery": 42,
+        "blockAdvantage": -27,
+        "hitAdvantage": -2,
+        "cancel": 27
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Scatter Bombs (Air, Meter Burn)",
+      "category": "special_move",
+      "input": "Air: D,B+2, MB",
+      "lookupName": "Scatter Bombs",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 9,
+      "frameData": {
+        "startup": 8,
+        "active": 2,
+        "recovery": 42,
+        "blockAdvantage": -27,
+        "hitAdvantage": -2,
+        "cancel": 27
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": true,
+      "notes": "Meter-burn data is reported as listed in the 2017 community frame-data database; null means the source does not report a numeric value."
+    },
+    {
+      "name": "Scatter Bombs (Drop Kick)",
+      "category": "special_move",
+      "input": "Air: D,B+2,1",
+      "lookupName": "Scatter Bombs (Drop Kick)",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 10,
+        "active": 9,
+        "recovery": 11,
+        "blockAdvantage": -14,
+        "hitAdvantage": 20,
+        "cancel": 24
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Scatter Bombs (Elbow Drop)",
+      "category": "special_move",
+      "input": "Air: D,B+2,3",
+      "lookupName": "Scatter Bombs (Elbow Drop)",
+      "hitArea": {
+        "hitLevel": "Overhead",
+        "spatialHitbox": null
+      },
+      "damagePercent": 9,
+      "frameData": {
+        "startup": 16,
+        "active": 7,
+        "recovery": 24,
+        "blockAdvantage": 5,
+        "hitAdvantage": 28,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Slide Kick",
+      "category": "special_move",
+      "input": "B,F+3",
+      "lookupName": "Slide Kick",
+      "hitArea": {
+        "hitLevel": "Low",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 16,
+        "active": 10,
+        "recovery": 51,
+        "blockAdvantage": -37,
+        "hitAdvantage": 7,
+        "cancel": 36
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Slide Kick (Meter Burn)",
+      "category": "special_move",
+      "input": "B,F+3, MB",
+      "lookupName": "Slide Kick",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 14,
+        "active": null,
+        "recovery": null,
+        "blockAdvantage": -7,
+        "hitAdvantage": 48,
+        "cancel": null
+      },
+      "meterBurnAvailable": true,
+      "meterBurnVersion": true,
+      "notes": "Meter-burn data is reported as listed in the 2017 community frame-data database; null means the source does not report a numeric value."
+    },
+    {
+      "name": "Cape Counter",
+      "category": "special_move",
+      "input": "D,B+3",
+      "lookupName": "Cape Counter",
+      "hitArea": {
+        "hitLevel": "N/A",
+        "spatialHitbox": null
+      },
+      "damagePercent": 14,
+      "frameData": {
+        "startup": 4,
+        "active": null,
+        "recovery": 34,
+        "blockAdvantage": null,
+        "hitAdvantage": 25,
+        "cancel": 44
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Double Jump",
+      "category": "special_move",
+      "input": "Air: U, U / U, U",
+      "lookupName": "Double Jump",
+      "hitArea": {
+        "hitLevel": "N/A",
+        "spatialHitbox": null
+      },
+      "damagePercent": null,
+      "frameData": {
+        "startup": 1,
+        "active": null,
+        "recovery": 58,
+        "blockAdvantage": null,
+        "hitAdvantage": null,
+        "cancel": 47
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Glide",
+      "category": "special_move",
+      "input": "Air: U,FU / FU,FU",
+      "lookupName": "Glide",
+      "hitArea": {
+        "hitLevel": "N/A",
+        "spatialHitbox": null
+      },
+      "damagePercent": null,
+      "frameData": {
+        "startup": 1,
+        "active": null,
+        "recovery": 58,
+        "blockAdvantage": null,
+        "hitAdvantage": null,
+        "cancel": 47
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Glide (Drop Kick)",
+      "category": "special_move",
+      "input": "During Glide: 1",
+      "lookupName": "Glide (Drop Kick)",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 5,
+      "frameData": {
+        "startup": 10,
+        "active": 9,
+        "recovery": 11,
+        "blockAdvantage": -14,
+        "hitAdvantage": 20,
+        "cancel": 24
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Glide (Elbow Drop)",
+      "category": "special_move",
+      "input": "During Glide: 3",
+      "lookupName": "Glide (Elbow Drop)",
+      "hitArea": {
+        "hitLevel": "Overhead",
+        "spatialHitbox": null
+      },
+      "damagePercent": 9,
+      "frameData": {
+        "startup": 16,
+        "active": 7,
+        "recovery": 24,
+        "blockAdvantage": 5,
+        "hitAdvantage": 28,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Bat of Gotham",
+      "category": "super_move",
+      "input": "Meter + Throw",
+      "lookupName": "Bat of Gotham",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 39,
+      "frameData": {
+        "startup": 17,
+        "active": 16,
+        "recovery": 50,
+        "blockAdvantage": -29,
+        "hitAdvantage": 14,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false,
+      "notes": "Super move; consumes full super meter."
+    },
+    {
+      "name": "Summon Bats",
+      "category": "character_power",
+      "input": "4",
+      "lookupName": "Summon Bats",
+      "hitArea": {
+        "hitLevel": "N/A",
+        "spatialHitbox": null
+      },
+      "damagePercent": null,
+      "frameData": {
+        "startup": 1,
+        "active": null,
+        "recovery": 15,
+        "blockAdvantage": null,
+        "hitAdvantage": null,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Release Bats",
+      "category": "character_power",
+      "input": "4 (after Summon Bats)",
+      "lookupName": "Release Bats",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 1,
+      "frameData": {
+        "startup": 2,
+        "active": null,
+        "recovery": null,
+        "blockAdvantage": 7,
+        "hitAdvantage": 42,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false
+    },
+    {
+      "name": "Bat Swarm",
+      "category": "character_power",
+      "input": "D+4 (full character power)",
+      "lookupName": "Bat Swarm",
+      "hitArea": {
+        "hitLevel": "Mid",
+        "spatialHitbox": null
+      },
+      "damagePercent": 7,
+      "frameData": {
+        "startup": 11,
+        "active": 20,
+        "recovery": 8,
+        "blockAdvantage": 11,
+        "hitAdvantage": 72,
+        "cancel": null
+      },
+      "meterBurnAvailable": false,
+      "meterBurnVersion": false,
+      "notes": "Bat Swarm requires a full character-power gauge; hold the character-power button to extend."
+    }
+  ]
+}
