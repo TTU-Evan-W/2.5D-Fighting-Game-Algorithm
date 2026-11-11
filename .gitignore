@@ -6,3 +6,6 @@
 /C++ (Algorithm)/.vs
 /.vs
 /.idea
+
+# Additional CPP Libraries (Keep C++ downloaded libraries from being overridden)
+cpp_libraries

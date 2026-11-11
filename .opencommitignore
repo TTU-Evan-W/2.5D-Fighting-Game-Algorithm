@@ -1,0 +1,9 @@
+# Ignore for opencommit
+
+# Ignore any library files
+# '**/' this wild card only means look recursively backwards to find this folder (e.i. look for it)
+# '/**' means ignore all files recursively in this folder
+**/additional_cpp_libraries/**
+
+# Ignore any files not needed to be discussed
+# Use '*.md' or 'app.config' for specific files

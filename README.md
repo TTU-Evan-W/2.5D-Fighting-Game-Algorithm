@@ -1,4 +1,4 @@
-# 2.5D Fighting Game Algorithm
+﻿# 2.5D Fighting Game Algorithm
 [![Test Compile Code Examples](https://github.com/TTU-Evan-W/CSC2400-FinalProject/actions/workflows/test_compile_code_examples.yml/badge.svg)](https://github.com/TTU-Evan-W/CSC2400-FinalProject/actions/workflows/test_compile_code_examples.yml)
 
 - [Link for OneDrive](https://1drv.ms/f/c/ba75609cba595f10/IgBD6nVoV04BRK2kAuBUs4URAe62DG9nNTJidyVIyzaSasA) (DELETE & PRIVATE LINK WHEN PROJECT IS MADE PUBLIC)
@@ -11,12 +11,58 @@
 ## Problem Description
 ...
 
+## Repository Structure
+```
+├── /cpp_libraries              # Additional C++ Libraries used (Created during installation instructions)
+├── /C++ (Algorithm)            # Modular C++ source and header files as well as JSON files of character move info (Memory scanning, Parser, Algorithms)
+├── /code_examples              # C++ code examples for GUI
+├── /Python (GamepadInput)      # Modular Python source files (GamepadInput handling, TCP gamepad pass-thru)
+├── /Results                    # Presentation slide decks and recordings for project delivery
+├── /Docs                       # Contains the project proposal
+├── README.md                   # Project overview and reproduction instructions
+├── requirements_machine1.txt   # Python system dependencies for environment replication on machine 1
+└── requirements_machine2.txt   # Python system dependencies for environment replication on machine 2
+```
+
+## Libraries used
+
+- **C++ Libraries**
+  - [asio](https://github.com/chriskohlhoff/asio)
+	- For TCP communication between the two machines.
+  - [nlohmann/json]()???
+	- For parsing JSON files containing character move information.
+  - [pybind11](https://github.com/pybind/pybind11)
+	- For running Python code in C++. Specifically controlling gamepad input.
+  - [QT (GUI)](https://doc.qt.io/qt-6/)
+	- For running a GUI.
+
+- **Python Libraries**
+  - [vgamepad](https://pypi.org/project/vgamepad/)
+	- For gamepad input into the game on machine 2.
+  - [inputs](https://pypi.org/project/inputs/)
+	- For reading gamepad input on machine 1.
+  - aqinstall
+	- Used for installing C++ Libraries
+
 ## Instructions for Installation and Execution
 
 ### 1. Prerequisites
-Ensure you have **Python 3.9+** and 'pip' installed on your machine
+Ensure you have access to two machines:
+1. **Machine 1**: A Windows machine with a gamepad (controller) connected to it. This machine will run the Python script that captures gamepad input and sends it over TCP to Machine 2. (***Only for menu/character selection of bot***)
+2. **Machine 2**: A Windows machine that will...
+	a. Receive the gamepad input via TCP from Machine 1 for pass-thru. (***Only for menu/character selection of bot***)
+	b. Has the game running. (Injustice 2)
+		i. Ensure your machine is powerful enough.
+	c. Reads memory and interprets the game state to something the algorithm can parse.
+	d. Runs the algorithm to determine the next move.
+
+Ensure you have **Python 3.9+** and 'pip' installed on your machines.
 
 ### 2. Environment Setup
+
+
+**<u>Machine 1</u>** (Sends gamepad inputs to Machine 2)
+
 Run the following commands in your terminal:
 ```bash
 # Clone the repository
@@ -26,18 +72,58 @@ git clone https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm.git
 cd "2.5D-Fighting-Game-Algorithm"
 
 # Install python dependencies
-pip install -r requirements.txt
+pip install -r requirements_machine1.txt
+
+# Connect your gamepad (controller) to Machine 1 and...
+# ensure it is recognized by the system.
+cd "Python (GamepadInput)"
+
+# When the TCP server is running (see ...) on our C++ program,
+# run the following command to start the gamepad input script:
+python -m tcp_control.py
+# NOTE: You will need to re-run the command anytime you stop/start 
+# the TCP server.
+```
+
+**<u>Machine 2</u>** (Runs game + algorithm)
+
+Run the following commands in your terminal:
+```bash
+# Clone the repository
+git clone https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm.git
+
+# Move into root directory
+cd "2.5D-Fighting-Game-Algorithm"
+
+# Download pybind11-3.1.0 & asio (for C++ Libraries)
+git clone --branch v3.1.0 --depth 1 https://github.com/pybind/pybind11.git "cpp_libraries/pybind11-3.1.0"
+git clone --branch asio-1-38-2 --depth 1 https://github.com/chriskohlhoff/asio.git "cpp_libraries/asio-master"
+
+# Install python dependencies
+pip install -r requirements_machine2.txt
+```
+Follow the wizard for *vgamepad* and install the driver.
+
+Then, restart your machine.
+
+Following the restart, run these commands in your terminal:
+```bash
+aqt install-qt windows desktop 6.8.0 win64_msvc2022_64 -O C:\Qt
 ```
 
 ---
 
-Generative AI Statement:
+**Generative AI Statement:**
 
 The development of this repository involved the collaborative assistance of generative AI models (including Gemini and Claude).
 
 
-Scope of Assistance:
+**Scope of Assistance:**
 
-Memory mapping and understanding of 
+Document formatting for organization and clarity.
 
-The human authors remain fully responsible for the implementation and execution of the algorithm.
+Commit Messages for conciseness and clarity.
+
+Memory mapping and understanding of certain C++ libraries and functions were aided by generative AI models. The AI models provided suggestions and insights that helped in understanding the structure and functionality of the codebase. 
+
+The human authors remain fully responsible for all final decisions regarding the implementation, design, and execution of the algorithm.
