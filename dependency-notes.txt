@@ -1,0 +1,5 @@
+- aqtinstall requires Visual C++ build tools (not the redistributable version) version 14 or greater to install (https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+- d
+
+1. Install Visual C++ build tools 14 @ https://visualstudio.microsoft.com/visual-cpp-build-tools/
+2. Run in terminal: py -m pip install aqtinstall

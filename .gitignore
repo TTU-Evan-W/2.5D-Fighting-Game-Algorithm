@@ -1,3 +1,6 @@
+# CMake build folder 
+build/
+
 # mac junk file
 .DS_Store
 
