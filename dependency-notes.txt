@@ -8,5 +8,12 @@
 5. Run this powershell command: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
 
 - How to run:
-1. Install VSCode extensions for CMake, Python, C++, and Qt Extension Pack
-2. 
+1. Open VSCode
+2. Install VSCode extensions for CMake, Python, C++, and Qt Extension Pack
+3. Run setup_windows.ps1 if not already run
+4. In VSCode do ctrl+shift+p and type CMake: Select a Kit and press enter
+5. Click Scan for Kits recursively in specific directories
+6. Navigate to .dependencies/Qt/Tools and click Ok
+7. ctrl+slift+p and type again: CMake: Select a Kit and press enter
+8. Select the GCC 13.1.0-x86-64-w64-mingw32 (should have a file path to the right that includes '.dependencies' in it)
+9. Click the play button at the bottom left of the VSCode window. This will compile and run the project
