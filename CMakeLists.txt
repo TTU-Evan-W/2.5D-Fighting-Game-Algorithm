@@ -1,12 +1,42 @@
 cmake_minimum_required(VERSION 3.21)
 
+# ----------------------------------
+# Project configuration
+# ----------------------------------
+
+set(PROJECT_NAME MyProject)
+
+# ----------------------------------
+# Local Qt / MinGW installation
+# ----------------------------------
+
+set(DEPENDENCIES_DIR "${CMAKE_SOURCE_DIR}/.dependencies/Qt")
+
+set(QT_VERSION "6.10.0")
+
+set(QT_ROOT "${DEPENDENCIES_DIR}/${QT_VERSION}/mingw_64")
+
+set(MINGW_ROOT "${DEPENDENCIES_DIR}/Tools/mingw1310_64")
+
+# Configure compilers BEFORE project()
+set(CMAKE_C_COMPILER "${MINGW_ROOT}/bin/gcc.exe")
+set(CMAKE_CXX_COMPILER "${MINGW_ROOT}/bin/g++.exe")
+
+set(CMAKE_MAKE_PROGRAM
+    "${MINGW_ROOT}/bin/mingw32-make.exe"
+    CACHE FILEPATH "MinGW Make program"
+)
+
+# Tell CMake where Qt is installed
+set(CMAKE_PREFIX_PATH "${QT_ROOT}")
+
 project(FightingGameSimulator VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 6.2 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 
 qt_add_executable(FightingGameSimulator
     algorithm/src/main.cpp
@@ -21,4 +51,11 @@ target_link_libraries(FightingGameSimulator PRIVATE Qt6::Widgets)
 
 if(WIN32)
     set_target_properties(FightingGameSimulator PROPERTIES WIN32_EXECUTABLE TRUE)
+
+    add_custom_command(TARGET FightingGameSimulator POST_BUILD
+        COMMAND "${QT_ROOT}/bin/windeployqt.exe"
+                --compiler-runtime
+                "$<TARGET_FILE:FightingGameSimulator>"
+        COMMENT "Deploying Qt runtime dependencies"
+    )
 endif()
