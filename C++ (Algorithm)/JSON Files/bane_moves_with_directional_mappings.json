@@ -1,0 +1,1255 @@
+{
+  "character": "Bane",
+  "game": "Injustice 2",
+  "notation_key": {
+    "1": "Light Attack (Square / X)",
+    "2": "Medium Attack (Triangle / Y)",
+    "3": "Heavy Attack (Cross / A)",
+    "4": "Character Power (Circle / B)",
+    "MB": "Meter Burn (R1 / RB)",
+    "F": "Forward",
+    "B": "Back",
+    "D": "Down",
+    "U": "Up"
+  },
+  "binary_mapping_note": "command_mappings contains one mapping object per supported button input. Binary is the 20-bit base-2 conversion of the hexadecimal value in the user's standard_mappings.json. A null value means the command is not fully represented by the supplied mapping table.",
+  "data_accuracy_note": "Move data and frame data are transcribed from the Samurai Gamers Injustice 2 Bane Character Guide (published June 4, 2017). These values have not been independently measured in-game. The source guide contains at least one questionable input placement (Body Splash under Jumping Attacks is printed as D+3), which is preserved and flagged.",
+  "special_move_lookup_source_note": "Special-move lookup names were taken from the user's uploaded bane_sm_names.json.",
+  "basic_attacks": [
+    {
+      "move_name": "Brutal Jab",
+      "lookup_name": "BrutalJab",
+      "command": "1",
+      "type": "High",
+      "damage": 3.0,
+      "block_damage": 0.23,
+      "startup_frames": 9,
+      "active_frames": 3,
+      "recovery_frames": 22,
+      "block_advantage": -5,
+      "hit_advantage": 19,
+      "cancel_advantage": 21,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Shin Splint",
+      "lookup_name": "ShinSplint",
+      "command": "B+1",
+      "type": "Low",
+      "damage": 2.0,
+      "block_damage": 0.15,
+      "startup_frames": 17,
+      "active_frames": 2,
+      "recovery_frames": 20,
+      "block_advantage": -5,
+      "hit_advantage": 6,
+      "cancel_advantage": 24,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B + X",
+          "hex": "F0002",
+          "decimal": 983042,
+          "binary": "11110000000000000010"
+        }
+      ]
+    },
+    {
+      "move_name": "Shattering Cross",
+      "lookup_name": "ShatteringCross",
+      "command": "F+1",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 19,
+      "active_frames": 2,
+      "recovery_frames": 28,
+      "block_advantage": 7,
+      "hit_advantage": 5,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "F + X",
+          "hex": "F0001",
+          "decimal": 983041,
+          "binary": "11110000000000000001"
+        }
+      ]
+    },
+    {
+      "move_name": "Broken Foot",
+      "lookup_name": "BrokenFoot",
+      "command": "D+1",
+      "type": "Low",
+      "damage": 1.0,
+      "block_damage": 0.08,
+      "startup_frames": 11,
+      "active_frames": 2,
+      "recovery_frames": 12,
+      "block_advantage": -2,
+      "hit_advantage": 17,
+      "cancel_advantage": 22,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "D + X",
+          "hex": "F0004",
+          "decimal": 983044,
+          "binary": "11110000000000000100"
+        }
+      ]
+    },
+    {
+      "move_name": "Brutal Hammerfist",
+      "lookup_name": "BrutalHammerfist",
+      "command": "2",
+      "type": "Mid",
+      "damage": 3.0,
+      "block_damage": 0.23,
+      "startup_frames": 13,
+      "active_frames": 3,
+      "recovery_frames": 27,
+      "block_advantage": -3,
+      "hit_advantage": 11,
+      "cancel_advantage": 21,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Earthquake Stomp",
+      "lookup_name": "EarthquakeStomp",
+      "command": "B+2",
+      "type": "Low",
+      "damage": 3.0,
+      "block_damage": 0.23,
+      "startup_frames": 18,
+      "active_frames": 3,
+      "recovery_frames": 24,
+      "block_advantage": -5,
+      "hit_advantage": 22,
+      "cancel_advantage": 28,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B + Y",
+          "hex": "100002",
+          "decimal": 1048578,
+          "binary": "100000000000000000010"
+        }
+      ]
+    },
+    {
+      "move_name": "Powerpunch",
+      "lookup_name": "Powerpunch",
+      "command": "F+2",
+      "type": "Mid",
+      "damage": 14.0,
+      "block_damage": 1.05,
+      "startup_frames": 26,
+      "active_frames": 3,
+      "recovery_frames": 40,
+      "block_advantage": -26,
+      "hit_advantage": 5,
+      "cancel_advantage": 29,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "F + Y",
+          "hex": "100001",
+          "decimal": 1048577,
+          "binary": "100000000000000000001"
+        }
+      ]
+    },
+    {
+      "move_name": "Fist Slam",
+      "lookup_name": "FistSlam",
+      "command": "F+2, D",
+      "type": "Overhead",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 24,
+      "active_frames": 4,
+      "recovery_frames": 34,
+      "block_advantage": -11,
+      "hit_advantage": 36,
+      "cancel_advantage": 25,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null
+    },
+    {
+      "move_name": "Rising Slaughter",
+      "lookup_name": "RisingSlaughter",
+      "command": "D+2",
+      "type": "Mid",
+      "damage": 5.0,
+      "block_damage": 0.38,
+      "startup_frames": 12,
+      "active_frames": 4,
+      "recovery_frames": 22,
+      "block_advantage": -9,
+      "hit_advantage": 62,
+      "cancel_advantage": 19,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "D + Y",
+          "hex": "100004",
+          "decimal": 1048580,
+          "binary": "100000000000000000100"
+        }
+      ]
+    },
+    {
+      "move_name": "Face Break",
+      "lookup_name": "FaceBreak",
+      "command": "3",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 15,
+      "active_frames": 3,
+      "recovery_frames": 41,
+      "block_advantage": -7,
+      "hit_advantage": 25,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Power Drop",
+      "lookup_name": "PowerDrop",
+      "command": "B+3",
+      "type": "Mid",
+      "damage": 11.0,
+      "block_damage": 1.37,
+      "startup_frames": 32,
+      "active_frames": 4,
+      "recovery_frames": 34,
+      "block_advantage": -1,
+      "hit_advantage": 60,
+      "cancel_advantage": null,
+      "can_meter_burn": true,
+      "meter_burn_command": "R2 during the move (also used for Arena Transition)",
+      "command_mappings": [
+        {
+          "standard_mapping": "B + A",
+          "hex": "110002",
+          "decimal": 1114114,
+          "binary": "100010000000000000010"
+        }
+      ]
+    },
+    {
+      "move_name": "Devastator",
+      "lookup_name": "Devastator",
+      "command": "F+3",
+      "type": "Overhead",
+      "damage": 11.0,
+      "block_damage": 1.37,
+      "startup_frames": 30,
+      "active_frames": 3,
+      "recovery_frames": 24,
+      "block_advantage": 5,
+      "hit_advantage": 62,
+      "cancel_advantage": null,
+      "can_meter_burn": true,
+      "meter_burn_command": "R2 during the move",
+      "command_mappings": [
+        {
+          "standard_mapping": "F + A",
+          "hex": "110001",
+          "decimal": 1114113,
+          "binary": "100010000000000000001"
+        }
+      ]
+    },
+    {
+      "move_name": "Side Slam",
+      "lookup_name": "SideSlam",
+      "command": "D+3",
+      "type": "Low",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 19,
+      "active_frames": 2,
+      "recovery_frames": 31,
+      "block_advantage": -11,
+      "hit_advantage": 21,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "D + A",
+          "hex": "110004",
+          "decimal": 1114116,
+          "binary": "100010000000000000100"
+        }
+      ]
+    },
+    {
+      "move_name": "Demolisher (Jumping)",
+      "lookup_name": "Demolisher",
+      "command": "U+1",
+      "type": "Mid",
+      "damage": 5.0,
+      "block_damage": 0.38,
+      "startup_frames": 11,
+      "active_frames": 8,
+      "recovery_frames": 33,
+      "block_advantage": -19,
+      "hit_advantage": -1,
+      "cancel_advantage": 40,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "U + X",
+          "hex": "F0028",
+          "decimal": 983080,
+          "binary": "11110000000000101000"
+        }
+      ]
+    },
+    {
+      "move_name": "Pulverize (Jumping)",
+      "lookup_name": "Pulverize",
+      "command": "U+3",
+      "type": "Mid",
+      "damage": 11.0,
+      "block_damage": 0.82,
+      "startup_frames": 11,
+      "active_frames": 7,
+      "recovery_frames": 33,
+      "block_advantage": -15,
+      "hit_advantage": 36,
+      "cancel_advantage": 42,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "U + A",
+          "hex": "110028",
+          "decimal": 1114152,
+          "binary": "100010000000000101000"
+        }
+      ],
+      "air_movement_mapping": {
+        "requires_airborne": true,
+        "hex": "110004",
+        "decimal": 1114116,
+        "binary": "100010000000000000100"
+      }
+    },
+    {
+      "move_name": "Top Rope Crush (Jumping)",
+      "lookup_name": "TopRopeCrush",
+      "command": "U+2",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 13,
+      "active_frames": 2,
+      "recovery_frames": 33,
+      "block_advantage": -15,
+      "hit_advantage": 9,
+      "cancel_advantage": 36,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "U + Y",
+          "hex": "100028",
+          "decimal": 1048616,
+          "binary": "100000000000000101000"
+        }
+      ]
+    },
+    {
+      "move_name": "Body Splash (Jumping)",
+      "lookup_name": "BodySplash",
+      "command": "Air: D+3",
+      "type": "Mid",
+      "damage": 11.0,
+      "block_damage": 0.82,
+      "startup_frames": 11,
+      "active_frames": 7,
+      "recovery_frames": 33,
+      "block_advantage": -15,
+      "hit_advantage": 36,
+      "cancel_advantage": 42,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "notes": "The guide lists this under Jumping Attacks but prints the input as D+3; retained as published.",
+      "command_mappings": null,
+      "air_movement_mapping": {
+        "requires_airborne": true,
+        "hex": "110026",
+        "decimal": 1114150,
+        "binary": "100010000000000100110"
+      }
+    },
+    {
+      "move_name": "Back Throw",
+      "lookup_name": "BackThrow",
+      "command": "Throw / 1+3",
+      "type": "Throw",
+      "damage": 11.0,
+      "block_damage": null,
+      "startup_frames": 10,
+      "active_frames": 2,
+      "recovery_frames": 34,
+      "block_advantage": null,
+      "hit_advantage": 4,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null
+    },
+    {
+      "move_name": "Forward Throw",
+      "lookup_name": "ForwardThrow",
+      "command": "F+Throw / F+1+3",
+      "type": "Throw",
+      "damage": 11.0,
+      "block_damage": null,
+      "startup_frames": 10,
+      "active_frames": 2,
+      "recovery_frames": 34,
+      "block_advantage": null,
+      "hit_advantage": 4,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null
+    }
+  ],
+  "combo_attacks": [
+    {
+      "move_name": "Punching Bag",
+      "lookup_name": "PunchingBag",
+      "command": "1,1",
+      "type": "Mid",
+      "damage": 3.0,
+      "block_damage": 0.23,
+      "startup_frames": 7,
+      "active_frames": 2,
+      "recovery_frames": 31,
+      "block_advantage": -4,
+      "hit_advantage": 8,
+      "cancel_advantage": 18,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Overdose",
+      "lookup_name": "Overdose",
+      "command": "1,1,2",
+      "type": "Mid",
+      "damage": 14.0,
+      "block_damage": 1.05,
+      "startup_frames": 29,
+      "active_frames": 3,
+      "recovery_frames": 40,
+      "block_advantage": -26,
+      "hit_advantage": 4,
+      "cancel_advantage": 32,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Heavy Hammer",
+      "lookup_name": "HeavyHammer",
+      "command": "1,1,2,D",
+      "type": "Overhead",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 27,
+      "active_frames": 4,
+      "recovery_frames": 34,
+      "block_advantage": -11,
+      "hit_advantage": 35,
+      "cancel_advantage": 25,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "directional_mappings": {
+        "before_direction_input": [
+          {
+            "hex": "F0000",
+            "decimal": 983040,
+            "binary": "11110000000000000000"
+          },
+          {
+            "hex": "F0000",
+            "decimal": 983040,
+            "binary": "11110000000000000000"
+          },
+          {
+            "hex": "100000",
+            "decimal": 1048576,
+            "binary": "100000000000000000000"
+          }
+        ],
+        "after_or_with_direction_input": [
+          {
+            "hex": "100001",
+            "decimal": 1048577,
+            "binary": "100000000000000000001"
+          }
+        ]
+      }
+    },
+    {
+      "move_name": "Raw Deal",
+      "lookup_name": "RawDeal",
+      "command": "1,1,2,D,2",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 16,
+      "active_frames": 2,
+      "recovery_frames": 33,
+      "block_advantage": 2,
+      "hit_advantage": 36,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "directional_mappings": {
+        "before_direction_input": [
+          {
+            "hex": "F0000",
+            "decimal": 983040,
+            "binary": "11110000000000000000"
+          },
+          {
+            "hex": "F0000",
+            "decimal": 983040,
+            "binary": "11110000000000000000"
+          },
+          {
+            "hex": "100000",
+            "decimal": 1048576,
+            "binary": "100000000000000000000"
+          }
+        ],
+        "after_or_with_direction_input": [
+          {
+            "hex": "100001",
+            "decimal": 1048577,
+            "binary": "100000000000000000001"
+          },
+          {
+            "hex": "100000",
+            "decimal": 1048576,
+            "binary": "100000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "move_name": "Hard Time",
+      "lookup_name": "HardTime",
+      "command": "1,1,2,D,3",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 28,
+      "active_frames": 6,
+      "recovery_frames": 62,
+      "block_advantage": -5,
+      "hit_advantage": 38,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "directional_mappings": {
+        "before_direction_input": [
+          {
+            "hex": "F0000",
+            "decimal": 983040,
+            "binary": "11110000000000000000"
+          },
+          {
+            "hex": "F0000",
+            "decimal": 983040,
+            "binary": "11110000000000000000"
+          },
+          {
+            "hex": "100000",
+            "decimal": 1048576,
+            "binary": "100000000000000000000"
+          }
+        ],
+        "after_or_with_direction_input": [
+          {
+            "hex": "100001",
+            "decimal": 1048577,
+            "binary": "100000000000000000001"
+          },
+          {
+            "hex": "110000",
+            "decimal": 1114112,
+            "binary": "100010000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "move_name": "Feel The Pain",
+      "lookup_name": "FeelThePain",
+      "command": "1,1,3",
+      "type": "Overhead",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 24,
+      "active_frames": 3,
+      "recovery_frames": 29,
+      "block_advantage": 2,
+      "hit_advantage": 50,
+      "cancel_advantage": 34,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Bring It",
+      "lookup_name": "BringIt",
+      "command": "B+1,1",
+      "type": "Low",
+      "damage": 2.0,
+      "block_damage": 0.15,
+      "startup_frames": 20,
+      "active_frames": 2,
+      "recovery_frames": 19,
+      "block_advantage": -4,
+      "hit_advantage": 18,
+      "cancel_advantage": 25,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B + X",
+          "hex": "F0002",
+          "decimal": 983042,
+          "binary": "11110000000000000010"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Bitter Taste",
+      "lookup_name": "BitterTaste",
+      "command": "B+1,1,2",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 14,
+      "active_frames": 6,
+      "recovery_frames": 29,
+      "block_advantage": -2,
+      "hit_advantage": 44,
+      "cancel_advantage": 29,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B + X",
+          "hex": "F0002",
+          "decimal": 983042,
+          "binary": "11110000000000000010"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Dead One",
+      "lookup_name": "DeadOne",
+      "command": "1,2",
+      "type": "Mid",
+      "damage": 5.0,
+      "block_damage": 0.38,
+      "startup_frames": 14,
+      "active_frames": 4,
+      "recovery_frames": 38,
+      "block_advantage": -5,
+      "hit_advantage": 23,
+      "cancel_advantage": 32,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Final Strike",
+      "lookup_name": "FinalStrike",
+      "command": "1,2,3",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 6,
+      "active_frames": 7,
+      "recovery_frames": 34,
+      "block_advantage": -4,
+      "hit_advantage": 45,
+      "cancel_advantage": 18,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        },
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Death Row",
+      "lookup_name": "DeathRow",
+      "command": "2,2",
+      "type": "Mid",
+      "damage": 3.0,
+      "block_damage": 0.23,
+      "startup_frames": 15,
+      "active_frames": 2,
+      "recovery_frames": 29,
+      "block_advantage": -4,
+      "hit_advantage": 20,
+      "cancel_advantage": 22,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        },
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Venom Strength",
+      "lookup_name": "VenomStrength",
+      "command": "2,2,3",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 17,
+      "active_frames": 4,
+      "recovery_frames": 41,
+      "block_advantage": -8,
+      "hit_advantage": 40,
+      "cancel_advantage": 27,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        },
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        },
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Knightfall",
+      "lookup_name": "Knightfall",
+      "command": "B+2,1",
+      "type": "Overhead",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 21,
+      "active_frames": 4,
+      "recovery_frames": 30,
+      "block_advantage": 3,
+      "hit_advantage": 33,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B + Y",
+          "hex": "100002",
+          "decimal": 1048578,
+          "binary": "100000000000000000010"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Solitary Confinement",
+      "lookup_name": "SolitaryConfinement",
+      "command": "B+2,3",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 19,
+      "active_frames": 5,
+      "recovery_frames": 28,
+      "block_advantage": -16,
+      "hit_advantage": 40,
+      "cancel_advantage": 31,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B + Y",
+          "hex": "100002",
+          "decimal": 1048578,
+          "binary": "100000000000000000010"
+        },
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
+    },
+    {
+      "move_name": "Spine Buster",
+      "lookup_name": "SpineBuster",
+      "command": "F+2,D,1+3",
+      "type": "Throw",
+      "damage": 6.0,
+      "block_damage": null,
+      "startup_frames": 21,
+      "active_frames": 3,
+      "recovery_frames": 26,
+      "block_advantage": null,
+      "hit_advantage": 4,
+      "cancel_advantage": 52,
+      "can_meter_burn": true,
+      "meter_burn_command": "R2 at the end of the combo",
+      "command_mappings": null,
+      "directional_mappings": {
+        "complete_sequence": [
+          {
+            "hex": "100001",
+            "decimal": 1048577,
+            "binary": "100000000000000000001"
+          },
+          {
+            "hex": "140000",
+            "decimal": 1310720,
+            "binary": "101000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "move_name": "Veritas Liberat",
+      "lookup_name": "VeritasLiberat",
+      "command": "F+2,D+2",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 16,
+      "active_frames": 2,
+      "recovery_frames": 33,
+      "block_advantage": 2,
+      "hit_advantage": 36,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null
+    },
+    {
+      "move_name": "Osito's Secret",
+      "lookup_name": "OsitosSecret",
+      "command": "F+2,D+3",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 0.53,
+      "startup_frames": 28,
+      "active_frames": 6,
+      "recovery_frames": 62,
+      "block_advantage": -5,
+      "hit_advantage": 38,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "directional_mappings": {
+        "complete_sequence": [
+          {
+            "hex": "100001",
+            "decimal": 1048577,
+            "binary": "100000000000000000001"
+          },
+          {
+            "hex": "110000",
+            "decimal": 1114112,
+            "binary": "100010000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "move_name": "Spine Buster (Meter Burn)",
+      "lookup_name": "SpineBuster",
+      "command": "F+2,D,1+3, MB",
+      "type": "N/A",
+      "damage": 3.0,
+      "block_damage": null,
+      "startup_frames": 1,
+      "active_frames": null,
+      "recovery_frames": 171,
+      "block_advantage": null,
+      "hit_advantage": 4,
+      "cancel_advantage": null,
+      "can_meter_burn": true,
+      "meter_burn_command": null
+    }
+  ],
+  "special_moves": [
+    {
+      "move_name": "Raging Charge",
+      "lookup_name": "BN_JuggernautRun",
+      "command": "B,F+1",
+      "type": "Mid",
+      "damage": 15.0,
+      "block_damage": 2.88,
+      "startup_frames": 33,
+      "active_frames": 41,
+      "recovery_frames": 45,
+      "block_advantage": -12,
+      "hit_advantage": 16,
+      "cancel_advantage": 69,
+      "can_meter_burn": true,
+      "meter_burn_command": "R2 at the end of Raging Charge",
+      "notes": "Meter Burn version: Mid, damage 7.00, block damage 1.880, startup 23, active 8, recovery 55, block advantage -26, hit advantage 11, cancel N/A."
+    },
+    {
+      "move_name": "Ring Slam",
+      "lookup_name": "BN_ComboGrab",
+      "command": "D,B+1",
+      "type": "Unblockable",
+      "damage": 12.4,
+      "block_damage": null,
+      "startup_frames": 9,
+      "active_frames": 3,
+      "recovery_frames": 44,
+      "block_advantage": null,
+      "hit_advantage": 4,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "notes": "Grabs airborne opponents."
+    },
+    {
+      "move_name": "Mercenary's Elbow",
+      "lookup_name": "BN_PeoplesElbow",
+      "command": "B,F+2",
+      "type": "Overhead",
+      "damage": 10.0,
+      "block_damage": 2.25,
+      "startup_frames": 20,
+      "active_frames": 4,
+      "recovery_frames": 62,
+      "block_advantage": -29,
+      "hit_advantage": 9,
+      "cancel_advantage": 49,
+      "can_meter_burn": true,
+      "meter_burn_command": "R2 during Mercenary's Elbow",
+      "notes": "Meter Burn version: damage 5.00; startup 1, active N/A, recovery 144; block advantage N/A, hit advantage 9, cancel N/A."
+    },
+    {
+      "move_name": "Venom Uppercut",
+      "lookup_name": "BN_BigUppercut",
+      "command": "D,B+2",
+      "type": "Mid",
+      "damage": 10.0,
+      "block_damage": 2.25,
+      "startup_frames": 14,
+      "active_frames": 8,
+      "recovery_frames": 43,
+      "block_advantage": -24,
+      "hit_advantage": 20,
+      "cancel_advantage": 33,
+      "can_meter_burn": true,
+      "meter_burn_command": "R2 at the beginning of Venom Uppercut",
+      "notes": "Meter Burn version: Unblockable, damage 12.40; startup 8, active 2, recovery 15; block advantage N/A, hit advantage 9, cancel N/A."
+    },
+    {
+      "move_name": "Bane Bomb",
+      "lookup_name": "BN_AltBodyPress",
+      "command": "D,B,F+3",
+      "type": "Throw",
+      "damage": 12.0,
+      "block_damage": null,
+      "startup_frames": 20,
+      "active_frames": 3,
+      "recovery_frames": 21,
+      "block_advantage": null,
+      "hit_advantage": 5,
+      "cancel_advantage": 72,
+      "can_meter_burn": true,
+      "meter_burn_command": "R2 during Bane Bomb",
+      "notes": "Meter Burn version: damage 13.00; startup 1, active N/A, recovery 119; block advantage N/A, hit advantage 5, cancel N/A."
+    },
+    {
+      "move_name": "Raging Charge (Meter Burn)",
+      "lookup_name": "BN_JuggernautRun",
+      "command": "B,F+1, MB",
+      "type": "Mid",
+      "damage": 7.0,
+      "block_damage": 1.88,
+      "startup_frames": 23,
+      "active_frames": 8,
+      "recovery_frames": 55,
+      "block_advantage": -26,
+      "hit_advantage": 11,
+      "cancel_advantage": null,
+      "can_meter_burn": true,
+      "meter_burn_command": null
+    },
+    {
+      "move_name": "Mercenary's Elbow (Meter Burn)",
+      "lookup_name": "BN_PeoplesElbow",
+      "command": "B,F+2, MB",
+      "type": "N/A",
+      "damage": 5.0,
+      "block_damage": null,
+      "startup_frames": 1,
+      "active_frames": null,
+      "recovery_frames": 144,
+      "block_advantage": null,
+      "hit_advantage": 9,
+      "cancel_advantage": null,
+      "can_meter_burn": true,
+      "meter_burn_command": null
+    },
+    {
+      "move_name": "Venom Uppercut (Meter Burn)",
+      "lookup_name": "BN_BigUppercut",
+      "command": "D,B+2, MB",
+      "type": "Unblockable",
+      "damage": 12.4,
+      "block_damage": null,
+      "startup_frames": 8,
+      "active_frames": 2,
+      "recovery_frames": 15,
+      "block_advantage": null,
+      "hit_advantage": 9,
+      "cancel_advantage": null,
+      "can_meter_burn": true,
+      "meter_burn_command": null
+    },
+    {
+      "move_name": "Bane Bomb (Meter Burn)",
+      "lookup_name": "BN_AltBodyPress",
+      "command": "D,B,F+3, MB",
+      "type": "N/A",
+      "damage": 13.0,
+      "block_damage": null,
+      "startup_frames": 1,
+      "active_frames": null,
+      "recovery_frames": 119,
+      "block_advantage": null,
+      "hit_advantage": 5,
+      "cancel_advantage": null,
+      "can_meter_burn": true,
+      "meter_burn_command": null
+    }
+  ],
+  "character_power": [
+    {
+      "move_name": "Venom Boost",
+      "lookup_name": "BN_VenomBoost",
+      "command": "4",
+      "type": "N/A",
+      "damage": null,
+      "block_damage": null,
+      "startup_frames": 1,
+      "active_frames": null,
+      "recovery_frames": 0,
+      "block_advantage": null,
+      "hit_advantage": null,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "notes": "Venom has three levels. Each level increases Bane's damage and adds armor to specials; after it expires, Bane becomes weakened. The guide notes the weakened state reduces damage, increases damage taken, and slows movement."
+    }
+  ],
+  "super_move": [
+    {
+      "move_name": "Vengeance of Bane",
+      "lookup_name": "BN_SUPERMOVE",
+      "command": "L2+R2",
+      "type": "Low",
+      "damage": 33.8,
+      "block_damage": 5.75,
+      "startup_frames": 10,
+      "active_frames": 5,
+      "recovery_frames": 45,
+      "block_advantage": -13,
+      "hit_advantage": 6,
+      "cancel_advantage": null,
+      "can_meter_burn": false,
+      "meter_burn_command": null,
+      "notes": "The uploaded lookup-name file spells the move name 'Vegeance of Bane'; corrected here to the official spelling used by the move-list guide."
+    }
+  ],
+  "movement_mapping_layout": {
+    "direction_moves": {
+      "1": "String in memory before direction input",
+      "2": "String in memory after/with direction input",
+      "unsuffixed_entry": "Complete sequence supplied without a separate before/after group"
+    },
+    "air_moves": "Move input is valid only while the character is in the air"
+  },
+  "movement_mapping_note": "Additional movement encodings are transcribed from bane_unusual-code_moves.json. Hex values are converted to decimal and base-2 binary. Directional sequence groups 1 and 2 retain the source file's layout meanings; air move mappings are marked as requiring the character to be airborne."
+}

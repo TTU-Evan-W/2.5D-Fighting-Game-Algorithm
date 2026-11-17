@@ -1,0 +1,65 @@
+
+ALGORITHM BruteForceCPU
+
+INPUT:
+    player_health
+    opponent_health
+    distance_between_players
+    available_moves
+    opponent_state
+
+OUTPUT:
+    selected_move
+
+BEGIN
+
+    best_move = NULL
+    highest_score = -INFINITY
+
+    FOR each move IN available_moves:
+
+        // Check whether the move can be performed
+        IF move is valid:
+
+            // Check directional requirements
+            IF move requires direction:
+                IF required direction is not available:
+                    CONTINUE
+
+            // Check airborne requirements
+            IF move requires player to be airborne:
+                IF player is not airborne:
+                    CONTINUE
+
+            // Evaluate the move
+            score = 0
+
+            score = score + move.damage
+
+            IF move is unblockable:
+                score = score + 10
+
+            IF move has positive frame advantage:
+                score = score + 5
+
+            IF move can hit opponent at current distance:
+                score = score + 10
+            ELSE:
+                score = score - 20
+
+            IF opponent is blocking:
+                IF move is a throw:
+                    score = score + 10
+
+            // Keep the highest scoring move
+            IF score > highest_score:
+                highest_score = score
+                best_move = move
+
+    // Execute the selected move
+    IF best_move is not NULL:
+        EXECUTE best_move
+    ELSE:
+        EXECUTE defensive_action
+
+END
