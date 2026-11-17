@@ -17,3 +17,7 @@
 7. ctrl+slift+p and type again: CMake: Select a Kit and press enter
 8. Select the GCC 13.1.0-x86-64-w64-mingw32 (should have a file path to the right that includes '.dependencies' in it)
 9. Click the play button at the bottom left of the VSCode window. This will compile and run the project
+
+- If encountering any build/run issues: 
+- Delete the 'build' folder and try again. 
+- The build folder caches the cmake configuration and may not always reflect any changes in the CMakeLists.txt file
