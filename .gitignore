@@ -1,6 +1,10 @@
 # CMake build folder 
 build/
 
+# System-specific dependency files/folders
+.dependencies/
+aqtinstall.log
+
 # mac junk file
 .DS_Store
 
