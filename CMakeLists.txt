@@ -4,12 +4,9 @@ cmake_minimum_required(VERSION 3.21)
 # Project configuration
 # ----------------------------------
 
-set(PROJECT_NAME MyProject)
+set(PROJECT_NAME FightingGameSimulator)
 
-# ----------------------------------
-# Local Qt / MinGW installation
-# ----------------------------------
-
+if(WIN32) # Dependency configuration for windows only
 set(DEPENDENCIES_DIR "${CMAKE_SOURCE_DIR}/.dependencies/Qt")
 
 set(QT_VERSION "6.10.0")
@@ -29,6 +26,8 @@ set(CMAKE_MAKE_PROGRAM
 
 # Tell CMake where Qt is installed
 set(CMAKE_PREFIX_PATH "${QT_ROOT}")
+
+endif()
 
 project(FightingGameSimulator VERSION 1.0 LANGUAGES CXX)
 

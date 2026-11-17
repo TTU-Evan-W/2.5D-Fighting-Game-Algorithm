@@ -1,5 +1,12 @@
-- aqtinstall requires Visual C++ build tools (not the redistributable version) version 14 or greater to install (https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+- How to build and run program
 
-1. Install Visual C++ build tools 14 @ https://visualstudio.microsoft.com/visual-cpp-build-tools/
-2. Open powershell and `cd` into the root directory of this project
-3. Run this powershell command: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
+- How to build:
+1. Install Visual C++ build tools @ https://visualstudio.microsoft.com/visual-cpp-build-tools/
+2. Install Python 3 
+3. Install CMake
+4. Open powershell and `cd` into the root directory of this project
+5. Run this powershell command: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
+
+- How to run:
+1. Install VSCode extensions for CMake, Python, C++, and Qt Extension Pack
+2. 
