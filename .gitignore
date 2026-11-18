@@ -5,6 +5,9 @@ build/
 .dependencies/
 aqtinstall.log
 
+# random binaries from code_examples directory
+main
+
 # mac junk file
 .DS_Store
 

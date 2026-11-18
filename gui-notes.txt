@@ -1,0 +1,5 @@
+remove transfer control button
+add agorithm status led (running/not running)
+radio button to select bot control between player 1 and 2
+third training button
+display error (using atomic variable?)
