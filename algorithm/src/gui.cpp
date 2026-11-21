@@ -7,7 +7,9 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QRadioButton>
 #include <QStatusBar>
+#include <QTimer>
 #include <QVBoxLayout>
 #include <QDebug>
 
@@ -24,10 +26,18 @@ MainWindow::MainWindow(QWidget *parent)
 
     createUI();
     applyStyle();
-    updateCharacterLists();
-    updateActivePlayer();
 
-    statusBar()->showMessage("Ready. Controller is in virtual mode.");
+    // Monitor algorithm status
+    statusTimer = new QTimer(this);
+
+    connect(statusTimer, &QTimer::timeout,
+            this, &MainWindow::updateAlgorithmStatus);
+
+    statusTimer->start(100);
+
+    updateAlgorithmStatus();
+
+    statusBar()->showMessage("Ready.");
 }
 
 // ==========================================
@@ -43,11 +53,14 @@ void MainWindow::createUI()
     root->setSpacing(14);
 
     // Heading
-    auto *heading = new QLabel("FIGHTING GAME SIMULATOR");
+    auto *heading = new QLabel(
+        "FIGHTING GAME SIMULATOR"
+    );
+
     heading->setObjectName("heading");
 
     auto *subheading = new QLabel(
-        "Configure players, test controller inputs, and run algorithms"
+        "Configure your game and run combat algorithms"
     );
 
     subheading->setObjectName("subheading");
@@ -58,14 +71,8 @@ void MainWindow::createUI()
     // Game selection
     root->addWidget(createGameGroup());
 
-    // Player configuration
-    auto *playerLayout = new QHBoxLayout;
-    playerLayout->setSpacing(14);
-
-    playerLayout->addWidget(createPlayerGroup(1));
-    playerLayout->addWidget(createPlayerGroup(2));
-
-    root->addLayout(playerLayout, 2);
+    // Bot control selection
+    root->addWidget(createBotControlGroup());
 
     // Controller and algorithm configuration
     auto *bottomLayout = new QHBoxLayout;
@@ -74,41 +81,7 @@ void MainWindow::createUI()
     bottomLayout->addWidget(createControllerGroup(), 3);
     bottomLayout->addWidget(createAlgorithmGroup(), 2);
 
-    root->addLayout(bottomLayout, 3);
-
-    // Bottom action buttons
-    auto *actionLayout = new QHBoxLayout;
-    actionLayout->addStretch();
-
-    auto *releaseButton = new QPushButton("RELEASE ALL BUTTONS");
-    releaseButton->setObjectName("dangerButton");
-
-    transferButton = new QPushButton;
-    transferButton->setObjectName("accentButton");
-
-    connect(releaseButton, &QPushButton::clicked,
-            this, [this]() {
-        releaseAllButtons();
-        statusBar()->showMessage(
-            "All controller buttons released.", 3000
-        );
-    });
-
-    connect(transferButton, &QPushButton::clicked,
-            this, [this]() {
-        activePlayer = (activePlayer == 1) ? 2 : 1;
-        updateActivePlayer();
-
-        statusBar()->showMessage(
-            QString("Control transferred to Player %1.")
-                .arg(activePlayer), 3000
-        );
-    });
-
-    actionLayout->addWidget(releaseButton);
-    actionLayout->addWidget(transferButton);
-
-    root->addLayout(actionLayout);
+    root->addLayout(bottomLayout, 1);
 
     setCentralWidget(central);
 }
@@ -138,84 +111,63 @@ QWidget *MainWindow::createGameGroup()
     connect(gameSelector,
             &QComboBox::currentTextChanged,
             this,
-            [this]() {
-                updateCharacterLists();
+            [this](const QString &game) {
+                statusBar()->showMessage(
+                    "Selected game: " + game, 2500
+                );
             });
 
     return group;
 }
 
 // ==========================================
-// Player Configuration
+// Bot Control Selection
 // ==========================================
 
-QWidget *MainWindow::createPlayerGroup(int player)
+QWidget *MainWindow::createBotControlGroup()
 {
-    auto *group = new QGroupBox(
-        QString("PLAYER %1").arg(player)
-    );
+    auto *group = new QGroupBox("BOT CONTROL");
+    auto *layout = new QHBoxLayout(group);
 
-    auto *layout = new QGridLayout(group);
+    player1Radio = new QRadioButton("Player 1");
+    player2Radio = new QRadioButton("Player 2");
 
-    auto *controller = new QComboBox;
+    // Default bot-controlled player
+    player1Radio->setChecked(true);
 
-    controller->addItems({
-        "Controller 1",
-        "Controller 2",
-        "Keyboard"
+    layout->addWidget(new QLabel("Bot controls:"));
+    layout->addWidget(player1Radio);
+    layout->addWidget(player2Radio);
+    layout->addStretch();
+
+    connect(player1Radio, &QRadioButton::toggled,
+            this, [this](bool checked) {
+        if (checked) {
+            statusBar()->showMessage(
+                "Bot control assigned to Player 1.", 2500
+            );
+        }
     });
 
-    auto *character = new QComboBox;
-    character->setMinimumWidth(190);
-
-    // Store player-specific widgets
-    if (player == 1) {
-        player1Controller = controller;
-        player1Character = character;
-    }
-    else {
-        player2Controller = controller;
-        player2Character = character;
-    }
-
-    layout->addWidget(new QLabel("Input device"), 0, 0);
-    layout->addWidget(controller, 0, 1);
-
-    layout->addWidget(new QLabel("Character"), 1, 0);
-    layout->addWidget(character, 1, 1);
-
-    auto *state = new QLabel;
-
-    if (player == 1) {
-        player1State = state;
-    }
-    else {
-        player2State = state;
-    }
-
-    layout->addWidget(state, 2, 0, 1, 2);
-
-    connect(controller,
-            &QComboBox::currentTextChanged,
-            this,
-            [this, player](const QString &device) {
-                statusBar()->showMessage(
-                    QString("Player %1 input device: %2")
-                        .arg(player).arg(device), 2500
-                );
-            });
-
-    connect(character,
-            &QComboBox::currentTextChanged,
-            this,
-            [this, player](const QString &name) {
-                statusBar()->showMessage(
-                    QString("Player %1 character: %2")
-                        .arg(player).arg(name), 2500
-                );
-            });
+    connect(player2Radio, &QRadioButton::toggled,
+            this, [this](bool checked) {
+        if (checked) {
+            statusBar()->showMessage(
+                "Bot control assigned to Player 2.", 2500
+            );
+        }
+    });
 
     return group;
+}
+
+// ==========================================
+// Get Selected Bot Player
+// ==========================================
+
+int MainWindow::selectedBotPlayer() const
+{
+    return player1Radio->isChecked() ? 1 : 2;
 }
 
 // ==========================================
@@ -226,11 +178,6 @@ QWidget *MainWindow::createControllerGroup()
 {
     auto *group = new QGroupBox("VIRTUAL CONTROLLER");
     auto *outer = new QVBoxLayout(group);
-
-    activePlayerLabel = new QLabel;
-    activePlayerLabel->setObjectName("activePlayerLabel");
-
-    outer->addWidget(activePlayerLabel);
 
     auto *grid = new QGridLayout;
     grid->setSpacing(7);
@@ -251,7 +198,7 @@ QWidget *MainWindow::createControllerGroup()
     addVirtualButton(grid, "LB", "LB", 3, 0);
     addVirtualButton(grid, "RB", "RB", 3, 2);
 
-    // Trigger buttons
+    // Triggers
     addVirtualButton(grid, "LT", "LT", 4, 0);
     addVirtualButton(grid, "RT", "RT", 4, 2);
 
@@ -270,11 +217,28 @@ QWidget *MainWindow::createControllerGroup()
 
     outer->addWidget(hint);
 
+    // Release all buttons
+    auto *releaseButton = new QPushButton(
+        "RELEASE ALL BUTTONS"
+    );
+
+    releaseButton->setObjectName("dangerButton");
+
+    connect(releaseButton, &QPushButton::clicked,
+            this, [this]() {
+        releaseAllButtons();
+        statusBar()->showMessage(
+            "All controller buttons released.", 2500
+        );
+    });
+
+    outer->addWidget(releaseButton);
+
     return group;
 }
 
 // ==========================================
-// Create Individual Virtual Buttons
+// Individual Virtual Buttons
 // ==========================================
 
 void MainWindow::addVirtualButton(
@@ -291,10 +255,6 @@ void MainWindow::addVirtualButton(
     button->setMinimumSize(58, 48);
     button->setObjectName("virtualButton");
 
-    button->setToolTip(
-        QString("Virtual input: %1").arg(inputName)
-    );
-
     connect(button, &QPushButton::toggled,
             this, [this, inputName](bool pressed) {
 
@@ -302,12 +262,12 @@ void MainWindow::addVirtualButton(
 
         qDebug().noquote()
             << QString("Player %1: %2 %3")
-                   .arg(activePlayer)
+                   .arg(selectedBotPlayer())
                    .arg(inputName, action);
 
         statusBar()->showMessage(
             QString("Player %1 — %2 %3")
-                .arg(activePlayer)
+                .arg(selectedBotPlayer())
                 .arg(inputName, action),
             1800
         );
@@ -319,7 +279,7 @@ void MainWindow::addVirtualButton(
 }
 
 // ==========================================
-// Algorithm Selection
+// Algorithm Configuration
 // ==========================================
 
 QWidget *MainWindow::createAlgorithmGroup()
@@ -340,48 +300,68 @@ QWidget *MainWindow::createAlgorithmGroup()
     });
 
     auto *description = new QLabel(
-        "Choose the strategy that will generate controller inputs. "
-        "Algorithm execution will be connected to the backend."
+        "Select the algorithm used to generate controller inputs."
     );
 
     description->setObjectName("hint");
     description->setWordWrap(true);
 
+    // Algorithm status
+    auto *statusGroup = new QGroupBox("ALGORITHM STATUS");
+    auto *statusLayout = new QVBoxLayout(statusGroup);
+
+    statusLED = new QLabel;
+    statusLED->setObjectName("statusLED");
+
+    errorLabel = new QLabel;
+    errorLabel->setObjectName("errorLabel");
+    errorLabel->setWordWrap(true);
+    errorLabel->hide();
+
+    statusLayout->addWidget(statusLED);
+    statusLayout->addWidget(errorLabel);
+
+    // Run and stop
     auto *runButton = new QPushButton("RUN ALGORITHM");
     runButton->setObjectName("accentButton");
 
     auto *stopButton = new QPushButton("STOP");
     stopButton->setObjectName("dangerButton");
 
-    connect(algorithmSelector,
-            &QComboBox::currentTextChanged,
-            this,
-            [this](const QString &name) {
-                statusBar()->showMessage(
-                    "Selected algorithm: " + name, 2500
-                );
-            });
-
     connect(runButton, &QPushButton::clicked,
             this, [this]() {
+
+        // Placeholder until algorithm engine is connected
+        {
+            std::lock_guard<std::mutex> lock(errorMutex);
+            algorithmError.clear();
+        }
+
+        setAlgorithmRunning();
+
         statusBar()->showMessage(
-            "Run requested: " + algorithmSelector->currentText()
-            + " (backend not connected).", 4000
+            QString("Starting %1 for Player %2.")
+                .arg(algorithmSelector->currentText())
+                .arg(selectedBotPlayer())
         );
     });
 
     connect(stopButton, &QPushButton::clicked,
             this, [this]() {
+
         releaseAllButtons();
+        setAlgorithmStopped();
 
         statusBar()->showMessage(
-            "Stop requested. Virtual inputs released.", 3000
+            "Algorithm stopped.", 2500
         );
     });
 
     layout->addWidget(new QLabel("Algorithm mode"));
     layout->addWidget(algorithmSelector);
     layout->addWidget(description);
+
+    layout->addWidget(statusGroup);
 
     layout->addStretch();
 
@@ -392,108 +372,108 @@ QWidget *MainWindow::createAlgorithmGroup()
 }
 
 // ==========================================
-// Character Lists
+// Algorithm Status Management
 // ==========================================
 
-QStringList MainWindow::mk11Characters() const
+void MainWindow::setAlgorithmRunning()
 {
-    return {
-        "Baraka",
-        "Cassie Cage",
-        "Cetrion",
-        "D'Vorah",
-        "Erron Black",
-        "Frost",
-        "Geras",
-        "Jacqui Briggs",
-        "Jade",
-        "Jax Briggs",
-        "Johnny Cage",
-        "Kabal",
-        "Kano",
-        "Kitana",
-        "Kollector",
-        "Kotal Kahn",
-        "Kung Lao",
-        "Liu Kang",
-        "Noob Saibot",
-        "Raiden",
-        "Scorpion",
-        "Shang Tsung",
-        "Shao Kahn",
-        "Skarlet",
-        "Sonya Blade",
-        "Sub-Zero",
-        "Terminator",
-        "Nightwolf",
-        "Sindel",
-        "Spawn",
-        "Fujin",
-        "Sheeva",
-        "Robocop",
-        "Rambo"
-    };
+    algorithmStatus.store(
+        AlgorithmStatus::Running,
+        std::memory_order_release
+    );
 }
 
-QStringList MainWindow::injusticeCharacters() const
+void MainWindow::setAlgorithmStopped()
 {
-    return {
-        "Aquaman",
-        "Atrocitus",
-        "Bane",
-        "Batman",
-        "Black Adam",
-        "Black Canary",
-        "Blue Beetle",
-        "Brainiac",
-        "Captain Cold",
-        "Cheetah",
-        "Cyborg",
-        "Darkseid",
-        "Deadshot",
-        "Doctor Fate",
-        "Firestorm",
-        "Flash",
-        "Green Arrow",
-        "Green Lantern",
-        "Harley Quinn",
-        "Hellboy",
-        "Joker",
-        "Poison Ivy",
-        "Red Hood",
-        "Robin",
-        "Scarecrow",
-        "Starfire",
-        "Supergirl",
-        "Superman",
-        "Swamp Thing",
-        "Wonder Woman",
-        "Enchantress",
-        "The Atom",
-        "TMNT"
-    };
+    {
+        std::lock_guard<std::mutex> lock(errorMutex);
+        algorithmError.clear();
+    }
+
+    algorithmStatus.store(
+        AlgorithmStatus::NotRunning,
+        std::memory_order_release
+    );
 }
 
-void MainWindow::updateCharacterLists()
+void MainWindow::setAlgorithmError(const QString &error)
 {
-    QStringList characters;
-
-    if (gameSelector->currentIndex() == 0) {
-        characters = mk11Characters();
-    }
-    else {
-        characters = injusticeCharacters();
+    {
+        std::lock_guard<std::mutex> lock(errorMutex);
+        algorithmError = error;
     }
 
-    player1Character->clear();
-    player2Character->clear();
-
-    player1Character->addItems(characters);
-    player2Character->addItems(characters);
+    algorithmStatus.store(
+        AlgorithmStatus::Error,
+        std::memory_order_release
+    );
 }
 
 // ==========================================
-// Controller Management
+// Update Algorithm Status Display
+// ==========================================
+
+void MainWindow::updateAlgorithmStatus()
+{
+    AlgorithmStatus currentStatus = algorithmStatus.load(
+        std::memory_order_acquire
+    );
+
+    switch (currentStatus) {
+
+    case AlgorithmStatus::NotRunning:
+
+        statusLED->setText("● NOT RUNNING");
+
+        statusLED->setStyleSheet(
+            "color: #9ba4b5; font-weight: bold;"
+        );
+
+        errorLabel->hide();
+
+        break;
+
+    case AlgorithmStatus::Running:
+
+        statusLED->setText("● RUNNING");
+
+        statusLED->setStyleSheet(
+            "color: #75d69a; font-weight: bold;"
+        );
+
+        errorLabel->hide();
+
+        break;
+
+    case AlgorithmStatus::Error:
+    {
+        statusLED->setText("● ERROR");
+
+        statusLED->setStyleSheet(
+            "color: #ff5964; font-weight: bold;"
+        );
+
+        QString error;
+
+        {
+            std::lock_guard<std::mutex> lock(errorMutex);
+            error = algorithmError;
+        }
+
+        errorLabel->setText(
+            "Algorithm Error: " + error
+        );
+
+        errorLabel->show();
+
+        break;
+    }
+
+    }
+}
+
+// ==========================================
+// Release All Buttons
 // ==========================================
 
 void MainWindow::releaseAllButtons()
@@ -501,41 +481,6 @@ void MainWindow::releaseAllButtons()
     for (auto *button : virtualButtons) {
         button->setChecked(false);
     }
-}
-
-void MainWindow::updateActivePlayer()
-{
-    player1State->setText(
-        activePlayer == 1 ? "● ACTIVE PLAYER" : "○ STANDBY"
-    );
-
-    player2State->setText(
-        activePlayer == 2 ? "● ACTIVE PLAYER" : "○ STANDBY"
-    );
-
-    player1State->setObjectName(
-        activePlayer == 1 ? "activeState" : "standbyState"
-    );
-
-    player2State->setObjectName(
-        activePlayer == 2 ? "activeState" : "standbyState"
-    );
-
-    player1State->style()->unpolish(player1State);
-    player1State->style()->polish(player1State);
-
-    player2State->style()->unpolish(player2State);
-    player2State->style()->polish(player2State);
-
-    activePlayerLabel->setText(
-        QString("CURRENT CONTROL: PLAYER %1").arg(activePlayer)
-    );
-
-    transferButton->setText(
-        activePlayer == 1
-            ? "TRANSFER CONTROL → PLAYER 2"
-            : "TRANSFER CONTROL → PLAYER 1"
-    );
 }
 
 // ==========================================
@@ -591,6 +536,16 @@ void MainWindow::applyStyle()
             selection-background-color: #1769aa;
         }
 
+        QRadioButton {
+            spacing: 8px;
+            padding: 5px;
+        }
+
+        QRadioButton::indicator {
+            width: 17px;
+            height: 17px;
+        }
+
         QPushButton {
             background: #2a3240;
             border: 1px solid #465267;
@@ -634,14 +589,9 @@ void MainWindow::applyStyle()
             background: #a83b4b;
         }
 
-        QLabel#activePlayerLabel, QLabel#activeState {
-            color: #75d69a;
-            font-weight: 800;
-        }
-
-        QLabel#standbyState {
-            color: #8d96a6;
-            font-weight: 700;
+        QLabel#errorLabel {
+            color: #ff5964;
+            font-weight: bold;
         }
 
         QStatusBar {

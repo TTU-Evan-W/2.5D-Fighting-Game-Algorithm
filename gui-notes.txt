@@ -1,5 +1,7 @@
+remove player 1 and player 2 menus with input device, character, and active player/standby text 
 remove transfer control button
-add agorithm status led (running/not running)
-radio button to select bot control between player 1 and 2
+add radio button to select bot control between player 1 and 2
+add algorithm status led (running/not running/error)
+if theres an error while algorithm is running, display error (using atomic variable?)
+
 third training button
-display error (using atomic variable?)

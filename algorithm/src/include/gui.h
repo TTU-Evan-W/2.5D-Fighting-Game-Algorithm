@@ -1,14 +1,20 @@
+
 #ifndef GUI_H
 #define GUI_H
 
 #include <QMainWindow>
 #include <QList>
+#include <QString>
+
+#include <atomic>
+#include <mutex>
 
 class QComboBox;
 class QPushButton;
 class QLabel;
-
 class QGridLayout;
+class QRadioButton;
+class QTimer;
 
 class MainWindow : public QMainWindow
 {
@@ -18,41 +24,57 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override = default;
 
+    // Algorithm status management
+    enum class AlgorithmStatus {
+        NotRunning,
+        Running,
+        Error
+    };
+
+    void setAlgorithmRunning();
+    void setAlgorithmStopped();
+    void setAlgorithmError(const QString &error);
+
+    // Selected bot player
+    int selectedBotPlayer() const;
+
 private:
     // Game selection
     QComboBox *gameSelector;
 
-    // Player configuration
-    QComboBox *player1Character;
-    QComboBox *player2Character;
-
-    QComboBox *player1Controller;
-    QComboBox *player2Controller;
+    // Bot player selection
+    QRadioButton *player1Radio;
+    QRadioButton *player2Radio;
 
     // Algorithm selection
     QComboBox *algorithmSelector;
 
-    // Player status
-    QLabel *activePlayerLabel;
-    QLabel *player1State;
-    QLabel *player2State;
-
-    // Control management
-    QPushButton *transferButton;
-
     // Virtual controller
     QList<QPushButton *> virtualButtons;
 
-    int activePlayer = 1;
+    // Algorithm status display
+    QLabel *statusLED;
+    QLabel *errorLabel;
+
+    // Algorithm status tracking
+    std::atomic<AlgorithmStatus> algorithmStatus {
+        AlgorithmStatus::NotRunning
+    };
+
+    std::mutex errorMutex;
+    QString algorithmError;
+
+    QTimer *statusTimer;
 
     // GUI construction
     void createUI();
+
     QWidget *createGameGroup();
-    QWidget *createPlayerGroup(int player);
+    QWidget *createBotControlGroup();
     QWidget *createControllerGroup();
     QWidget *createAlgorithmGroup();
 
-    // Virtual controller functionality
+    // Virtual controller
     void addVirtualButton(
         QGridLayout *grid,
         const QString &label,
@@ -62,13 +84,9 @@ private:
     );
 
     void releaseAllButtons();
-    void updateActivePlayer();
 
-    // Game functionality
-    void updateCharacterLists();
-
-    QStringList mk11Characters() const;
-    QStringList injusticeCharacters() const;
+    // Algorithm status
+    void updateAlgorithmStatus();
 
     // Styling
     void applyStyle();
