@@ -1,0 +1,95 @@
+
+#ifndef GUI_H
+#define GUI_H
+
+#include <QMainWindow>
+#include <QList>
+#include <QString>
+
+#include <atomic>
+#include <mutex>
+
+class QComboBox;
+class QPushButton;
+class QLabel;
+class QGridLayout;
+class QRadioButton;
+class QTimer;
+
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+    ~MainWindow() override = default;
+
+    // Algorithm status management
+    enum class AlgorithmStatus {
+        NotRunning,
+        Running,
+        Error
+    };
+
+    void setAlgorithmRunning();
+    void setAlgorithmStopped();
+    void setAlgorithmError(const QString &error);
+
+    // Selected bot player
+    int selectedBotPlayer() const;
+
+private:
+    // Game selection
+    QComboBox *gameSelector;
+
+    // Bot player selection
+    QRadioButton *player1Radio;
+    QRadioButton *player2Radio;
+
+    // Algorithm selection
+    QComboBox *algorithmSelector;
+
+    // Virtual controller
+    QList<QPushButton *> virtualButtons;
+
+    // Algorithm status display
+    QLabel *statusLED;
+    QLabel *errorLabel;
+
+    // Algorithm status tracking
+    std::atomic<AlgorithmStatus> algorithmStatus {
+        AlgorithmStatus::NotRunning
+    };
+
+    std::mutex errorMutex;
+    QString algorithmError;
+
+    QTimer *statusTimer;
+
+    // GUI construction
+    void createUI();
+
+    QWidget *createGameGroup();
+    QWidget *createBotControlGroup();
+    QWidget *createControllerGroup();
+    QWidget *createAlgorithmGroup();
+
+    // Virtual controller
+    void addVirtualButton(
+        QGridLayout *grid,
+        const QString &label,
+        const QString &inputName,
+        int row,
+        int column
+    );
+
+    void releaseAllButtons();
+
+    // Algorithm status
+    void updateAlgorithmStatus();
+
+    // Styling
+    void applyStyle();
+};
+
+#endif // GUI_H
