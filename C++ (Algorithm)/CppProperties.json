@@ -17,8 +17,7 @@
       "includePath": [
         "${env.INCLUDE}",
         "${workspaceRoot}\\**",
-        // "${workspaceRoot}\\..\\additional_cpp_libraries\\pybind11-3.1.0\\include\\", // Not needed because of the below marker
-        "${workspaceRoot}\\..\\additional_cpp_libraries\\**",
+        "${workspaceRoot}\\..\\cpp_libraries\\**",
         "${env.PYTHON_39_INC}",
         "${env.PYTHON_310_INC}",
         "${env.PYTHON_311_INC}",
