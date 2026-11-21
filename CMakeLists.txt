@@ -37,6 +37,9 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 
+# Automatically finds Python 3 and its C headers/libraries
+find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
+
 qt_add_executable(FightingGameSimulator
     algorithm/src/main.cpp
     algorithm/src/include/gui.h
@@ -46,7 +49,7 @@ qt_add_executable(FightingGameSimulator
     algorithm/src/create_map.cpp
 )
 
-target_link_libraries(FightingGameSimulator PRIVATE Qt6::Widgets)
+target_link_libraries(FightingGameSimulator PRIVATE Qt6::Widgets Python3::Python)
 
 if(WIN32)
     set_target_properties(FightingGameSimulator PROPERTIES WIN32_EXECUTABLE TRUE)
