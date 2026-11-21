@@ -16,8 +16,8 @@
 
 ## Repository Structure
 ```
-├── /cpp_libraries              # Additional C++ Libraries used (Created during installation instructions)
-├── /C++ (Algorithm)            # Modular C++ source and header files as well as JSON files of character move info (Memory scanning, Parser, Algorithms)
+├── /.dependencies              # Additional C++ Libraries used (Created during installation instructions)
+├── /algorithm                  # Modular C++ source and header files as well as JSON files of character move info (Memory scanning, Parser, Algorithms)
 ├── /code_examples              # C++ code examples for GUI
 ├── /Python (GamepadInput)      # Modular Python source files (GamepadInput handling, TCP gamepad pass-thru)
 ├── /Results                    # Presentation slide decks and recordings for project delivery
@@ -32,7 +32,7 @@
 - **C++ Libraries**
   - [asio](https://github.com/chriskohlhoff/asio)
 	- For TCP communication between the two machines.
-  - [nlohmann/json]()???
+  - [nlohmann/json](https://github.com/nlohmann/json)
 	- For parsing JSON files containing character move information.
   - [pybind11](https://github.com/pybind/pybind11)
 	- For running Python code in C++. Specifically controlling gamepad input.
@@ -99,8 +99,8 @@ git clone https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm.git
 cd "2.5D-Fighting-Game-Algorithm"
 
 # Download pybind11-3.1.0 & asio (for C++ Libraries)
-git clone --branch v3.1.0 --depth 1 https://github.com/pybind/pybind11.git "cpp_libraries/pybind11-3.1.0"
-git clone --branch asio-1-38-2 --depth 1 https://github.com/chriskohlhoff/asio.git "cpp_libraries/asio-master"
+git clone --branch v3.1.0 --depth 1 https://github.com/pybind/pybind11.git ".dependencies/pybind11-3.1.0"
+git clone --branch asio-1-38-2 --depth 1 https://github.com/chriskohlhoff/asio.git ".dependencies/asio-master"
 
 # Install python dependencies
 pip install -r requirements_machine2.txt
@@ -111,8 +111,10 @@ Then, restart your machine.
 
 Following the restart, run these commands in your terminal:
 ```bash
-aqt install-qt windows desktop 6.8.0 win64_msvc2022_64 -O C:\Qt
+powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1
 ```
+
+Wait until the script says "Installation completed successfully."
 
 ---
 

@@ -17,7 +17,7 @@
       "includePath": [
         "${env.INCLUDE}",
         "${workspaceRoot}\\**",
-        "${workspaceRoot}\\..\\cpp_libraries\\**",
+        "${workspaceRoot}\\..\\.dependencies\\**",
         "${env.PYTHON_39_INC}",
         "${env.PYTHON_310_INC}",
         "${env.PYTHON_311_INC}",

@@ -1,5 +1,2 @@
 # For Gamepad game input
 vgamepad>=0.2.0
-
-# For installing QT (for the GUI)
-aqinstall>=3.3.0
