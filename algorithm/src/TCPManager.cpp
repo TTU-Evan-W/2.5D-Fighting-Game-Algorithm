@@ -8,46 +8,75 @@
  */
 #include "TCPManager.h"
 
+   
 
 
-HostTCPManager::HostTCPManager()
+
+HostTCPManager::HostTCPManager() :
+	acc(io, tcp::endpoint(tcp::v4(), PORT)), 
+	sock(io)
 {
+	start_accept();
 
+	// Background thread for async events
+	worker_thread = std::thread([this]() {
+		io.run();
+	});
 }
 
 HostTCPManager::~HostTCPManager()
 {
+	io.stop();
 
+	if (worker_thread.joinable()) {
+		worker_thread.join();
+	}
 }
 
-void HostTCPManager::receive_data()
+
+void HostTCPManager::start_accept()
 {
-	asio::io_context io;
-	tcp::acceptor acceptor(io, tcp::endpoint(tcp::v4(), PORT));
-
-	tcp::socket socket = acceptor.accept();
-
-	DataPacket incoming{};
-
-	asio::read(socket, asio::buffer(&incoming, sizeof(DataPacket)));
+	acc.async_accept(sock, [this](const asio::error_code& ec) {
+		if (!ec) {
+			// Lowest latency
+			asio::error_code opt_ec;
+			sock.set_option(tcp::no_delay(true), opt_ec);
+			
+			start_read();
+		}
+		else if (ec != asio::error::operation_aborted) {
+			start_accept();
+		}
+	});
 }
 
-ClientTCPManager::ClientTCPManager()
+void HostTCPManager::start_read()
 {
+	asio::async_read(sock, asio::buffer(&incoming, sizeof(DataPacket)),
+		[this](const asio::error_code& ec, std::size_t) {
+			if (!ec) {
+				{
+					std::lock_guard<std::mutex> lock(data_mtx);
+					received_data = incoming;
+				}
+
+				// Queue the next read:
+				start_read();
+			}
+			else {
+				// Client disconnected: close socket and wait for reconnect...
+				asio::error_code close_ec;
+				sock.close(close_ec);
+
+				if (ec != asio::error::operation_aborted) {
+					start_accept();
+				}
+			}
+		});
 }
 
-ClientTCPManager::~ClientTCPManager()
+DataPacket HostTCPManager::get_latest_data()
 {
-}
-
-void ClientTCPManager::send_data(DataPacket data, const std::string& host_ip)
-{
-	asio::io_context io;
-	tcp::socket socket(io);
-
-	socket.connect(tcp::endpoint(asio::ip::make_address(host_ip), PORT));
-
-	socket.set_option(tcp::no_delay(true));
-
-	asio::write(socket, asio::buffer(&data, sizeof(DataPacket)));
+	std::lock_guard<std::mutex> lock(data_mtx);
+	return received_data;
 }

@@ -11,7 +11,7 @@ from inputs import get_gamepad
 # B = unsigned char (unused)
 # e = _Float16 (16-bit/2 byte float) * 6
 # Format: BUTTONS (+DPAD), lx, ly, rx, ry, lt, rt
-struct_format = "<Heeeeee"
+struct_format = "<Hffffff"
 # struct_format MUST match C++ server
 
 TARGET_IP = input("TCP IP: ")

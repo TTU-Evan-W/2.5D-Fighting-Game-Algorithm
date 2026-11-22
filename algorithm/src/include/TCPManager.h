@@ -19,7 +19,10 @@ using asio::ip::tcp;
 
 #pragma pack(push, 1) // Force comipler to not add padding between struct members
 struct DataPacket {
-    char pad_0000[0x430];
+	uint16_t buttons = 0;
+	float lx = 0.0f, ly = 0.0f;
+	float rx = 0.0f, ry = 0.0f;
+	float lt = 0.0f, rt = 0.0f;
 };
 #pragma pack(pop) // Restore default packing
 
@@ -28,6 +31,19 @@ class HostTCPManager
 {
 private:
 	DataPacket received_data; // Store the received data in a struct
+
+	asio::io_context io;
+	tcp::acceptor acc;
+	tcp::socket sock;
+
+	DataPacket incoming{};
+	DataPacket received_data{};
+	std::mutex data_mtx;
+
+	std::thread worker_thread;
+
+	void start_accept();
+	void start_read();
 public:
 
 	// Call when a program is selected or when the program is started.
@@ -37,21 +53,5 @@ public:
 	~HostTCPManager();
 
 	// Recieve data from the client
-	void receive_data();
-};
-
-class ClientTCPManager
-{
-private:
-
-public:
-
-	// Call when a program is selected or when the program is started.
-	ClientTCPManager();
-
-	// Call at our program/algorithm close
-	~ClientTCPManager();
-
-	// Recieve data from the client
-	void send_data(DataPacket data, const std::string& host_ip);
+	DataPacket get_latest_data();
 };
