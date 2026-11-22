@@ -12,6 +12,11 @@
     "D": "Down",
     "U": "Up"
   },
+  "Melee Ranges": {
+    "1 (X/Square)   Max": 170.0,
+    "2 (Y/Triangle) Max": 170.0,
+    "3 (A/Cross)    Max": 200.0
+  },
   "binary_mapping_note": "command_mappings contains one mapping object per button in the command sequence. Binary is the base-2 conversion of the hexadecimal value in standard_mappings.json. A null value means the command is not represented in the supplied mapping table.",
   "data_accuracy_note": "Move frame and damage values are carried over from the previously generated Batman JSON; this conversion does not independently verify or correct those values.",
   "basic_attacks": [
@@ -29,6 +34,7 @@
       "cancel_advantage": 16,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "X",
@@ -52,6 +58,7 @@
       "cancel_advantage": 16,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "B + X",
@@ -75,6 +82,7 @@
       "cancel_advantage": 18,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "D + X",
@@ -98,6 +106,7 @@
       "cancel_advantage": 19,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "Y",
@@ -121,6 +130,7 @@
       "cancel_advantage": 22,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "B + Y",
@@ -144,6 +154,7 @@
       "cancel_advantage": 27,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "F + Y",
@@ -167,6 +178,7 @@
       "cancel_advantage": 20,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "D + Y",
@@ -190,6 +202,7 @@
       "cancel_advantage": 23,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 200.0,
       "command_mappings": [
         {
           "standard_mapping": "A",
@@ -213,6 +226,7 @@
       "cancel_advantage": null,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": 200.0,
       "command_mappings": [
         {
           "standard_mapping": "B + A",
@@ -236,6 +250,7 @@
       "cancel_advantage": null,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": 200.0,
       "command_mappings": [
         {
           "standard_mapping": "F + A",
@@ -259,6 +274,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 200.0,
       "command_mappings": [
         {
           "standard_mapping": "D + A",
@@ -282,6 +298,7 @@
       "cancel_advantage": 40,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "U + X",
@@ -305,6 +322,7 @@
       "cancel_advantage": 37,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "U + Y",
@@ -328,6 +346,7 @@
       "cancel_advantage": 36,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 200.0,
       "command_mappings": [
         {
           "standard_mapping": "U + A",
@@ -350,7 +369,8 @@
       "hit_advantage": 4,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "max_range": null
     },
     {
       "move_name": "Forward Throw",
@@ -365,7 +385,8 @@
       "hit_advantage": 4,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "max_range": null
     },
     {
       "move_name": "Kryptonite Strike (Bounce Cancel)",
@@ -381,6 +402,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": null,
       "command_mappings": null,
       "bounce_cancel": true
     },
@@ -398,6 +420,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": null,
       "command_mappings": null,
       "bounce_cancel": true
     }
@@ -417,6 +440,7 @@
       "cancel_advantage": 22,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "X",
@@ -446,6 +470,7 @@
       "cancel_advantage": 18,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "X",
@@ -481,6 +506,7 @@
       "cancel_advantage": 34,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "X",
@@ -516,6 +542,7 @@
       "cancel_advantage": 21,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "X",
@@ -545,6 +572,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "X",
@@ -580,6 +608,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "X",
@@ -615,6 +644,7 @@
       "cancel_advantage": 19,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "B + X",
@@ -644,6 +674,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "B + X",
@@ -679,6 +710,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "B + X",
@@ -714,6 +746,7 @@
       "cancel_advantage": 16,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "Y",
@@ -743,6 +776,7 @@
       "cancel_advantage": 26,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "Y",
@@ -778,6 +812,7 @@
       "cancel_advantage": 47,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "B + Y",
@@ -807,6 +842,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": [
         {
           "standard_mapping": "F + Y",
@@ -838,6 +874,7 @@
       "cancel_advantage": 40,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": -1,
       "command_mappings": null,
       "meter_burn_data": {
         "move_name": "Straight Grapple (Meter Burn)",
@@ -853,6 +890,7 @@
         "cancel_advantage": null,
         "can_meter_burn": true,
         "meter_burn_command": null,
+        "max_range": -1,
         "command_mappings": null
       }
     },
@@ -870,6 +908,7 @@
       "cancel_advantage": 59,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": -1,
       "command_mappings": null,
       "meter_burn_data": {
         "move_name": "Sky Grapple (Meter Burn)",
@@ -885,6 +924,7 @@
         "cancel_advantage": null,
         "can_meter_burn": true,
         "meter_burn_command": null,
+        "max_range": -1,
         "command_mappings": null
       }
     },
@@ -902,6 +942,7 @@
       "cancel_advantage": 49,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": -1,
       "command_mappings": null,
       "meter_burn_data": {
         "move_name": "Batarang (Meter Burn)",
@@ -917,6 +958,7 @@
         "cancel_advantage": null,
         "can_meter_burn": true,
         "meter_burn_command": null,
+        "max_range": -1,
         "command_mappings": null
       }
     },
@@ -934,6 +976,7 @@
       "cancel_advantage": 46,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": -1,
       "command_mappings": null,
       "meter_burn_data": {
         "move_name": "Up Batarang (Meter Burn)",
@@ -949,6 +992,7 @@
         "cancel_advantage": null,
         "can_meter_burn": true,
         "meter_burn_command": null,
+        "max_range": -1,
         "command_mappings": null
       }
     },
@@ -966,6 +1010,7 @@
       "cancel_advantage": 27,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": 170.0,
       "command_mappings": null,
       "meter_burn_data": {
         "move_name": "Scatter Bombs (Air, Meter Burn)",
@@ -981,6 +1026,7 @@
         "cancel_advantage": 27,
         "can_meter_burn": true,
         "meter_burn_command": null,
+        "max_range": 170.0,
         "command_mappings": null,
         "combos": [
           {
@@ -997,6 +1043,7 @@
             "cancel_advantage": 24,
             "can_meter_burn": false,
             "meter_burn_command": null,
+            "max_range": 170.0,
             "command_mappings": null
           },
           {
@@ -1013,6 +1060,7 @@
             "cancel_advantage": null,
             "can_meter_burn": false,
             "meter_burn_command": null,
+            "max_range": 170.0,
             "command_mappings": null
           }
         ]
@@ -1032,6 +1080,7 @@
       "cancel_advantage": 36,
       "can_meter_burn": true,
       "meter_burn_command": null,
+      "max_range": -1,
       "command_mappings": null,
       "meter_burn_data": {
         "move_name": "Slide Kick (Meter Burn)",
@@ -1047,6 +1096,7 @@
         "cancel_advantage": null,
         "can_meter_burn": true,
         "meter_burn_command": null,
+        "max_range": -1,
         "command_mappings": null
       }
     },
@@ -1064,6 +1114,7 @@
       "cancel_advantage": 44,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 200.0,
       "command_mappings": null,
       "parry": true
     },
@@ -1081,6 +1132,7 @@
       "cancel_advantage": 47,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": null,
       "command_mappings": null
     },
     {
@@ -1097,6 +1149,7 @@
       "cancel_advantage": 47,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": null,
       "command_mappings": null,
       "combos": [
         {
@@ -1113,6 +1166,7 @@
           "cancel_advantage": 24,
           "can_meter_burn": false,
           "meter_burn_command": null,
+          "max_range": 170.0,
           "command_mappings": null
         },
         {
@@ -1129,6 +1183,7 @@
           "cancel_advantage": null,
           "can_meter_burn": false,
           "meter_burn_command": null,
+          "max_range": 200.0,
           "command_mappings": null
         }
       ]
@@ -1149,6 +1204,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": null,
       "command_mappings": null
     },
     {
@@ -1165,6 +1221,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": -1,
       "command_mappings": null
     },
     {
@@ -1181,6 +1238,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 150.0,
       "command_mappings": null
     }
   ],
@@ -1199,6 +1257,7 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
+      "max_range": 450.0,
       "command_mappings": null
     }
   ]
