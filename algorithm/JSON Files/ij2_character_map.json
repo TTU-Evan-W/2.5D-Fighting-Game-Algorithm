@@ -1,0 +1,10 @@
+{
+  "batman": {
+    "id": 0,
+    "filename": "batman_moves_with_binary.json"
+  },
+  "bane": {
+    "id": 1,
+    "filename": "bane_moves_with_directional_mappings.json"
+  }
+}

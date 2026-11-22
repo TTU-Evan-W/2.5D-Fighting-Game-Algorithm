@@ -52,7 +52,14 @@
       "cancel_advantage": 16,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "B + X",
+          "hex": "F0002",
+          "decimal": 983042,
+          "binary": "11110000000000000010"
+        }
+      ]
     },
     {
       "move_name": "Low Jab",
@@ -68,7 +75,14 @@
       "cancel_advantage": 18,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "D + X",
+          "hex": "F0004",
+          "decimal": 983044,
+          "binary": "11110000000000000100"
+        }
+      ]
     },
     {
       "move_name": "Hammer Fist",
@@ -107,7 +121,14 @@
       "cancel_advantage": 22,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "B + Y",
+          "hex": "100002",
+          "decimal": 1048578,
+          "binary": "100000000000000000010"
+        }
+      ]
     },
     {
       "move_name": "Face Bash",
@@ -123,7 +144,14 @@
       "cancel_advantage": 27,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "F + Y",
+          "hex": "100001",
+          "decimal": 1048577,
+          "binary": "100000000000000000001"
+        }
+      ]
     },
     {
       "move_name": "Rising Gauntlet",
@@ -139,7 +167,14 @@
       "cancel_advantage": 20,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "D + Y",
+          "hex": "100004",
+          "decimal": 1048580,
+          "binary": "100000000000000000100"
+        }
+      ]
     },
     {
       "move_name": "Broken Strike",
@@ -176,9 +211,16 @@
       "block_advantage": 7,
       "hit_advantage": 66,
       "cancel_advantage": null,
-      "can_meter_burn": false,
+      "can_meter_burn": true,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "B + A",
+          "hex": "110002",
+          "decimal": 1114114,
+          "binary": "100010000000000000010"
+        }
+      ]
     },
     {
       "move_name": "Tumbler",
@@ -192,9 +234,16 @@
       "block_advantage": 7,
       "hit_advantage": 68,
       "cancel_advantage": null,
-      "can_meter_burn": false,
+      "can_meter_burn": true,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "F + A",
+          "hex": "110001",
+          "decimal": 1114113,
+          "binary": "100010000000000000001"
+        }
+      ]
     },
     {
       "move_name": "Cape Sweep",
@@ -210,7 +259,14 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "D + A",
+          "hex": "110004",
+          "decimal": 1114116,
+          "binary": "100010000000000000100"
+        }
+      ]
     },
     {
       "move_name": "Brutal Knee",
@@ -226,7 +282,14 @@
       "cancel_advantage": 40,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "U + X",
+          "hex": "F0028",
+          "decimal": 983080,
+          "binary": "11110000000000101000"
+        }
+      ]
     },
     {
       "move_name": "Straight Kick",
@@ -242,7 +305,14 @@
       "cancel_advantage": 37,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "U + Y",
+          "hex": "100028",
+          "decimal": 1048616,
+          "binary": "100000000000000101000"
+        }
+      ]
     },
     {
       "move_name": "Flip Kick",
@@ -258,11 +328,18 @@
       "cancel_advantage": 36,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "U + A",
+          "hex": "110028",
+          "decimal": 1114152,
+          "binary": "100010000000000101000"
+        }
+      ]
     },
     {
       "move_name": "Back Throw",
-      "lookup_name": "BackThrow",
+      "lookup_name": "MoveListThrow",
       "command": "Back + Throw",
       "type": "Throw",
       "damage": 11,
@@ -273,12 +350,11 @@
       "hit_advantage": 4,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null,
-      "command_mappings": null
+      "meter_burn_command": null
     },
     {
       "move_name": "Forward Throw",
-      "lookup_name": "ForwardThrow",
+      "lookup_name": "MoveListThrow",
       "command": "Forward + Throw",
       "type": "Throw",
       "damage": 11,
@@ -289,8 +365,7 @@
       "hit_advantage": 4,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null,
-      "command_mappings": null
+      "meter_burn_command": null
     },
     {
       "move_name": "Kryptonite Strike (Bounce Cancel)",
@@ -306,7 +381,8 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": null,
+      "bounce_cancel": true
     },
     {
       "move_name": "Tumbler (Bounce Cancel)",
@@ -322,7 +398,8 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": null,
+      "bounce_cancel": true
     }
   ],
   "combo_attacks": [
@@ -538,7 +615,20 @@
       "cancel_advantage": 19,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "B + X",
+          "hex": "F0002",
+          "decimal": 983042,
+          "binary": "11110000000000000010"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        }
+      ]
     },
     {
       "move_name": "High Tech",
@@ -554,7 +644,26 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "B + X",
+          "hex": "F0002",
+          "decimal": 983042,
+          "binary": "11110000000000000010"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "Y",
+          "hex": "100000",
+          "decimal": 1048576,
+          "binary": "100000000000000000000"
+        }
+      ]
     },
     {
       "move_name": "Darkness",
@@ -570,7 +679,26 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "B + X",
+          "hex": "F0002",
+          "decimal": 983042,
+          "binary": "11110000000000000010"
+        },
+        {
+          "standard_mapping": "X",
+          "hex": "F0000",
+          "decimal": 983040,
+          "binary": "11110000000000000000"
+        },
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
     },
     {
       "move_name": "Tragic",
@@ -650,7 +778,20 @@
       "cancel_advantage": 47,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "B + Y",
+          "hex": "100002",
+          "decimal": 1048578,
+          "binary": "100000000000000000010"
+        },
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
     },
     {
       "move_name": "Winged Avenger",
@@ -666,13 +807,26 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "F + Y",
+          "hex": "100001",
+          "decimal": 1048577,
+          "binary": "100000000000000000001"
+        },
+        {
+          "standard_mapping": "A",
+          "hex": "110000",
+          "decimal": 1114112,
+          "binary": "100010000000000000000"
+        }
+      ]
     }
   ],
   "special_moves": [
     {
       "move_name": "Straight Grapple",
-      "lookup_name": "StraightGrapple",
+      "lookup_name": "BM_GrappleLunge",
       "command": "D,F+1",
       "type": "High",
       "damage": 8.4,
@@ -683,26 +837,28 @@
       "hit_advantage": 11,
       "cancel_advantage": 40,
       "can_meter_burn": true,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Straight Grapple (Meter Burn)",
-      "lookup_name": "StraightGrapple",
-      "command": "D,F+1, MB",
-      "type": "N/A",
-      "damage": null,
-      "startup_frames": 1,
-      "active_frames": null,
-      "recovery_frames": 31,
-      "block_advantage": null,
-      "hit_advantage": null,
-      "cancel_advantage": null,
-      "can_meter_burn": true,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "meter_burn_data": {
+        "move_name": "Straight Grapple (Meter Burn)",
+        "lookup_name": "StraightGrapple",
+        "command": "D,F+1, MB",
+        "type": "N/A",
+        "damage": null,
+        "startup_frames": 1,
+        "active_frames": null,
+        "recovery_frames": 31,
+        "block_advantage": null,
+        "hit_advantage": null,
+        "cancel_advantage": null,
+        "can_meter_burn": true,
+        "meter_burn_command": null,
+        "command_mappings": null
+      }
     },
     {
       "move_name": "Sky Grapple",
-      "lookup_name": "SkyGrapple",
+      "lookup_name": "BM_AntiAirGrapple",
       "command": "D,B+1",
       "type": "High",
       "damage": 9.6,
@@ -713,26 +869,28 @@
       "hit_advantage": 49,
       "cancel_advantage": 59,
       "can_meter_burn": true,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Sky Grapple (Meter Burn)",
-      "lookup_name": "SkyGrapple",
-      "command": "D,B+1, MB",
-      "type": "N/A",
-      "damage": 4.25,
-      "startup_frames": 1,
-      "active_frames": null,
-      "recovery_frames": 12,
-      "block_advantage": null,
-      "hit_advantage": 74,
-      "cancel_advantage": null,
-      "can_meter_burn": true,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "meter_burn_data": {
+        "move_name": "Sky Grapple (Meter Burn)",
+        "lookup_name": "SkyGrapple",
+        "command": "D,B+1, MB",
+        "type": "N/A",
+        "damage": 4.25,
+        "startup_frames": 1,
+        "active_frames": null,
+        "recovery_frames": 12,
+        "block_advantage": null,
+        "hit_advantage": 74,
+        "cancel_advantage": null,
+        "can_meter_burn": true,
+        "meter_burn_command": null,
+        "command_mappings": null
+      }
     },
     {
       "move_name": "Batarang",
-      "lookup_name": "Batarang",
+      "lookup_name": "BM_BatarangToss",
       "command": "B,F+2",
       "type": "High",
       "damage": 6,
@@ -743,26 +901,28 @@
       "hit_advantage": 8,
       "cancel_advantage": 49,
       "can_meter_burn": true,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Batarang (Meter Burn)",
-      "lookup_name": "Batarang",
-      "command": "B,F+2, MB",
-      "type": "Mid",
-      "damage": 5,
-      "startup_frames": 7,
-      "active_frames": 8,
-      "recovery_frames": 0,
-      "block_advantage": 19,
-      "hit_advantage": 52,
-      "cancel_advantage": null,
-      "can_meter_burn": true,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "meter_burn_data": {
+        "move_name": "Batarang (Meter Burn)",
+        "lookup_name": "Batarang",
+        "command": "B,F+2, MB",
+        "type": "Mid",
+        "damage": 5,
+        "startup_frames": 7,
+        "active_frames": 8,
+        "recovery_frames": 0,
+        "block_advantage": 19,
+        "hit_advantage": 52,
+        "cancel_advantage": null,
+        "can_meter_burn": true,
+        "meter_burn_command": null,
+        "command_mappings": null
+      }
     },
     {
       "move_name": "Up Batarang",
-      "lookup_name": "UpBatarang",
+      "lookup_name": "BM_BatarangUpToss",
       "command": "D,B+2",
       "type": "High",
       "damage": 6,
@@ -773,26 +933,28 @@
       "hit_advantage": 9,
       "cancel_advantage": 46,
       "can_meter_burn": true,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Up Batarang (Meter Burn)",
-      "lookup_name": "UpBatarang",
-      "command": "D,B+2, MB",
-      "type": "Mid",
-      "damage": 5,
-      "startup_frames": 7,
-      "active_frames": 7,
-      "recovery_frames": 0,
-      "block_advantage": 19,
-      "hit_advantage": 75,
-      "cancel_advantage": null,
-      "can_meter_burn": true,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "meter_burn_data": {
+        "move_name": "Up Batarang (Meter Burn)",
+        "lookup_name": "UpBatarang",
+        "command": "D,B+2, MB",
+        "type": "Mid",
+        "damage": 5,
+        "startup_frames": 7,
+        "active_frames": 7,
+        "recovery_frames": 0,
+        "block_advantage": 19,
+        "hit_advantage": 75,
+        "cancel_advantage": null,
+        "can_meter_burn": true,
+        "meter_burn_command": null,
+        "command_mappings": null
+      }
     },
     {
       "move_name": "Scatter Bombs (Air)",
-      "lookup_name": "ScatterBombs",
+      "lookup_name": "BM_AirScatterBombsFromJU",
       "command": "Air: D,B+2",
       "type": "Mid",
       "damage": 9,
@@ -803,56 +965,62 @@
       "hit_advantage": -2,
       "cancel_advantage": 27,
       "can_meter_burn": true,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Scatter Bombs (Air, Meter Burn)",
-      "lookup_name": "ScatterBombs",
-      "command": "Air: D,B+2, MB",
-      "type": "Mid",
-      "damage": 9,
-      "startup_frames": 8,
-      "active_frames": 2,
-      "recovery_frames": 42,
-      "block_advantage": -27,
-      "hit_advantage": -2,
-      "cancel_advantage": 27,
-      "can_meter_burn": true,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Scatter Bombs (Drop Kick)",
-      "lookup_name": "ScatterBombs",
-      "command": "Air: D,B+2,1",
-      "type": "Mid",
-      "damage": 5,
-      "startup_frames": 10,
-      "active_frames": 9,
-      "recovery_frames": 11,
-      "block_advantage": -14,
-      "hit_advantage": 20,
-      "cancel_advantage": 24,
-      "can_meter_burn": false,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Scatter Bombs (Elbow Drop)",
-      "lookup_name": "ScatterBombs",
-      "command": "Air: D,B+2,3",
-      "type": "Overhead",
-      "damage": 9,
-      "startup_frames": 16,
-      "active_frames": 7,
-      "recovery_frames": 24,
-      "block_advantage": 5,
-      "hit_advantage": 28,
-      "cancel_advantage": null,
-      "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "meter_burn_data": {
+        "move_name": "Scatter Bombs (Air, Meter Burn)",
+        "lookup_name": "ScatterBombs",
+        "command": "Air: D,B+2, MB",
+        "type": "Mid",
+        "damage": 9,
+        "startup_frames": 8,
+        "active_frames": 2,
+        "recovery_frames": 42,
+        "block_advantage": -27,
+        "hit_advantage": -2,
+        "cancel_advantage": 27,
+        "can_meter_burn": true,
+        "meter_burn_command": null,
+        "command_mappings": null,
+        "combos": [
+          {
+            "move_name": "Scatter Bombs (Drop Kick)",
+            "lookup_name": "ScatterBombs",
+            "command": "Air: D,B+2,1",
+            "type": "Mid",
+            "damage": 5,
+            "startup_frames": 10,
+            "active_frames": 9,
+            "recovery_frames": 11,
+            "block_advantage": -14,
+            "hit_advantage": 20,
+            "cancel_advantage": 24,
+            "can_meter_burn": false,
+            "meter_burn_command": null,
+            "command_mappings": null
+          },
+          {
+            "move_name": "Scatter Bombs (Elbow Drop)",
+            "lookup_name": "ScatterBombs",
+            "command": "Air: D,B+2,3",
+            "type": "Overhead",
+            "damage": 9,
+            "startup_frames": 16,
+            "active_frames": 7,
+            "recovery_frames": 24,
+            "block_advantage": 5,
+            "hit_advantage": 28,
+            "cancel_advantage": null,
+            "can_meter_burn": false,
+            "meter_burn_command": null,
+            "command_mappings": null
+          }
+        ]
+      }
     },
     {
       "move_name": "Slide Kick",
-      "lookup_name": "SlideKick",
+      "lookup_name": "BM_SlideKick",
       "command": "B,F+3",
       "type": "Low",
       "damage": 7,
@@ -863,26 +1031,28 @@
       "hit_advantage": 7,
       "cancel_advantage": 36,
       "can_meter_burn": true,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Slide Kick (Meter Burn)",
-      "lookup_name": "SlideKick",
-      "command": "B,F+3, MB",
-      "type": "Mid",
-      "damage": 5,
-      "startup_frames": 14,
-      "active_frames": null,
-      "recovery_frames": null,
-      "block_advantage": -7,
-      "hit_advantage": 48,
-      "cancel_advantage": null,
-      "can_meter_burn": true,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "meter_burn_data": {
+        "move_name": "Slide Kick (Meter Burn)",
+        "lookup_name": "SlideKick",
+        "command": "B,F+3, MB",
+        "type": "Mid",
+        "damage": 5,
+        "startup_frames": 14,
+        "active_frames": null,
+        "recovery_frames": null,
+        "block_advantage": -7,
+        "hit_advantage": 48,
+        "cancel_advantage": null,
+        "can_meter_burn": true,
+        "meter_burn_command": null,
+        "command_mappings": null
+      }
     },
     {
       "move_name": "Cape Counter",
-      "lookup_name": "CapeCounter",
+      "lookup_name": "BM_CapeParryAlt",
       "command": "D,B+3",
       "type": "N/A",
       "damage": 14,
@@ -893,11 +1063,13 @@
       "hit_advantage": 25,
       "cancel_advantage": 44,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "parry": true
     },
     {
       "move_name": "Double Jump",
-      "lookup_name": "DoubleJump",
+      "lookup_name": "BM_AirDoubleJumpBackwardFromJU",
       "command": "Air: U, U / U, U",
       "type": "N/A",
       "damage": null,
@@ -908,11 +1080,12 @@
       "hit_advantage": null,
       "cancel_advantage": 47,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null
     },
     {
       "move_name": "Glide",
-      "lookup_name": "Glide",
+      "lookup_name": "BM_AirDoubleJumpForwardFromJU",
       "command": "Air: U,FU / FU,FU",
       "type": "N/A",
       "damage": null,
@@ -923,43 +1096,48 @@
       "hit_advantage": null,
       "cancel_advantage": 47,
       "can_meter_burn": false,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Glide (Drop Kick)",
-      "lookup_name": "Glide",
-      "command": "During Glide: 1",
-      "type": "Mid",
-      "damage": 5,
-      "startup_frames": 10,
-      "active_frames": 9,
-      "recovery_frames": 11,
-      "block_advantage": -14,
-      "hit_advantage": 20,
-      "cancel_advantage": 24,
-      "can_meter_burn": false,
-      "meter_burn_command": null
-    },
-    {
-      "move_name": "Glide (Elbow Drop)",
-      "lookup_name": "Glide",
-      "command": "During Glide: 3",
-      "type": "Overhead",
-      "damage": 9,
-      "startup_frames": 16,
-      "active_frames": 7,
-      "recovery_frames": 24,
-      "block_advantage": 5,
-      "hit_advantage": 28,
-      "cancel_advantage": null,
-      "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null,
+      "combos": [
+        {
+          "move_name": "Glide (Drop Kick)",
+          "lookup_name": "Glide",
+          "command": "During Glide: 1",
+          "type": "Mid",
+          "damage": 5,
+          "startup_frames": 10,
+          "active_frames": 9,
+          "recovery_frames": 11,
+          "block_advantage": -14,
+          "hit_advantage": 20,
+          "cancel_advantage": 24,
+          "can_meter_burn": false,
+          "meter_burn_command": null,
+          "command_mappings": null
+        },
+        {
+          "move_name": "Glide (Elbow Drop)",
+          "lookup_name": "Glide",
+          "command": "During Glide: 3",
+          "type": "Overhead",
+          "damage": 9,
+          "startup_frames": 16,
+          "active_frames": 7,
+          "recovery_frames": 24,
+          "block_advantage": 5,
+          "hit_advantage": 28,
+          "cancel_advantage": null,
+          "can_meter_burn": false,
+          "meter_burn_command": null,
+          "command_mappings": null
+        }
+      ]
     }
   ],
   "character_power": [
     {
       "move_name": "Summon Bats",
-      "lookup_name": "SummonBats",
+      "lookup_name": "BM_GimmickBatzSpawn",
       "command": "4",
       "type": "N/A",
       "damage": null,
@@ -970,11 +1148,12 @@
       "hit_advantage": null,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null
     },
     {
       "move_name": "Release Bats",
-      "lookup_name": "ReleaseBats",
+      "lookup_name": "BM_BatzProjectile",
       "command": "4 (after Summon Bats)",
       "type": "Mid",
       "damage": 1,
@@ -985,11 +1164,12 @@
       "hit_advantage": 42,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null
     },
     {
       "move_name": "Bat Swarm",
-      "lookup_name": "BatSwarm",
+      "lookup_name": "BM_BatzSpin",
       "command": "D+4 (full character power)",
       "type": "Mid",
       "damage": 7,
@@ -1000,13 +1180,14 @@
       "hit_advantage": 72,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null
     }
   ],
   "super_move": [
     {
       "move_name": "Bat of Gotham",
-      "lookup_name": "BatOfGotham",
+      "lookup_name": "BM_SUPERMOVE",
       "command": "Meter + Throw",
       "type": "Mid",
       "damage": 39,
@@ -1017,7 +1198,8 @@
       "hit_advantage": 14,
       "cancel_advantage": null,
       "can_meter_burn": false,
-      "meter_burn_command": null
+      "meter_burn_command": null,
+      "command_mappings": null
     }
   ]
 }
