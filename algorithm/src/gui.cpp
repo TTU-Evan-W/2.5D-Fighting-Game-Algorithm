@@ -92,32 +92,133 @@ void MainWindow::createUI()
 
 QWidget *MainWindow::createGameGroup()
 {
-    auto *group = new QGroupBox("GAME SELECTION");
-    auto *layout = new QHBoxLayout(group);
+    QGroupBox *group = new QGroupBox("Game Selection");
+    QHBoxLayout *layout = new QHBoxLayout(group);
 
-    gameSelector = new QComboBox;
+    // Game selector
+    QLabel *gameLabel = new QLabel("Game:");
 
+    gameSelector = new QComboBox();
     gameSelector->addItems({
         "Mortal Kombat 11",
         "Injustice 2"
     });
 
-    gameSelector->setMinimumWidth(240);
+    gameSelector->setMinimumWidth(180);
 
-    layout->addWidget(new QLabel("Selected game:"));
+    // Character selector
+    QLabel *characterLabel = new QLabel("Character:");
+
+    characterSelector = new QComboBox();
+    characterSelector->setMinimumWidth(180);
+
+    // Populate characters for the initially selected game
+    updateCharacterList();
+
+    // Update characters whenever the game changes
+    connect(
+        gameSelector,
+        &QComboBox::currentTextChanged,
+        this,
+        [this](const QString &) {
+            updateCharacterList();
+        }
+    );
+
+    layout->addWidget(gameLabel);
     layout->addWidget(gameSelector);
+
+    layout->addSpacing(20);
+
+    layout->addWidget(characterLabel);
+    layout->addWidget(characterSelector);
+
     layout->addStretch();
 
-    connect(gameSelector,
-            &QComboBox::currentTextChanged,
-            this,
-            [this](const QString &game) {
-                statusBar()->showMessage(
-                    "Selected game: " + game, 2500
-                );
-            });
-
     return group;
+}
+
+void MainWindow::updateCharacterList()
+{
+    characterSelector->clear();
+
+    if (gameSelector->currentText() == "Mortal Kombat 11")
+    {
+        characterSelector->addItems({
+            "Baraka",
+            "Cassie Cage",
+            "Cetrion",
+            "D'Vorah",
+            "Erron Black",
+            "Frost",
+            "Geras",
+            "Jacqui Briggs",
+            "Jade",
+            "Jax Briggs",
+            "Johnny Cage",
+            "Kabal",
+            "Kano",
+            "Kitana",
+            "Kollector",
+            "Kotal Kahn",
+            "Kung Lao",
+            "Liu Kang",
+            "Noob Saibot",
+            "Raiden",
+            "Scorpion",
+            "Shang Tsung",
+            "Shao Kahn",
+            "Skarlet",
+            "Sonya Blade",
+            "Sub-Zero",
+            "Terminator",
+            "Nightwolf",
+            "Sindel",
+            "Spawn",
+            "Fujin",
+            "Sheeva",
+            "Robocop",
+            "Rambo"
+        });
+    }
+    else if (gameSelector->currentText() == "Injustice 2")
+    {
+        characterSelector->addItems({
+            "Aquaman",
+            "Atrocitus",
+            "Bane",
+            "Batman",
+            "Black Adam",
+            "Black Canary",
+            "Blue Beetle",
+            "Brainiac",
+            "Captain Cold",
+            "Cheetah",
+            "Cyborg",
+            "Darkseid",
+            "Deadshot",
+            "Doctor Fate",
+            "Firestorm",
+            "Flash",
+            "Green Arrow",
+            "Green Lantern",
+            "Harley Quinn",
+            "Hellboy",
+            "Joker",
+            "Poison Ivy",
+            "Red Hood",
+            "Robin",
+            "Scarecrow",
+            "Starfire",
+            "Supergirl",
+            "Superman",
+            "Swamp Thing",
+            "Wonder Woman",
+            "Enchantress",
+            "The Atom",
+            "TMNT"
+        });
+    }
 }
 
 // ==========================================
