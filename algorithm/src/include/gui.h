@@ -1,4 +1,3 @@
-
 #ifndef GUI_H
 #define GUI_H
 
@@ -41,6 +40,7 @@ public:
 private:
     // Game selection
     QComboBox *gameSelector;
+    QComboBox *characterSelector;
 
     // Bot player selection
     QRadioButton *player1Radio;
@@ -48,6 +48,8 @@ private:
 
     // Algorithm selection
     QComboBox *algorithmSelector;
+
+    void updateCharacterList();
 
     // Virtual controller
     QList<QPushButton *> virtualButtons;

@@ -1,7 +1,6 @@
 #include <QApplication>
 
 #include "include/gui.h"
-#include "include/create_map.h"
 
 int main(int argc, char *argv[])
 {
@@ -10,7 +9,12 @@ int main(int argc, char *argv[])
     MainWindow window;
     window.show();
 
-    //load_json("test-json.json");
+    // // Anywhere in your GUI or future algorithm code, you can retrieve the currently selected game and character:
+    // QString selectedGame = gameSelector->currentText();
+    // QString selectedCharacter = characterSelector->currentText();
+
+    // qDebug() << "Game:" << selectedGame;
+    // qDebug() << "Character:" << selectedCharacter;
 
     return app.exec();
 }
