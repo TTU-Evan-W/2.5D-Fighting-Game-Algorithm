@@ -12,6 +12,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QDebug>
+#include <string>
 
 // ==========================================
 // Constructor
@@ -429,9 +430,7 @@ QWidget *MainWindow::createAlgorithmGroup()
     auto *stopButton = new QPushButton("STOP");
     stopButton->setObjectName("dangerButton");
 
-    connect(runButton, &QPushButton::clicked,
-            this, [this]() {
-
+    connect(runButton, &QPushButton::clicked, this, [this]() {
         // Placeholder until algorithm engine is connected
         {
             std::lock_guard<std::mutex> lock(errorMutex);
@@ -445,6 +444,17 @@ QWidget *MainWindow::createAlgorithmGroup()
                 .arg(algorithmSelector->currentText())
                 .arg(selectedBotPlayer())
         );
+
+        // selected algorithm, game, and character logic
+        std::string selected_algorithm = algorithmSelector->currentText().toStdString();
+        std::string selectedGame = gameSelector->currentText().toStdString();
+        std::string selectedCharacter = characterSelector->currentText().toStdString();
+
+        qDebug() << "Algorithm:" << selected_algorithm;
+        qDebug() << "Game:" << selectedGame;
+        qDebug() << "Character:" << selectedCharacter;
+
+        // call algorithm HERE
     });
 
     connect(stopButton, &QPushButton::clicked,
@@ -582,6 +592,11 @@ void MainWindow::releaseAllButtons()
     for (auto *button : virtualButtons) {
         button->setChecked(false);
     }
+}
+
+// open character map json file
+void openCharacterMap(std::string game){
+
 }
 
 // ==========================================
