@@ -7,7 +7,7 @@
 - [Link for OneDrive](https://1drv.ms/f/c/ba75609cba595f10/IgBD6nVoV04BRK2kAuBUs4URAe62DG9nNTJidyVIyzaSasA) (DELETE & PRIVATE LINK WHEN PROJECT IS MADE PUBLIC)
 
 ## Team Members & Contributors
-- Matt Nokes - ...
+- Matt Nokes - GUI implementation, json + map parsing functionality, CI/CD build tests, CMake and other build tools
 - Zach Seitner - ...
 - Evan White - Python implementation of TCP control and Gamepad (Controller) input, memory scanning and interpretation, and thread managing.
 
@@ -109,7 +109,7 @@ Follow the wizard for *vgamepad* and install the driver.
 
 Then, restart your machine.
 
-Following the restart, run these commands in your terminal:
+Following the restart, run this script in your powershell terminal:
 ```bash
 powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1
 ```
@@ -120,15 +120,19 @@ Wait until the script says "Installation completed successfully."
 
 **Generative AI Statement:**
 
-The development of this repository involved the collaborative assistance of generative AI models (including Gemini and Claude).
+The development of this repository involved the collaborative assistance of generative AI models (including Gemini, Claude, and ChatGPT).
 
 
 **Scope of Assistance:**
 
-Document formatting for organization and clarity.
+- Document formatting for organization and clarity.
 
-Commit Messages for conciseness and clarity.
+- Commit Messages for conciseness and clarity.
 
-Memory mapping and understanding of certain C++ libraries and functions were aided by generative AI models. The AI models provided suggestions and insights that helped in understanding the structure and functionality of the codebase. 
+- Memory mapping and understanding of certain C++ libraries and functions were aided by generative AI models. The AI models provided suggestions and insights that helped in understanding the structure and functionality of the codebase. 
+
+- Basic Qt6 GUI design
+
+- Script guidance on creating the setup_windows.ps1 script that installs Qt6 dependency without using the online Qt6 installer (which requires a Qt account to use)
 
 The human authors remain fully responsible for all final decisions regarding the implementation, design, and execution of the algorithm.
