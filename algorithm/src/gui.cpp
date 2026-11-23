@@ -429,9 +429,7 @@ QWidget *MainWindow::createAlgorithmGroup()
     auto *stopButton = new QPushButton("STOP");
     stopButton->setObjectName("dangerButton");
 
-    connect(runButton, &QPushButton::clicked,
-            this, [this]() {
-
+    connect(runButton, &QPushButton::clicked, this, [this]() {
         // Placeholder until algorithm engine is connected
         {
             std::lock_guard<std::mutex> lock(errorMutex);
@@ -445,6 +443,13 @@ QWidget *MainWindow::createAlgorithmGroup()
                 .arg(algorithmSelector->currentText())
                 .arg(selectedBotPlayer())
         );
+
+        // selected game and character logic
+        QString selectedGame = gameSelector->currentText();
+        QString selectedCharacter = characterSelector->currentText();
+
+        qDebug() << "Game:" << selectedGame;
+        qDebug() << "Character:" << selectedCharacter;
     });
 
     connect(stopButton, &QPushButton::clicked,
