@@ -39,6 +39,45 @@ namespace py = pybind11;
 #define DPAD_SW dpad_directions[8]
 #pragma endregion
 
+namespace InputMask {
+	constexpr uint64_t NONE = 0ULL;
+
+	// --- Standard Buttons (Bits 0–11) ---
+	constexpr uint64_t m_CROSS = 1ULL << 0;  // A
+	constexpr uint64_t m_SQUARE = 1ULL << 1;  // X
+	constexpr uint64_t m_TRIANGLE = 1ULL << 2;  // Y
+	constexpr uint64_t m_CIRCLE = 1ULL << 3;  // B
+	constexpr uint64_t m_SHOULDER_L = 1ULL << 4;  // LB
+	constexpr uint64_t m_SHOULDER_R = 1ULL << 5;  // RB
+	constexpr uint64_t m_TRIGGER_L = 1ULL << 6;  // LT
+	constexpr uint64_t m_TRIGGER_R = 1ULL << 7;  // RT
+	constexpr uint64_t m_THUMB_L = 1ULL << 8;  // LS
+	constexpr uint64_t m_THUMB_R = 1ULL << 9;  // RS
+	constexpr uint64_t m_OPTIONS = 1ULL << 10; // Start
+	constexpr uint64_t m_SHARE = 1ULL << 11; // Back
+
+	// --- Special Buttons (Bits 12–13) ---
+	constexpr uint64_t m_TOUCHPAD = 1ULL << 12;
+	constexpr uint64_t m_PS = 1ULL << 13;
+
+	// --- D-Pad Cardinals (Bits 14–17) ---
+	constexpr uint64_t m_DPAD_NONE = 0ULL;
+	constexpr uint64_t m_DPAD_UP = 1ULL << 14;
+	constexpr uint64_t m_DPAD_RIGHT = 1ULL << 15;
+	constexpr uint64_t m_DPAD_LEFT = 1ULL << 16;
+	constexpr uint64_t m_DPAD_DOWN = 1ULL << 17;
+
+	// --- D-Pad Diagonals (Composite) ---
+	constexpr uint64_t m_DPAD_NE = m_DPAD_UP | m_DPAD_RIGHT;
+	constexpr uint64_t m_DPAD_NW = m_DPAD_UP | m_DPAD_LEFT;
+	constexpr uint64_t m_DPAD_SE = m_DPAD_DOWN | m_DPAD_RIGHT;
+	constexpr uint64_t m_DPAD_SW = m_DPAD_DOWN | m_DPAD_LEFT;
+
+	// --- Group Masks (Helpful for clearing/extracting) ---
+	constexpr uint64_t STANDARD_MASK = 0x0FFFULL;          // Bits 0–11
+	constexpr uint64_t SPECIAL_MASK = 0x3000ULL;          // Bits 12–13
+	constexpr uint64_t DPAD_MASK = m_DPAD_UP | m_DPAD_RIGHT | m_DPAD_LEFT | m_DPAD_DOWN;
+}
 
 class Gamepad
 {
@@ -47,7 +86,7 @@ private:
 
 	py::module_ gamepad;
 
-
+	uint64_t last_mask = InputMask::NONE;
 
 public:
 	std::array<uint16_t, 12> standard_buttons;
@@ -103,4 +142,7 @@ public:
 	// Must be called in order for the gamepad to start sending any changed state(s) of any
 	// of the buttons, joystick, triggers, or DPAD.
 	void update();
+
+	// Apply Inputs through a mask
+	void applyMask(uint64_t);
 };

@@ -158,7 +158,7 @@ struct IJ2_GameInfoData {
 
     // --- Universal State Checks (Works in Practice, VS, AND Story!) ---
     bool canFightersAct() const {
-        if (isInMenus || isPaused || matchTypeData == MATCH_NONE) return false;
+        if (isPaused || matchTypeData == MATCH_NONE) return false;
 
         // True during normal fighting AND during the "Supermove Time to Dodge/Block" window!
         // Automatically turns FALSE during Supermove Startup/Cinematic, Shield Break, Intro, and End of Match.
@@ -166,6 +166,11 @@ struct IJ2_GameInfoData {
             BIT_TRANSITION_LOCK | BIT_END_OF_MATCH |
             BIT_INTRO_CUTSCENE;
         return (matchTypeData & BIT_ACTIVE_COMBAT) && !(matchTypeData & freezeBits);
+    }
+
+    bool inActiveFight() const {
+        if (isPaused || matchTypeData == MATCH_NONE) return false;
+        return (matchTypeData & BIT_ACTIVE_COMBAT);
     }
 
     bool isShieldBreakActive() const {

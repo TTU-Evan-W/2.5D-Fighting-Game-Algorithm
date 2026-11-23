@@ -11,6 +11,7 @@
 #define _WIN32_WINNT 0x0A00 // Target: Windows 10/11
 
 #include <asio-master/include/asio.hpp>
+#include "gamepad.h"
 
 using asio::ip::tcp;
 
@@ -26,6 +27,7 @@ struct DataPacket {
 };
 #pragma pack(pop) // Restore default packing
 
+static_assert(sizeof(DataPacket) == 26, "Packet size must match Python '<Hffffff'");
 
 class HostTCPManager
 {
@@ -54,4 +56,6 @@ public:
 
 	// Recieve data from the client
 	DataPacket get_latest_data();
+
+	uint64_t convertDataToBitMask(const DataPacket& pkt, float);
 };
