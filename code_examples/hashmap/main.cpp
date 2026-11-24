@@ -1,22 +1,66 @@
 #include <iostream>
-#include <string>
+#include <cstdint>
 #include <unordered_map>
+#include <string>
+#include <iomanip>
 
 // --------------------------------------------------
-// Button combination IDs
+// Controller Input
 // --------------------------------------------------
 
-enum ButtonCombination {
-    BUTTON_1       = 1,
-    BUTTON_2       = 2,
-    BUTTON_3       = 3,
-    BUTTON_4       = 4,
-    BUTTON_1_2     = 5,
-    BUTTON_3_4     = 6
+struct ControllerInput {
+    uint8_t button1 = 0;
+    uint8_t button2 = 0;
+    uint8_t button3 = 0;
+    uint8_t button4 = 0;
+    uint8_t button5 = 0;
+    uint8_t button6 = 0;
+
+    uint8_t specialMove = 0;
 };
 
 // --------------------------------------------------
-// FrameData structure
+// Encode Controller Input
+// --------------------------------------------------
+
+uint64_t encodeInput(const ControllerInput& input) {
+
+    uint64_t result = 0;
+
+    result |= uint64_t(input.button1) << 0;
+    result |= uint64_t(input.button2) << 6;
+    result |= uint64_t(input.button3) << 12;
+    result |= uint64_t(input.button4) << 18;
+    result |= uint64_t(input.button5) << 24;
+    result |= uint64_t(input.button6) << 30;
+
+    result |= uint64_t(input.specialMove) << 36;
+
+    return result;
+}
+
+// --------------------------------------------------
+// Decode Controller Input
+// --------------------------------------------------
+
+ControllerInput decodeInput(uint64_t encoded) {
+
+    ControllerInput input{};
+
+    input.button1 = (encoded >> 0) & 0x3F;
+    input.button2 = (encoded >> 6) & 0x3F;
+    input.button3 = (encoded >> 12) & 0x3F;
+    input.button4 = (encoded >> 18) & 0x3F;
+    input.button5 = (encoded >> 24) & 0x3F;
+    input.button6 = (encoded >> 30) & 0x3F;
+
+    input.specialMove = (encoded >> 36) & 0x3F;
+
+    return input;
+}
+
+// --------------------------------------------------
+// Frame Data
 // --------------------------------------------------
 
 struct FrameData {
@@ -31,14 +75,14 @@ struct FrameData {
 };
 
 // --------------------------------------------------
-// Move structure
+// Move
 // --------------------------------------------------
 
 struct Move {
     std::string name;
     std::string category;
 
-    int inputID;
+    uint8_t inputID;
     double damagePercent;
 
     FrameData frames;
@@ -47,25 +91,7 @@ struct Move {
 };
 
 // --------------------------------------------------
-// Button combination lookup
-// --------------------------------------------------
-
-std::string getButtonCombination(int id) {
-
-    switch (id) {
-        case BUTTON_1:   return "Button 1";
-        case BUTTON_2:   return "Button 2";
-        case BUTTON_3:   return "Button 3";
-        case BUTTON_4:   return "Button 4";
-        case BUTTON_1_2: return "Button 1 + Button 2";
-        case BUTTON_3_4: return "Button 3 + Button 4";
-
-        default: return "Unknown";
-    }
-}
-
-// --------------------------------------------------
-// Print a move
+// Print Move
 // --------------------------------------------------
 
 void printMove(const Move& move) {
@@ -74,10 +100,7 @@ void printMove(const Move& move) {
 
     std::cout << "Name: " << move.name << '\n';
     std::cout << "Category: " << move.category << '\n';
-
-    std::cout << "Input ID: " << move.inputID << '\n';
-    std::cout << "Input: " << getButtonCombination(move.inputID) << '\n';
-
+    std::cout << "Input ID: " << unsigned(move.inputID) << '\n';
     std::cout << "Damage: " << move.damagePercent << "%\n";
 
     std::cout << "\nFrame Data:\n";
@@ -94,7 +117,7 @@ void printMove(const Move& move) {
     std::cout << "Can Cancel: "
               << (move.frames.canCancel ? "Yes" : "No") << '\n';
 
-    std::cout << "Meter Burn Available: "
+    std::cout << "Meter Burn: "
               << (move.meterBurnAvailable ? "Yes" : "No") << '\n';
 
     std::cout << "======================================\n";
@@ -106,113 +129,94 @@ void printMove(const Move& move) {
 
 int main() {
 
-    // Hashmap:
-    // Key   = Button combination ID
-    // Value = Move structure
+    // ----------------------------------------------
+    // Populate Move Database
+    // ----------------------------------------------
 
-    std::unordered_map<int, Move> moves;
+    std::unordered_map<uint8_t, Move> moves;
 
-    // Populate hashmap with six moves
-
-    moves.emplace(BUTTON_1, Move{
-        "Quick Punch",
-        "Normal",
-        BUTTON_1,
-        3.5,
-        {7, 2, 12, -2, 5, true},
-        false
+    moves.emplace(1, Move{
+        "Quick Punch", "Normal", 1, 3.5,
+        {7, 2, 12, -2, 5, true}, false
     });
 
-    moves.emplace(BUTTON_2, Move{
-        "Heavy Punch",
-        "Normal",
-        BUTTON_2,
-        5.0,
-        {12, 3, 18, -5, 3, true},
-        false
+    moves.emplace(2, Move{
+        "Heavy Punch", "Normal", 2, 5.0,
+        {12, 3, 18, -5, 3, true}, false
     });
 
-    moves.emplace(BUTTON_3, Move{
-        "Quick Kick",
-        "Normal",
-        BUTTON_3,
-        4.0,
-        {9, 2, 14, -3, 6, true},
-        false
+    moves.emplace(3, Move{
+        "Quick Kick", "Normal", 3, 4.0,
+        {9, 2, 14, -3, 6, true}, false
     });
 
-    moves.emplace(BUTTON_4, Move{
-        "Heavy Kick",
-        "Normal",
-        BUTTON_4,
-        6.5,
-        {15, 4, 22, -7, 2, false},
-        false
+    moves.emplace(4, Move{
+        "Heavy Kick", "Normal", 4, 6.5,
+        {15, 4, 22, -7, 2, false}, false
     });
 
-    moves.emplace(BUTTON_1_2, Move{
-        "Double Punch",
-        "Combo",
-        BUTTON_1_2,
-        8.0,
-        {10, 3, 20, -4, 8, true},
-        true
-    });
-
-    moves.emplace(BUTTON_3_4, Move{
-        "Double Kick",
-        "Combo",
-        BUTTON_3_4,
-        9.5,
-        {14, 4, 24, -6, 10, true},
-        true
+    moves.emplace(5, Move{
+        "Double Punch", "Combo", 5, 8.0,
+        {10, 3, 20, -4, 8, true}, true
     });
 
     // ----------------------------------------------
-    // Display all moves
+    // Create Controller Input
     // ----------------------------------------------
 
-    std::cout << "Total moves: " << moves.size() << '\n';
+    ControllerInput controller{};
 
-    for (const auto& [id, move] : moves) {
-        printMove(move);
-    }
+    controller.button1 = 5;
+    controller.button2 = 0;
+    controller.button3 = 3;
+    controller.button4 = 0;
+    controller.button5 = 0;
+    controller.button6 = 0;
+
+    controller.specialMove = 2;
 
     // ----------------------------------------------
-    // Look up a move using its button combination ID
+    // Encode
     // ----------------------------------------------
 
-    int searchID = BUTTON_1_2;
+    uint64_t encoded = encodeInput(controller);
 
-    std::cout << "\nSearching for input ID: " << searchID << '\n';
+    std::cout << "Encoded Input: "
+              << encoded << '\n';
 
-    auto it = moves.find(searchID);
+    std::cout << "Hexadecimal: 0x"
+              << std::hex << encoded
+              << std::dec << '\n';
+
+    // ----------------------------------------------
+    // Decode
+    // ----------------------------------------------
+
+    ControllerInput decoded = decodeInput(encoded);
+
+    std::cout << "\nDecoded Controller Input:\n";
+
+    std::cout << "Button 1: " << unsigned(decoded.button1) << '\n';
+    std::cout << "Button 2: " << unsigned(decoded.button2) << '\n';
+    std::cout << "Button 3: " << unsigned(decoded.button3) << '\n';
+    std::cout << "Button 4: " << unsigned(decoded.button4) << '\n';
+    std::cout << "Button 5: " << unsigned(decoded.button5) << '\n';
+    std::cout << "Button 6: " << unsigned(decoded.button6) << '\n';
+
+    std::cout << "Special Move: "
+              << unsigned(decoded.specialMove) << '\n';
+
+    // ----------------------------------------------
+    // Search Move Database
+    // ----------------------------------------------
+
+    auto it = moves.find(decoded.button1);
 
     if (it != moves.end()) {
-        std::cout << "Move found!\n";
         printMove(it->second);
     }
     else {
-        std::cout << "No move found for that input.\n";
-    }
-
-    // ----------------------------------------------
-    // Iterate through all six possible combinations
-    // ----------------------------------------------
-
-    std::cout << "\nAvailable button combinations:\n";
-
-    for (int i = 1; i <= 6; ++i) {
-
-        auto result = moves.find(i);
-
-        if (result != moves.end()) {
-            std::cout << i << ": "
-                      << getButtonCombination(i)
-                      << " -> "
-                      << result->second.name
-                      << '\n';
-        }
+        std::cout << "\nNo matching move found.\n";
     }
 
     return 0;
