@@ -11,6 +11,11 @@
 #include <cstdint>
 #include <thread>
 
+#define CROUCH (uint64_t)InputMask::m_DPAD_DOWN
+#define MOVE_LEFT (uint64_t)InputMask::m_DPAD_LEFT
+#define MOVE_RIGHT (uint64_t)InputMask::m_DPAD_RIGHT
+
+
 class GamepadHandler {
 public:
     GamepadHandler() = default;

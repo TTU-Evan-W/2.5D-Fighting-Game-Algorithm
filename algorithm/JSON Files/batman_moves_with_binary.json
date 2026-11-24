@@ -875,7 +875,20 @@
       "can_meter_burn": true,
       "meter_burn_command": null,
       "max_range": -1,
-      "command_mappings": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "D",
+          "hex": "n/a",
+          "decimal": 4,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "F + X",
+          "hex": "n/a",
+          "decimal": 983041,
+          "binary": "n/a"
+        }
+      ],
       "meter_burn_data": {
         "move_name": "Straight Grapple (Meter Burn)",
         "lookup_name": "StraightGrapple",
@@ -909,7 +922,20 @@
       "can_meter_burn": true,
       "meter_burn_command": null,
       "max_range": -1,
-      "command_mappings": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "D",
+          "hex": "n/a",
+          "decimal": 4,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "B + X",
+          "hex": "n/a",
+          "decimal": 983042,
+          "binary": "n/a"
+        }
+      ],
       "meter_burn_data": {
         "move_name": "Sky Grapple (Meter Burn)",
         "lookup_name": "SkyGrapple",
@@ -943,7 +969,20 @@
       "can_meter_burn": true,
       "meter_burn_command": null,
       "max_range": -1,
-      "command_mappings": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B",
+          "hex": "n/a",
+          "decimal": 2,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "F + Y",
+          "hex": "n/a",
+          "decimal": 1048577,
+          "binary": "n/a"
+        }
+      ],
       "meter_burn_data": {
         "move_name": "Batarang (Meter Burn)",
         "lookup_name": "Batarang",
@@ -977,7 +1016,20 @@
       "can_meter_burn": true,
       "meter_burn_command": null,
       "max_range": -1,
-      "command_mappings": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "D",
+          "hex": "n/a",
+          "decimal": 2,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "B + Y",
+          "hex": "n/a",
+          "decimal": 1048577,
+          "binary": "n/a"
+        }
+      ],
       "meter_burn_data": {
         "move_name": "Up Batarang (Meter Burn)",
         "lookup_name": "UpBatarang",
@@ -1011,7 +1063,21 @@
       "can_meter_burn": true,
       "meter_burn_command": null,
       "max_range": 170.0,
-      "command_mappings": null,
+      "air_move":  true,
+      "command_mappings": [
+        {
+          "standard_mapping": "D",
+          "hex": "n/a",
+          "decimal": 4,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "B + Y",
+          "hex": "n/a",
+          "decimal": 1048578,
+          "binary": "n/a"
+        }
+      ],
       "meter_burn_data": {
         "move_name": "Scatter Bombs (Air, Meter Burn)",
         "lookup_name": "ScatterBombs",
@@ -1044,7 +1110,14 @@
             "can_meter_burn": false,
             "meter_burn_command": null,
             "max_range": 170.0,
-            "command_mappings": null
+            "command_mappings": [
+              {
+                "standard_mapping": "X",
+                "hex": "n/a",
+                "decimal": 983040,
+                "binary": "n/a"
+              }
+            ]
           },
           {
             "move_name": "Scatter Bombs (Elbow Drop)",
@@ -1061,7 +1134,14 @@
             "can_meter_burn": false,
             "meter_burn_command": null,
             "max_range": 170.0,
-            "command_mappings": null
+            "command_mappings": [
+              {
+                "standard_mapping": "A",
+                "hex": "n/a",
+                "decimal": 1114112,
+                "binary": "n/a"
+              }
+            ]
           }
         ]
       }
@@ -1081,7 +1161,20 @@
       "can_meter_burn": true,
       "meter_burn_command": null,
       "max_range": -1,
-      "command_mappings": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "B",
+          "hex": "n/a",
+          "decimal": 2,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "F + A",
+          "hex": "n/a",
+          "decimal": 1114113,
+          "binary": "n/a"
+        }
+      ],
       "meter_burn_data": {
         "move_name": "Slide Kick (Meter Burn)",
         "lookup_name": "SlideKick",
@@ -1104,7 +1197,7 @@
       "move_name": "Cape Counter",
       "lookup_name": "BM_CapeParryAlt",
       "command": "D,B+3",
-      "type": "N/A",
+      "type": "Parry",
       "damage": 14,
       "startup_frames": 4,
       "active_frames": null,

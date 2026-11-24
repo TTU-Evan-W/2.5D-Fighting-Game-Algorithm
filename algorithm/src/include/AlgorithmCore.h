@@ -19,17 +19,25 @@ enum chosen_alg : uint32_t {
 	QLearning
 };
 
-
+enum MoveType : uint8_t {
+	LOW,
+	MID,
+	HIGH,
+	OVERHEAD,
+	THROW,
+	NA,
+	PARRY
+};
 
 class AlgorithmCore {
 public:
 	IJ2_MapPlayers map_data;
 	MemUtil m_mem;
 	GameState m_state;
-	GamepadHandler m_gamepad;
+	GamepadHandler* m_gamepad;
 
 	// Initialize Algorithm
-	AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm);
+	AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm, bool botIsP1);
 	virtual ~AlgorithmCore() = default;
 
 	void run();
@@ -46,6 +54,7 @@ private:
 	std::thread           m_workerThread;
 	uint32_t prevFrame = 0;
 	chosen_alg m_algorithm;
+	bool m_botIsP1;
 
 
 	void processLoop();

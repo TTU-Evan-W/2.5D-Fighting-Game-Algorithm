@@ -25,6 +25,10 @@ public:
         return m_isValid;
     }
 
+    void update(IJ2_MapPlayers _map) {
+        map = _map;
+    }
+
     // --- Connection & Match State ---
     bool isValid() const noexcept {
         return m_isValid && m_mem.isProcessOpen && m_mem.isBaseAddressValid;

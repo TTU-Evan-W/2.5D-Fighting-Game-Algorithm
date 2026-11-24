@@ -77,6 +77,49 @@ namespace InputMask {
 	constexpr uint64_t STANDARD_MASK = 0x0FFFULL;          // Bits 0–11
 	constexpr uint64_t SPECIAL_MASK = 0x3000ULL;          // Bits 12–13
 	constexpr uint64_t DPAD_MASK = m_DPAD_UP | m_DPAD_RIGHT | m_DPAD_LEFT | m_DPAD_DOWN;
+
+
+
+	// Converts a MoveDEC value (e.g., 983041 for F+X) into an InputMask.
+	// Set facingRight = false when on P2 side so Forward/Back flip automatically.
+	constexpr uint64_t fromMoveDec(uint32_t moveDec, bool facingRight = true) noexcept
+	{
+		uint64_t mask = NONE;
+
+		// 1. Decode Action / Attack (upper 16 bits)
+		switch (moveDec & 0xFFFF0000u)
+		{
+		case 0x00000000u: break;                                      // Direction-only (D, F, B, U, FU, BU)
+		case 0x000F0000u: mask |= m_SQUARE;                    break; // 1 / X
+		case 0x00100000u: mask |= m_TRIANGLE;                  break; // 2 / Y
+		case 0x00110000u: mask |= m_CROSS;                     break; // 3 / A
+
+			// Extensions for moves in batman_moves_with_binary.json
+		case 0x00200000u: mask |= m_CIRCLE;                    break; // 4 / B (Character Power)  -> dec 2097152
+		case 0x00210000u: mask |= m_TRIGGER_R;                 break; // MB (Meter Burn)          -> dec 2162688
+		case 0x00220000u: mask |= m_SHOULDER_L;                break; // Throw (LB)               -> dec 2228224
+		case 0x00230000u: mask |= m_TRIGGER_L | m_TRIGGER_R;   break; // Super Move (LT + RT)     -> dec 2293760
+		default:          return NONE;
+		}
+
+		// 2. Decode Direction (lower 16 bits)
+		const uint64_t forward = facingRight ? m_DPAD_RIGHT : m_DPAD_LEFT;
+		const uint64_t back = facingRight ? m_DPAD_LEFT : m_DPAD_RIGHT;
+
+		switch (moveDec & 0x0000FFFFu)
+		{
+		case 0x00u: break;
+		case 0x01u: mask |= forward;              break; // F
+		case 0x02u: mask |= back;                 break; // B
+		case 0x04u: mask |= m_DPAD_DOWN;          break; // D
+		case 0x28u: mask |= m_DPAD_UP;            break; // U
+		case 0x26u: mask |= forward | m_DPAD_UP;  break; // F + U
+		case 0x27u: mask |= back | m_DPAD_UP;  break; // B + U
+		default:    return NONE;
+		}
+
+		return mask;
+	}
 }
 
 class Gamepad

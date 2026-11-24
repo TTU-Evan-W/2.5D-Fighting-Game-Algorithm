@@ -3,15 +3,16 @@
  * @file      AlgorithmCore.cpp
  * @author    Evan White
  * @date      11-22-2026
- * @brief     Source file that serves as a wrapper between what algorithm you choose to run and what 
+ * @brief     Source file that serves as a wrapper between what algorithm you choose to run and how it handles gamepad inputs.
  */
 
-AlgorithmCore::AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm)
+AlgorithmCore::AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm, bool botIsP1)
     : m_mem(pID, pName)
     , m_state(m_mem)
-    , m_gamepad()
 {
-    
+    m_algorithm = chosenAlgorithm;
+    m_gamepad = &gamepad;
+    m_botIsP1 = botIsP1;
 }
 
 void AlgorithmCore::run()
@@ -49,29 +50,46 @@ void AlgorithmCore::processLoop()
     // Any setup/local variables
     bool releasedButtons = false;
     int phase = 0; // At which point we are within a button press
+
+    // Inputs/Outputs
+    float magDistX;
+    bool facingRight;
     
+    // BruteForce
+    uint64_t mask;
 
     // Process loop for data
     while (m_running.load(std::memory_order_relaxed)) {
         // Scan memory for data
         m_mem.readPlayerDataInjustice(map_data);
-    
+        m_state.update(map_data);
+        
+        magDistX = map_data.p1.x - map_data.p2.x;
+        facingRight = magDistX < 0;
+        magDistX = abs(magDistX);
+
         // Check if we are in a game
         if (map_data.gameInfo.inActiveFight())
         {
-            // Check if we are at shield break
-            if (map_data.gameInfo.isShieldBreakActive())
+            // Check if we are at shield break or frozen by supermove cinematic
+            if (map_data.gameInfo.isShieldBreakActive() || map_data.gameInfo.isSupermoveFrozen())
             {
                 // Check if we have already released all buttons
                 if (!releasedButtons)
                 {
                     releasedButtons = true;
-                    m_gamepad.releaseAll();
+                    m_gamepad->releaseAll();
                 }
-            } 
+            }
             // Else check if we are in active combat (including supermove startup, cinematic, etc)
             else if (map_data.gameInfo.canFightersAct())
             {
+                // Check if we can do an action
+                if (m_state.self().isBlocking() || m_state.self().isHitstun() || m_state.self().isGroundedKD())
+                {
+                    // If we can't, we have to wait...
+                    continue;
+                }
                 // Reset local variable
                 releasedButtons = false;
 
@@ -99,7 +117,7 @@ void AlgorithmCore::processLoop()
                 if (!releasedButtons)
                 {
                     releasedButtons = true;
-                    m_gamepad.releaseAll();
+                    m_gamepad->releaseAll();
                 }
             }
         }
