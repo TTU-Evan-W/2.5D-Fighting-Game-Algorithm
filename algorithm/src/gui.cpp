@@ -1,4 +1,5 @@
 #include "include/gui.h"
+#include "include/manage_map.h"
 
 #include <QApplication>
 #include <QComboBox>
@@ -450,6 +451,8 @@ QWidget *MainWindow::createAlgorithmGroup()
 
         qDebug() << "Game:" << selectedGame;
         qDebug() << "Character:" << selectedCharacter;
+
+        demo();
     });
 
     connect(stopButton, &QPushButton::clicked,
