@@ -370,7 +370,15 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "max_range": null
+      "max_range": 170.0,
+      "command_mappings": [
+        {
+          "standard_mapping": "F + THRW",
+          "hex": "???",
+          "decimal": 2228226,
+          "binary": "???"
+        }
+      ]
     },
     {
       "move_name": "Forward Throw",
@@ -386,7 +394,15 @@
       "cancel_advantage": null,
       "can_meter_burn": false,
       "meter_burn_command": null,
-      "max_range": null
+      "max_range": 170.0,
+      "command_mappings": [
+        {
+          "standard_mapping": "U + A",
+          "hex": "???",
+          "decimal": 2228225,
+          "binary": "???"
+        }
+      ]
     },
     {
       "move_name": "Kryptonite Strike (Bounce Cancel)",
@@ -1208,7 +1224,20 @@
       "can_meter_burn": false,
       "meter_burn_command": null,
       "max_range": 200.0,
-      "command_mappings": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "D",
+          "hex": "n/a",
+          "decimal": 4,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "B + A",
+          "hex": "n/a",
+          "decimal": 1114114,
+          "binary": "n/a"
+        }
+      ],
       "parry": true
     },
     {
@@ -1226,7 +1255,20 @@
       "can_meter_burn": false,
       "meter_burn_command": null,
       "max_range": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "U",
+          "hex": "n/a",
+          "decimal": 40,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "U + B",
+          "hex": "n/a",
+          "decimal": 39,
+          "binary": "n/a"
+        }
+      ]
     },
     {
       "move_name": "Glide",
@@ -1243,7 +1285,20 @@
       "can_meter_burn": false,
       "meter_burn_command": null,
       "max_range": null,
-      "command_mappings": null,
+      "command_mappings": [
+        {
+          "standard_mapping": "U",
+          "hex": "n/a",
+          "decimal": 40,
+          "binary": "n/a"
+        },
+        {
+          "standard_mapping": "U + F",
+          "hex": "n/a",
+          "decimal": 38,
+          "binary": "n/a"
+        }
+      ],
       "combos": [
         {
           "move_name": "Glide (Drop Kick)",
@@ -1260,7 +1315,14 @@
           "can_meter_burn": false,
           "meter_burn_command": null,
           "max_range": 170.0,
-          "command_mappings": null
+          "command_mappings": [
+            {
+              "standard_mapping": "X",
+              "hex": "n/a",
+              "decimal": 983040,
+              "binary": "n/a"
+            }
+          ]
         },
         {
           "move_name": "Glide (Elbow Drop)",
@@ -1277,7 +1339,14 @@
           "can_meter_burn": false,
           "meter_burn_command": null,
           "max_range": 200.0,
-          "command_mappings": null
+          "command_mappings": [
+            {
+              "standard_mapping": "A",
+              "hex": "n/a",
+              "decimal": 1114112,
+              "binary": "n/a"
+            }
+          ]
         }
       ]
     }
@@ -1298,7 +1367,14 @@
       "can_meter_burn": false,
       "meter_burn_command": null,
       "max_range": null,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "4/Circle",
+          "hex": "n/a",
+          "decimal": 2097152,
+          "binary": "n/a"
+        }
+      ]
     },
     {
       "move_name": "Release Bats",
@@ -1315,7 +1391,14 @@
       "can_meter_burn": false,
       "meter_burn_command": null,
       "max_range": -1,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "4/Circle",
+          "hex": "n/a",
+          "decimal": 2097152,
+          "binary": "n/a"
+        }
+      ]
     },
     {
       "move_name": "Bat Swarm",
@@ -1332,7 +1415,14 @@
       "can_meter_burn": false,
       "meter_burn_command": null,
       "max_range": 150.0,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "D + 4",
+          "hex": "n/a",
+          "decimal": 2097156,
+          "binary": "n/a"
+        }
+      ]
     }
   ],
   "super_move": [
@@ -1351,7 +1441,14 @@
       "can_meter_burn": false,
       "meter_burn_command": null,
       "max_range": 450.0,
-      "command_mappings": null
+      "command_mappings": [
+        {
+          "standard_mapping": "SPR MOVE",
+          "hex": "n/a",
+          "decimal": 2293760,
+          "binary": "n/a"
+        }
+      ]
     }
   ]
 }
