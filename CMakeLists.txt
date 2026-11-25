@@ -45,8 +45,8 @@ qt_add_executable(FightingGameSimulator
     algorithm/src/include/gui.h
     algorithm/src/gui.cpp
     algorithm/src/include/json.hpp
-    algorithm/src/include/create_map.h
-    algorithm/src/create_map.cpp
+    algorithm/src/include/manage_map.h
+    algorithm/src/manage_map.cpp
 )
 
 target_link_libraries(FightingGameSimulator PRIVATE Qt6::Widgets Python3::Python)
