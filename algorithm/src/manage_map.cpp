@@ -1,4 +1,5 @@
 #include "include/manage_map.h"
+#include "include/move_type.h"
 
 #include <iostream>
 #include <fstream>

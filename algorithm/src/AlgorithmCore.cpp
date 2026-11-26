@@ -1,4 +1,5 @@
 #include "AlgorithmCore.h"
+#include "move_type.h"
 /**
  * @file      AlgorithmCore.cpp
  * @author    Evan White

@@ -21,15 +21,15 @@ enum chosen_alg : uint32_t {
 	alg_QLearning
 };
 
-enum MoveType : uint8_t {
-	LOW,
-	MID,
-	HIGH,
-	OVERHEAD,
-	THROW,
-	NA,
-	PARRY
-};
+// enum MoveType : uint8_t {
+// 	LOW,
+// 	MID,
+// 	HIGH,
+// 	OVERHEAD,
+// 	THROW,
+// 	NA,
+// 	PARRY
+// };
 
 class AlgorithmCore {
 public:

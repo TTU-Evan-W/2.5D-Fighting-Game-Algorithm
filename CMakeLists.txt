@@ -59,6 +59,7 @@ qt_add_executable(FightingGameSimulator
     algorithm/src/include/json.hpp
     algorithm/src/include/manage_map.h
     algorithm/src/manage_map.cpp
+    algorithm/src/include/move_type.h
 )
 
 target_link_libraries(FightingGameSimulator PRIVATE

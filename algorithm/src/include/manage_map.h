@@ -4,16 +4,18 @@
 #include <cstdint>
 #include <unordered_map>
 
-// Move classification
-enum MoveType : uint8_t {
-    LOW,
-    MID,
-    HIGH,
-    OVERHEAD,
-    THROW,
-    NA,
-    PARRY
-};
+#include "move_type.h"
+
+// // Move classification
+// enum MoveType : uint8_t {
+//     LOW,
+//     MID,
+//     HIGH,
+//     OVERHEAD,
+//     THROW,
+//     NA,
+//     PARRY
+// };
 
 // Frame data for an individual move
 struct FrameData {
