@@ -90,8 +90,13 @@ private:
     // Algorithm status
     void updateAlgorithmStatus();
 
+    // opening character map json
+    void openCharacterMap(std::string);
+
     // Styling
     void applyStyle();
+
+
 };
 
 #endif // GUI_H

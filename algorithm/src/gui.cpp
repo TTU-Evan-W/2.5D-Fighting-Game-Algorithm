@@ -13,6 +13,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QDebug>
+#include <string>
 
 // ==========================================
 // Constructor
@@ -590,6 +591,11 @@ void MainWindow::releaseAllButtons()
     for (auto *button : virtualButtons) {
         button->setChecked(false);
     }
+}
+
+// open character map json file
+void openCharacterMap(std::string game){
+
 }
 
 // ==========================================

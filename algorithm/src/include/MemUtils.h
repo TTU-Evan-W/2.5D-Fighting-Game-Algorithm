@@ -100,6 +100,11 @@ enum MatchTypeFlags : uint32_t {
     STATE_STORY_END_OF_MATCH = STATE_STORY_SHIELD_BREAK | BIT_END_OF_MATCH | BIT_END_MATCH_SUBFLAG // 67177482
 };
 
+enum BotSide : uint8_t {
+    Bot_P1,
+    Bot_P2
+};
+
 #pragma pack(push, 1) // Force comipler to not add padding between struct members
 struct IJ2_PlayerEntity {
     char pad_0000[0x430]; // Distance between 0x174 => 0x430 - 0x2BC = 0x174
@@ -114,7 +119,8 @@ struct IJ2_PlayerEntity {
     float health;        // 0xA44
     char pad_0A48[0x388];   // Distance between 0x388 => 0xDD0 - 0xA48 = 0x388
     uintptr_t special_move_script; // 0xDD0 (size = 8 bytes) (Dereference twice [[obj + 0xDD0] + 0x0] and get ex: "ST_LogKick")
-    char pad_DD8[0x1]; // Additional Pad
+    char pad_DD8[0x9E8]; // Distance between 0x9E8 => 0x17C0 - 0xDD8 = 0x9E8
+    uintptr_t stageInteractablePtr; // 0x17C0 (size = 8 bytes)
 
     bool isIdle() const { return stateFlags == 0; }
     bool isCrouching() const { return (stateFlags & 0x100) != 0 && (stateFlags & 0x4000) == 0; }
@@ -125,6 +131,7 @@ struct IJ2_PlayerEntity {
     bool isBlocking() const { return (stateFlags & 0x800) != 0; } // Triggers when holding Back/Down-Back AND getting hit!
     bool isHitstun() const { return ((stateFlags & 0x4800) == 0x4000) && !isAttacking(); }
     bool isGroundedKD() const { return (stateFlags & 0xC) == 0xC; }
+    bool canPerformStageAction() const { return stageInteractablePtr != 0; }
 };
 
 struct IJ2_GameInfoData {
@@ -158,7 +165,7 @@ struct IJ2_GameInfoData {
 
     // --- Universal State Checks (Works in Practice, VS, AND Story!) ---
     bool canFightersAct() const {
-        if (isInMenus || isPaused || matchTypeData == MATCH_NONE) return false;
+        if (isPaused || matchTypeData == MATCH_NONE) return false;
 
         // True during normal fighting AND during the "Supermove Time to Dodge/Block" window!
         // Automatically turns FALSE during Supermove Startup/Cinematic, Shield Break, Intro, and End of Match.
@@ -166,6 +173,11 @@ struct IJ2_GameInfoData {
             BIT_TRANSITION_LOCK | BIT_END_OF_MATCH |
             BIT_INTRO_CUTSCENE;
         return (matchTypeData & BIT_ACTIVE_COMBAT) && !(matchTypeData & freezeBits);
+    }
+
+    bool inActiveFight() const {
+        if (isPaused || matchTypeData == MATCH_NONE) return false;
+        return (matchTypeData & BIT_ACTIVE_COMBAT);
     }
 
     bool isShieldBreakActive() const {

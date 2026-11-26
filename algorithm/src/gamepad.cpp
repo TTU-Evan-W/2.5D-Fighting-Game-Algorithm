@@ -33,7 +33,7 @@ Gamepad::Gamepad(const char* pyScriptPath)
 
 Gamepad::~Gamepad()
 {
-	// Anything that needs to happen after the application window is closed.
+	// Anything that needs to happen after/when the application window is closed.
 	
 }
 
@@ -129,4 +129,70 @@ void Gamepad::joystick_right(float x, float y)
 void Gamepad::update()
 {
 	gamepad.attr("update")();
+}
+
+void Gamepad::applyMask(uint64_t mask)
+{
+	if (!gamepad) return;
+
+	uint64_t changed = mask ^ last_mask;
+	if (changed == 0) return;
+
+	uint64_t pressed = mask & changed;
+	uint64_t released = last_mask & changed;
+
+	// 1. Standard Buttons (Bits 0–11, skipping 6 & 7 which are analog triggers)
+	uint16_t press_std = 0;
+	uint16_t release_std = 0;
+
+	for (int i = 0; i < 12; ++i)
+	{
+		if (i == 6 || i == 7) continue;
+
+		uint64_t bit = 1ULL << i;
+		if (pressed & bit)       press_std |= standard_buttons[i];
+		else if (released & bit) release_std |= standard_buttons[i];
+	}
+
+	if (press_std != 0)   press_buttons({ press_std });
+	if (release_std != 0) release_buttons({ release_std });
+
+	// 2. Analog Triggers (Bits 6–7)
+	if (changed & InputMask::m_TRIGGER_L) {
+		trigger_left((mask & InputMask::m_TRIGGER_L) ? 1.0f : 0.0f);
+	}
+	if (changed & InputMask::m_TRIGGER_R) {
+		trigger_right((mask & InputMask::m_TRIGGER_R) ? 1.0f : 0.0f);
+	}
+
+	// 3. Special Buttons (Bits 12–13)
+	if (changed & InputMask::m_TOUCHPAD) {
+		if (pressed & InputMask::m_TOUCHPAD) press_buttons({ TOUCHPAD });
+		else                                 release_buttons({ TOUCHPAD });
+	}
+	if (changed & InputMask::m_PS) {
+		if (pressed & InputMask::m_PS) press_buttons({ PS });
+		else                           release_buttons({ PS });
+	}
+
+	// 4. D-Pad (Bits 14–17)
+	if (changed & InputMask::DPAD_MASK)
+	{
+		switch (mask & InputMask::DPAD_MASK)
+		{
+		case InputMask::m_DPAD_UP:    dpad(DPAD_UP);    break;
+		case InputMask::m_DPAD_RIGHT: dpad(DPAD_RIGHT); break;
+		case InputMask::m_DPAD_LEFT:  dpad(DPAD_LEFT);  break;
+		case InputMask::m_DPAD_DOWN:  dpad(DPAD_DOWN);  break;
+		case InputMask::m_DPAD_NE:    dpad(DPAD_NE);    break;
+		case InputMask::m_DPAD_NW:    dpad(DPAD_NW);    break;
+		case InputMask::m_DPAD_SE:    dpad(DPAD_SE);    break;
+		case InputMask::m_DPAD_SW:    dpad(DPAD_SW);    break;
+		default:                      dpad(DPAD_NONE);  break;
+		}
+	}
+
+	// 5. Push changes and save state
+	update();
+	last_mask = mask;
 }

@@ -39,6 +39,88 @@ namespace py = pybind11;
 #define DPAD_SW dpad_directions[8]
 #pragma endregion
 
+namespace InputMask {
+	constexpr uint64_t NONE = 0ULL;
+
+	// --- Standard Buttons (Bits 0–11) ---
+	constexpr uint64_t m_CROSS = 1ULL << 0;  // A
+	constexpr uint64_t m_SQUARE = 1ULL << 1;  // X
+	constexpr uint64_t m_TRIANGLE = 1ULL << 2;  // Y
+	constexpr uint64_t m_CIRCLE = 1ULL << 3;  // B
+	constexpr uint64_t m_SHOULDER_L = 1ULL << 4;  // LB
+	constexpr uint64_t m_SHOULDER_R = 1ULL << 5;  // RB
+	constexpr uint64_t m_TRIGGER_L = 1ULL << 6;  // LT
+	constexpr uint64_t m_TRIGGER_R = 1ULL << 7;  // RT
+	constexpr uint64_t m_THUMB_L = 1ULL << 8;  // LS
+	constexpr uint64_t m_THUMB_R = 1ULL << 9;  // RS
+	constexpr uint64_t m_OPTIONS = 1ULL << 10; // Start
+	constexpr uint64_t m_SHARE = 1ULL << 11; // Back
+
+	// --- Special Buttons (Bits 12–13) ---
+	constexpr uint64_t m_TOUCHPAD = 1ULL << 12;
+	constexpr uint64_t m_PS = 1ULL << 13;
+
+	// --- D-Pad Cardinals (Bits 14–17) ---
+	constexpr uint64_t m_DPAD_NONE = 0ULL;
+	constexpr uint64_t m_DPAD_UP = 1ULL << 14;
+	constexpr uint64_t m_DPAD_RIGHT = 1ULL << 15;
+	constexpr uint64_t m_DPAD_LEFT = 1ULL << 16;
+	constexpr uint64_t m_DPAD_DOWN = 1ULL << 17;
+
+	// --- D-Pad Diagonals (Composite) ---
+	constexpr uint64_t m_DPAD_NE = m_DPAD_UP | m_DPAD_RIGHT;
+	constexpr uint64_t m_DPAD_NW = m_DPAD_UP | m_DPAD_LEFT;
+	constexpr uint64_t m_DPAD_SE = m_DPAD_DOWN | m_DPAD_RIGHT;
+	constexpr uint64_t m_DPAD_SW = m_DPAD_DOWN | m_DPAD_LEFT;
+
+	// --- Group Masks (Helpful for clearing/extracting) ---
+	constexpr uint64_t STANDARD_MASK = 0x0FFFULL;          // Bits 0–11
+	constexpr uint64_t SPECIAL_MASK = 0x3000ULL;          // Bits 12–13
+	constexpr uint64_t DPAD_MASK = m_DPAD_UP | m_DPAD_RIGHT | m_DPAD_LEFT | m_DPAD_DOWN;
+
+
+
+	// Converts a MoveDEC value (e.g., 983041 for F+X) into an InputMask.
+	// Set facingRight = false when on P2 side so Forward/Back flip automatically.
+	constexpr uint64_t fromMoveDec(uint32_t moveDec, bool facingRight = true) noexcept
+	{
+		uint64_t mask = NONE;
+
+		// 1. Decode Action / Attack (upper 16 bits)
+		switch (moveDec & 0xFFFF0000u)
+		{
+		case 0x00000000u: break;                                      // Direction-only (D, F, B, U, FU, BU)
+		case 0x000F0000u: mask |= m_SQUARE;                    break; // 1 / X
+		case 0x00100000u: mask |= m_TRIANGLE;                  break; // 2 / Y
+		case 0x00110000u: mask |= m_CROSS;                     break; // 3 / A
+
+			// Extensions for moves in batman_moves_with_binary.json
+		case 0x00200000u: mask |= m_CIRCLE;                    break; // 4 / B (Character Power)  -> dec 2097152
+		case 0x00210000u: mask |= m_TRIGGER_R;                 break; // MB (Meter Burn)          -> dec 2162688
+		case 0x00220000u: mask |= m_SHOULDER_L;                break; // Throw (LB)               -> dec 2228224
+		case 0x00230000u: mask |= m_TRIGGER_L | m_TRIGGER_R;   break; // Super Move (LT + RT)     -> dec 2293760
+		default:          return NONE;
+		}
+
+		// 2. Decode Direction (lower 16 bits)
+		const uint64_t forward = facingRight ? m_DPAD_RIGHT : m_DPAD_LEFT;
+		const uint64_t back = facingRight ? m_DPAD_LEFT : m_DPAD_RIGHT;
+
+		switch (moveDec & 0x0000FFFFu)
+		{
+		case 0x00u: break;
+		case 0x01u: mask |= forward;              break; // F
+		case 0x02u: mask |= back;                 break; // B
+		case 0x04u: mask |= m_DPAD_DOWN;          break; // D
+		case 0x28u: mask |= m_DPAD_UP;            break; // U
+		case 0x26u: mask |= forward | m_DPAD_UP;  break; // F + U
+		case 0x27u: mask |= back | m_DPAD_UP;  break; // B + U
+		default:    return NONE;
+		}
+
+		return mask;
+	}
+}
 
 class Gamepad
 {
@@ -47,7 +129,7 @@ private:
 
 	py::module_ gamepad;
 
-
+	uint64_t last_mask = InputMask::NONE;
 
 public:
 	std::array<uint16_t, 12> standard_buttons;
@@ -103,4 +185,7 @@ public:
 	// Must be called in order for the gamepad to start sending any changed state(s) of any
 	// of the buttons, joystick, triggers, or DPAD.
 	void update();
+
+	// Apply Inputs through a mask
+	void applyMask(uint64_t);
 };

@@ -80,3 +80,35 @@ DataPacket HostTCPManager::get_latest_data()
 	std::lock_guard<std::mutex> lock(data_mtx);
 	return received_data;
 }
+
+uint64_t HostTCPManager::convertDataToBitMask(const DataPacket& pkt, float triggerThreshold = 0.5f)
+{
+	uint64_t mask = InputMask::NONE;
+	const uint16_t b = pkt.buttons;
+
+	// --- Face Buttons ---
+	if (b & 0x1000) mask |= InputMask::m_CROSS;      // A
+	if (b & 0x2000) mask |= InputMask::m_CIRCLE;     // B
+	if (b & 0x4000) mask |= InputMask::m_TRIANGLE;   // Y
+	if (b & 0x8000) mask |= InputMask::m_SQUARE;     // X
+
+	// --- Shoulders, Thumbs, Menu ---
+	if (b & 0x0100) mask |= InputMask::m_SHOULDER_L; // LB
+	if (b & 0x0200) mask |= InputMask::m_SHOULDER_R; // RB
+	if (b & 0x0040) mask |= InputMask::m_THUMB_L;    // LS
+	if (b & 0x0080) mask |= InputMask::m_THUMB_R;    // RS
+	if (b & 0x0020) mask |= InputMask::m_OPTIONS;    // Start
+	if (b & 0x0010) mask |= InputMask::m_SHARE;      // Back
+
+	// --- Analog Triggers (Float -> Digital Bit) ---
+	if (pkt.lt > triggerThreshold) mask |= InputMask::m_TRIGGER_L;
+	if (pkt.rt > triggerThreshold) mask |= InputMask::m_TRIGGER_R;
+
+	// --- D-Pad (Diagonals combine automatically) ---
+	if (b & 0x0001) mask |= InputMask::m_DPAD_UP;
+	if (b & 0x0002) mask |= InputMask::m_DPAD_DOWN;
+	if (b & 0x0004) mask |= InputMask::m_DPAD_LEFT;
+	if (b & 0x0008) mask |= InputMask::m_DPAD_RIGHT;
+
+	return mask;
+}
