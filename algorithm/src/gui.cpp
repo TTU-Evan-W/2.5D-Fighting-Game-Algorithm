@@ -1,4 +1,5 @@
 #include "include/gui.h"
+#include "include/manage_map.h"
 
 #include <QApplication>
 #include <QComboBox>
@@ -445,16 +446,14 @@ QWidget *MainWindow::createAlgorithmGroup()
                 .arg(selectedBotPlayer())
         );
 
-        // selected algorithm, game, and character logic
-        std::string selected_algorithm = algorithmSelector->currentText().toStdString();
-        std::string selectedGame = gameSelector->currentText().toStdString();
-        std::string selectedCharacter = characterSelector->currentText().toStdString();
+        // selected game and character logic
+        QString selectedGame = gameSelector->currentText();
+        QString selectedCharacter = characterSelector->currentText();
 
-        qDebug() << "Algorithm:" << selected_algorithm;
         qDebug() << "Game:" << selectedGame;
         qDebug() << "Character:" << selectedCharacter;
 
-        // call algorithm HERE
+        demo();
     });
 
     connect(stopButton, &QPushButton::clicked,

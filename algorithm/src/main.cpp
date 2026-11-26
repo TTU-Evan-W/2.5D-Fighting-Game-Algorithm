@@ -1,4 +1,6 @@
 #include <QApplication>
+#include <atomic>
+#include <iostream>
 
 #include "include/gui.h"
 
@@ -8,6 +10,10 @@ int main(int argc, char *argv[])
 
     MainWindow window;
     window.show();
+
+    std::atomic<int> stop_algorithm(0); // stops running algorithm when stop_algorithm = 1
+
+    std::cout << "stop_algorithm variable value: " << stop_algorithm << std::endl;
 
     // // Anywhere in your GUI or future algorithm code, you can retrieve the currently selected game and character:
     // QString selectedGame = gameSelector->currentText();
