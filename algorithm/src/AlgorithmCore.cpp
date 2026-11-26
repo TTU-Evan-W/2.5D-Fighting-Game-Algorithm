@@ -53,7 +53,6 @@ void AlgorithmCore::processLoop()
 
     // Inputs/Outputs
     float magDistX;
-    bool facingRight;
     
     // BruteForce
     uint64_t mask;
@@ -65,7 +64,7 @@ void AlgorithmCore::processLoop()
         m_state.update(map_data);
         
         magDistX = map_data.p1.x - map_data.p2.x;
-        facingRight = magDistX < 0;
+        m_facingRight = magDistX < 0;
         magDistX = abs(magDistX);
 
         // Check if we are in a game
@@ -99,13 +98,13 @@ void AlgorithmCore::processLoop()
                     prevFrame = map_data.gameInfo.simFrame;
 
                     switch (m_algorithm) {
-                    BruteForce:
+                    case alg_BruteForce:
 
                         break;
-                    Genetic:
+                    case alg_Genetic:
 
                         break;
-                    QLearning:
+                    case alg_QLearning:
 
                     }
                 }
@@ -124,4 +123,18 @@ void AlgorithmCore::processLoop()
     }
 }
 
-
+void AlgorithmCore::playInput()
+{
+    if (!m_playing) {
+        if (m_queue.empty()) { m_gamepad->releaseAll(); return; }   // nothing chosen: idle frame
+        m_current = m_queue.front();
+        m_queue.pop_front();
+        m_playing = true;
+        m_phase = 0;
+    }
+    const bool pressed = m_current.hold || m_phase < FRAME_LENGTH_PRESS;
+    // facing is resolved here and nowhere else: fromMoveDec flips forward/back for us
+    const uint64_t mask = pressed ? InputMask::fromMoveDec(m_current.code, m_facingRight) : InputMask::NONE;
+    m_gamepad->setInput(mask);
+    if (++m_phase >= FRAME_LENGTH_PRESS + FRAME_LENGTH_RELEASE) m_playing = false;
+}

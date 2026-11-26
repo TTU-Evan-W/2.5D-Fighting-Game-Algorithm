@@ -22,7 +22,6 @@
   "basic_attacks": [
     {
       "move_name": "Palm Strike",
-      "lookup_name": "PalmStrike",
       "command": "1",
       "type": "High",
       "damage": 2,
@@ -46,7 +45,6 @@
     },
     {
       "move_name": "Crusader Kick",
-      "lookup_name": "CrusaderKick",
       "command": "B+1",
       "type": "Low",
       "damage": 2,
@@ -70,7 +68,6 @@
     },
     {
       "move_name": "Low Jab",
-      "lookup_name": "LowJab",
       "command": "D+1",
       "type": "Mid",
       "damage": 2,
@@ -94,7 +91,6 @@
     },
     {
       "move_name": "Hammer Fist",
-      "lookup_name": "HammerFist",
       "command": "2",
       "type": "Mid",
       "damage": 3,
@@ -118,7 +114,6 @@
     },
     {
       "move_name": "Batarang Swipe",
-      "lookup_name": "BatarangSwipe",
       "command": "B+2",
       "type": "Mid",
       "damage": 5,
@@ -142,7 +137,6 @@
     },
     {
       "move_name": "Face Bash",
-      "lookup_name": "FaceBash",
       "command": "F+2",
       "type": "Mid",
       "damage": 3,
@@ -166,7 +160,6 @@
     },
     {
       "move_name": "Rising Gauntlet",
-      "lookup_name": "RisingGauntlet",
       "command": "D+2",
       "type": "Mid",
       "damage": 5,
@@ -190,7 +183,6 @@
     },
     {
       "move_name": "Broken Strike",
-      "lookup_name": "BrokenStrike",
       "command": "3",
       "type": "Mid",
       "damage": 7,
@@ -214,7 +206,6 @@
     },
     {
       "move_name": "Kryptonite Strike",
-      "lookup_name": "KryptoniteStrike",
       "command": "B+3",
       "type": "Mid",
       "damage": 11,
@@ -238,7 +229,6 @@
     },
     {
       "move_name": "Tumbler",
-      "lookup_name": "Tumbler",
       "command": "F+3",
       "type": "Overhead",
       "damage": 11,
@@ -262,7 +252,6 @@
     },
     {
       "move_name": "Cape Sweep",
-      "lookup_name": "CapeSweep",
       "command": "D+3",
       "type": "Low",
       "damage": 7,
@@ -286,7 +275,6 @@
     },
     {
       "move_name": "Brutal Knee",
-      "lookup_name": "BrutalKnee",
       "command": "J+1",
       "type": "Mid",
       "damage": 5,
@@ -310,7 +298,6 @@
     },
     {
       "move_name": "Straight Kick",
-      "lookup_name": "StraightKick",
       "command": "J+2",
       "type": "Mid",
       "damage": 7,
@@ -334,7 +321,6 @@
     },
     {
       "move_name": "Flip Kick",
-      "lookup_name": "FlipKick",
       "command": "J+3",
       "type": "Mid",
       "damage": 11,
@@ -406,7 +392,6 @@
     },
     {
       "move_name": "Kryptonite Strike (Bounce Cancel)",
-      "lookup_name": "KryptoniteStrike",
       "command": "B,B+Meter / D,B+Meter",
       "type": "Mid",
       "damage": 16.5,
@@ -424,7 +409,6 @@
     },
     {
       "move_name": "Tumbler (Bounce Cancel)",
-      "lookup_name": "Tumbler",
       "command": "F,F+Meter / D,F+Meter",
       "type": "Overhead",
       "damage": 16.5,
@@ -444,7 +428,6 @@
   "combo_attacks": [
     {
       "move_name": "Showdown",
-      "lookup_name": "Showdown",
       "command": "1,1",
       "type": "Mid",
       "damage": 2,
@@ -474,7 +457,6 @@
     },
     {
       "move_name": "Injustice",
-      "lookup_name": "Injustice",
       "command": "1,1,2",
       "type": "Mid",
       "damage": 7,
@@ -510,7 +492,6 @@
     },
     {
       "move_name": "Vengeance",
-      "lookup_name": "Vengeance",
       "command": "1,1,3",
       "type": "Overhead",
       "damage": 5,
@@ -546,7 +527,6 @@
     },
     {
       "move_name": "Intimidation",
-      "lookup_name": "Intimidation",
       "command": "1,2",
       "type": "Mid",
       "damage": 2,
@@ -576,7 +556,6 @@
     },
     {
       "move_name": "Mind Games",
-      "lookup_name": "MindGames",
       "command": "1,2,3",
       "type": "Low",
       "damage": 5,
@@ -612,7 +591,6 @@
     },
     {
       "move_name": "Tricky Bat",
-      "lookup_name": "TrickyBat",
       "command": "1,2,2",
       "type": "Mid",
       "damage": 7,
@@ -648,7 +626,6 @@
     },
     {
       "move_name": "Millionaire",
-      "lookup_name": "Millionaire",
       "command": "B+1,1",
       "type": "Mid",
       "damage": 2,
@@ -678,7 +655,6 @@
     },
     {
       "move_name": "High Tech",
-      "lookup_name": "HighTech",
       "command": "B+1,1,2",
       "type": "Overhead",
       "damage": 9,
@@ -714,7 +690,6 @@
     },
     {
       "move_name": "Darkness",
-      "lookup_name": "Darkness",
       "command": "B+1,1,3",
       "type": "Mid",
       "damage": 5,
@@ -750,7 +725,6 @@
     },
     {
       "move_name": "Tragic",
-      "lookup_name": "Tragic",
       "command": "2,2",
       "type": "High",
       "damage": 2,
@@ -780,7 +754,6 @@
     },
     {
       "move_name": "Caped Crusader",
-      "lookup_name": "CapedCrusader",
       "command": "2,2,3",
       "type": "Mid",
       "damage": 7,
@@ -816,7 +789,6 @@
     },
     {
       "move_name": "Stay Down",
-      "lookup_name": "StayDown",
       "command": "B+2,3",
       "type": "Overhead",
       "damage": 11.55,
@@ -846,7 +818,6 @@
     },
     {
       "move_name": "Winged Avenger",
-      "lookup_name": "WingedAvenger",
       "command": "F+2,3",
       "type": "Mid",
       "damage": 8.65,
@@ -1216,7 +1187,7 @@
       "type": "Parry",
       "damage": 14,
       "startup_frames": 4,
-      "active_frames": null,
+      "active_frames": 40,
       "recovery_frames": 34,
       "block_advantage": null,
       "hit_advantage": 25,

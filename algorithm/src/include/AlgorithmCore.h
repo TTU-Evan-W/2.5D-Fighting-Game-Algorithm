@@ -5,18 +5,20 @@
  * @date      11-22-2026
  * @brief     Header file for 'AlgorithmCore.cpp' -> see 'AlgorithmCore.cpp' for more information.
  */
-#include "gamepad.h"
 #include "GameState.h"
 #include "GamepadHandler.h"
-#include "TCPManager.h"
+#include "Snapshot.h"
+#include "Action.h"
+#include "Genetic.h"
+#include "QLearning.h"
 
 #define FRAME_LENGTH_PRESS 2
 #define FRAME_LENGTH_RELEASE 2
 
 enum chosen_alg : uint32_t {
-	BruteForce,
-	Genetic,
-	QLearning
+	alg_BruteForce,
+	alg_Genetic,
+	alg_QLearning
 };
 
 enum MoveType : uint8_t {
@@ -56,6 +58,22 @@ private:
 	chosen_alg m_algorithm;
 	bool m_botIsP1;
 
+	LoadedActions m_loaded;
+	std::deque<Token> m_queue;
+	Token m_current;
+	int m_phase = 0;
+	bool m_playing = false;
+	bool m_facingRight = true;
+
+	std::unique_ptr<Genetic> m_genetic;
+	std::unique_ptr<QLearning> m_q;
+
+	uint32_t m_trialStart = 0;
+	float m_prevMyHp = 1.0f, m_prevOppHp = 1.0f;
+	bool m_inTrial = false;
+	uint32_t m_oppMoveStartFrame = 0;
+	int32_t m_prevOppMoveId = 0;
+
 
 	void processLoop();
 
@@ -65,4 +83,15 @@ private:
 
 	void processQLearning();
 
+	void playInput();
+
+	void buildSnapshot(Snapshot& s);
+
+	void process(const FrameInput& in); // Process all 3 algorithms
+
+	void abortMove();
+
+	bool wasInterrupted() const;
+
+	float computeFitness(float myHp, float oppHp, uint32_t start, uint32_t end) const;
 };
