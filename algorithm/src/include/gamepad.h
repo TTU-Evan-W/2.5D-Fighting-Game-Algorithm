@@ -6,7 +6,17 @@
  * @brief     Header file for 'gamepad.cpp' -> see 'gamepad.cpp' for more information.
  */
 
+
+ // test start
+// #ifdef slots 
+// #undef slots
+// #endif
+
+// #include <pybind11/embed.h>
+// test end
+
 #include <pybind11/embed.h>
+
 #include <iostream>
 
 namespace py = pybind11;
