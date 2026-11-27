@@ -94,20 +94,14 @@ qt_add_executable(FightingGameSimulator
     ${SOURCES}
 )
 
-# qt_add_executable(FightingGameSimulator
-#     # adding all cpp, h, and, hpp files
-#     algorithm/*.cpp
-#     algorithm/*.h
-#     algorithm/*.hpp
-# )
-
 target_compile_definitions(FightingGameSimulator PRIVATE
     PROJECT_ROOT="${CMAKE_SOURCE_DIR}"
     QT_NO_KEYWORDS
     ASIO_STANDALONE
 )
 
-target_link_libraries(FightingGameSimulator PRIVATE
+target_link_libraries(FightingGameSimulator PRIVATE 
+    ws2_32 wsock32
     Qt6::Widgets
     Python::Python
     pybind11::embed
@@ -115,8 +109,6 @@ target_link_libraries(FightingGameSimulator PRIVATE
 )
 
 FetchContent_MakeAvailable(pybind11 asio)
-
-
 
 # ----------------------------------
 # Windows deployment

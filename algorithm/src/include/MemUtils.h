@@ -11,7 +11,7 @@
 
 // Windows.h with bloat stripped
 #define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
+//#define NOMINMAX
 #include <Windows.h>
 #include <TlHelp32.h>
 #include <cstdint>
