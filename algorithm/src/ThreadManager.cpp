@@ -7,7 +7,7 @@
 				of threads.
  */
 
-#include "ThreadManager.h"
+#include "include/ThreadManager.h"
 
 ThreadManager::ThreadManager()
 {

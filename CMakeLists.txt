@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.21)
 
 # ----------------------------------
@@ -54,13 +53,31 @@ set(PYBIND11_FINDPYTHON ON)
 
 include(FetchContent)
 
+# Pybind11
 FetchContent_Declare(
     pybind11
     GIT_REPOSITORY https://github.com/pybind/pybind11.git
     GIT_TAG v3.0.1
 )
 
-FetchContent_MakeAvailable(pybind11)
+# Standalone Asio
+FetchContent_Declare(
+    asio
+    GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
+    GIT_TAG asio-1-30-2
+)
+
+FetchContent_MakeAvailable(asio)
+
+add_library(asio INTERFACE)
+
+target_include_directories(asio SYSTEM INTERFACE
+    "${asio_SOURCE_DIR}/asio/include"
+)
+
+target_compile_definitions(asio INTERFACE
+    ASIO_STANDALONE
+)
 
 find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 
@@ -68,26 +85,38 @@ find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 # Executable
 # ----------------------------------
 
-qt_add_executable(FightingGameSimulator
-    algorithm/src/main.cpp
-    algorithm/src/include/gui.h
-    algorithm/src/gui.cpp
-    algorithm/src/include/json.hpp
-    algorithm/src/include/manage_map.h
-    algorithm/src/manage_map.cpp
-    algorithm/src/include/move_type.h
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS 
+    "algorithm/src/*.cpp"
+    "algorithm/src/include/*.h"
+    "algorithm/src/include/*.hpp"
 )
+qt_add_executable(FightingGameSimulator
+    ${SOURCES}
+)
+
+# qt_add_executable(FightingGameSimulator
+#     # adding all cpp, h, and, hpp files
+#     algorithm/*.cpp
+#     algorithm/*.h
+#     algorithm/*.hpp
+# )
 
 target_compile_definitions(FightingGameSimulator PRIVATE
     PROJECT_ROOT="${CMAKE_SOURCE_DIR}"
     QT_NO_KEYWORDS
+    ASIO_STANDALONE
 )
 
 target_link_libraries(FightingGameSimulator PRIVATE
     Qt6::Widgets
     Python::Python
     pybind11::embed
+    asio
 )
+
+FetchContent_MakeAvailable(pybind11 asio)
+
+
 
 # ----------------------------------
 # Windows deployment

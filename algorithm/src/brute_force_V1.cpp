@@ -6,7 +6,7 @@
 #include <optional>
 #include <limits>
 #include <algorithm>
-#include "json.hpp"
+#include "include/json.hpp"
 
 using namespace std;
 using json = nlohmann::json;
@@ -304,7 +304,7 @@ void bruteForceCPU(
     }
 }
 
-int main() {
+int brute_main_v1() {
 
     try {
         string filename;

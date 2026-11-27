@@ -1,5 +1,5 @@
-#include "AlgorithmCore.h"
-#include "move_type.h"
+#include "include/AlgorithmCore.h"
+#include "include/move_type.h"
 /**
  * @file      AlgorithmCore.cpp
  * @author    Evan White
@@ -99,14 +99,17 @@ void AlgorithmCore::processLoop()
                     prevFrame = map_data.gameInfo.simFrame;
 
                     switch (m_algorithm) {
-                    case alg_BruteForce:
+                        case alg_BruteForce:
 
-                        break;
-                    case alg_Genetic:
+                            break;
+                        case alg_Genetic:
 
-                        break;
-                    case alg_QLearning:
+                            break;
+                        case alg_QLearning:
 
+                            break;
+                        default:
+                            break;
                     }
                 }
             }

@@ -6,7 +6,7 @@
  *				using a gamepad controller in C++. This class allows for the initialization, state retrieval, and 
  *				button press detection of a gamepad.
  */
-#include "gamepad.h"
+#include "include/gamepad.h"
 
 // "pyScriptPath" needs to be the FULL OR RELATIVE path directory of the script (header file also contains the default path)
 Gamepad::Gamepad(const char* pyScriptPath)
