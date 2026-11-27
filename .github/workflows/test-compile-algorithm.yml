@@ -1,0 +1,126 @@
+
+name: Windows Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows x86-64
+    runs-on: windows-2025
+
+    steps:
+      # ----------------------------------
+      # Checkout repository
+      # ----------------------------------
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ----------------------------------
+      # Install Python
+      # ----------------------------------
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # ----------------------------------
+      # Install Qt 6.10 + MinGW 13.1
+      # ----------------------------------
+
+      - name: Install Qt and MinGW
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.10.0'
+          host: windows
+          target: desktop
+          arch: win64_mingw
+
+          # Install into the directory expected by CMakeLists.txt
+          dir: '${{ github.workspace }}/.dependencies'
+
+          # Install MinGW 13.1.0
+          tools: 'tools_mingw1310,qt.tools.win64_mingw1310'
+
+          setup-python: false
+          cache: true
+
+      # ----------------------------------
+      # Verify dependencies
+      # ----------------------------------
+
+      - name: Verify Qt and MinGW
+        shell: pwsh
+        run: |
+          if (!(Test-Path ".dependencies/Qt/6.10.0/mingw_64/bin/qmake.exe")) {
+              throw "Qt installation not found!"
+          }
+
+          if (!(Test-Path ".dependencies/Qt/Tools/mingw1310_64/bin/g++.exe")) {
+              throw "MinGW installation not found!"
+          }
+
+          Write-Host "Qt and MinGW installations verified."
+
+      # ----------------------------------
+      # Configure CMake
+      # ----------------------------------
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+
+      # ----------------------------------
+      # Compile project
+      # ----------------------------------
+
+      - name: Build project
+        run: |
+          cmake --build build --config Release --parallel
+
+      # ----------------------------------
+      # Prepare build artifacts
+      # ----------------------------------
+
+      - name: Prepare executable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+
+          Copy-Item "build/FightingGameSimulator.exe" dist/
+
+          Get-ChildItem "build" -Filter "*.dll" -File |
+              Copy-Item -Destination dist/
+
+          $plugins = @(
+              "platforms",
+              "styles",
+              "imageformats",
+              "iconengines",
+              "networkinformation",
+              "tls"
+          )
+
+          foreach ($plugin in $plugins) {
+              if (Test-Path "build/$plugin") {
+                  Copy-Item "build/$plugin" dist/ -Recurse
+              }
+          }
+
+      # ----------------------------------
+      # Upload executable
+      # ----------------------------------
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FightingGameSimulator-Windows-x64
+          path: dist/
+          if-no-files-found: error

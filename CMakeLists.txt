@@ -67,7 +67,7 @@ FetchContent_Declare(
     GIT_TAG asio-1-30-2
 )
 
-FetchContent_MakeAvailable(asio)
+FetchContent_MakeAvailable(pybind11 asio)
 
 add_library(asio INTERFACE)
 
@@ -107,8 +107,6 @@ target_link_libraries(FightingGameSimulator PRIVATE
     pybind11::embed
     asio
 )
-
-FetchContent_MakeAvailable(pybind11 asio)
 
 # ----------------------------------
 # Windows deployment
