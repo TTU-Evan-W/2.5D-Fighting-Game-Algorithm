@@ -2,7 +2,9 @@
 
 - How to build:
 1. Install Visual C++ build tools @ https://visualstudio.microsoft.com/visual-cpp-build-tools/
-2. Install Python 3 
+- Do not install anything extra, just click the Install button at the bottom right 
+2. Install Python 3.14 and check the box to install python environment variable 
+- (Do not install version 3.15: Will fail to install project dependencies as it is too new for the necessary python wheels)
 3. Install CMake
 4. Open powershell and `cd` into the root directory of this project
 5. Run this powershell command: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
