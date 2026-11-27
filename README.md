@@ -118,6 +118,50 @@ Wait until the script says "Installation completed successfully."
 
 ---
 
+### How to Build and Run from Source ###
+
+<b> 1. Install Prerequisites </b>
+
+Prerequisites:
+1. Install Visual C++ build tools @ https://visualstudio.microsoft.com/visual-cpp-build-tools/
+- <i>When the setup window pops up, do not install anything extra, just click the Install button at the bottom right </i>
+2. Install Python 3.14 
+- <i> Do not install version 3.15; it will fail to install project dependencies as it is too new for the necessary python programs </i>
+- <i> Check the box to install python to path </i>
+3. Install CMake
+4. Install git
+
+Once the prerequisites are satisfied:
+1. Open powershell and `cd` into the root directory of this project
+2. Run this powershell command: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
+
+
+<b> 2. Build </b>
+
+VSCode method:
+1. Open VSCode
+2. Install VSCode extensions for CMake, Python, C++, and Qt Extension Pack
+3. In VSCode do ctrl+shift+p and type CMake: Select a Kit and press enter
+4. Click Scan for Kits recursively in specific directories
+5. Navigate to .dependencies/Qt/Tools and click Ok
+6. ctrl+slift+p and type again: CMake: Select a Kit and press enter
+7. Select the GCC 13.1.0-x86-64-w64-mingw32 (should have a file path to the right that includes '.dependencies' in the file path)
+8. Click the play button at the bottom left of the VSCode window. This will compile and run the project
+
+Powershell method:
+1. `cd` into project root folder
+2. run `cmake -B build`
+3. run `cmake --build build`
+
+<b> 3. Run </b>
+
+VSCode method:
+
+- Click the play button at the bottom left of the VSCode window.
+
+Powershell method:
+- Run: `.\build\FightingGameSimulator.exe`
+---
 **Generative AI Statement:**
 
 The development of this repository involved the collaborative assistance of generative AI models (including Gemini, Claude, and ChatGPT).
@@ -131,8 +175,12 @@ The development of this repository involved the collaborative assistance of gene
 
 - Memory mapping and understanding of certain C++ libraries and functions were aided by generative AI models. The AI models provided suggestions and insights that helped in understanding the structure and functionality of the codebase. 
 
-- Basic Qt6 GUI design
+- Basic GUI design
 
-- Script guidance on creating the setup_windows.ps1 script that installs Qt6 dependency without using the online Qt6 installer (which requires a Qt account to use)
+- Script guidance on creating the setup_windows.ps1 script that installs Qt6 dependencies
+
+- CMake dependency troubleshooting
+
+- Windows runner YAML file
 
 The human authors remain fully responsible for all final decisions regarding the implementation, design, and execution of the algorithm.
