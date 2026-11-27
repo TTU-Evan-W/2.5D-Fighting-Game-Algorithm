@@ -2,9 +2,9 @@
 #include <iostream>
 #include <unordered_map>
 
-#include "CPU_Brute_AGL.h"
+#include "include/CPU_Brute_AGL.h"
 
-int main() {
+int brute_main() {
 
     // Create move hashmap
     std::unordered_map<uint64_t, Move> moves = {

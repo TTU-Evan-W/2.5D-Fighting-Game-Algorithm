@@ -6,40 +6,31 @@ cmake_minimum_required(VERSION 3.21)
 
 set(PROJECT_NAME FightingGameSimulator)
 
-if(WIN32) # Dependency configuration for windows only
-set(DEPENDENCIES_DIR "${CMAKE_SOURCE_DIR}/.dependencies/Qt")
+# ----------------------------------
+# Windows dependency configuration
+# ----------------------------------
 
-set(QT_VERSION "6.10.0")
+if(WIN32)
+    set(DEPENDENCIES_DIR "${CMAKE_SOURCE_DIR}/.dependencies/Qt")
 
-set(QT_ROOT "${DEPENDENCIES_DIR}/${QT_VERSION}/mingw_64")
+    set(QT_VERSION "6.10.0")
+    set(QT_ROOT "${DEPENDENCIES_DIR}/${QT_VERSION}/mingw_64")
+    set(MINGW_ROOT "${DEPENDENCIES_DIR}/Tools/mingw1310_64")
 
-set(MINGW_ROOT "${DEPENDENCIES_DIR}/Tools/mingw1310_64")
+    set(CMAKE_C_COMPILER "${MINGW_ROOT}/bin/gcc.exe")
+    set(CMAKE_CXX_COMPILER "${MINGW_ROOT}/bin/g++.exe")
 
-# Configure compilers BEFORE project()
-set(CMAKE_C_COMPILER "${MINGW_ROOT}/bin/gcc.exe")
-set(CMAKE_CXX_COMPILER "${MINGW_ROOT}/bin/g++.exe")
+    set(CMAKE_MAKE_PROGRAM
+        "${MINGW_ROOT}/bin/mingw32-make.exe"
+        CACHE FILEPATH "MinGW Make program"
+    )
 
-set(CMAKE_MAKE_PROGRAM
-    "${MINGW_ROOT}/bin/mingw32-make.exe"
-    CACHE FILEPATH "MinGW Make program"
-)
-
-# Tell CMake where Qt is installed
-set(CMAKE_PREFIX_PATH "${QT_ROOT}")
-
+    set(CMAKE_PREFIX_PATH "${QT_ROOT}")
 endif()
 
-## Install pybind11 dependency
-
-include(FetchContent)
-
-FetchContent_Declare(
-    pybind11
-    GIT_REPOSITORY https://github.com/pybind/pybind11.git
-    GIT_TAG v3.0.1
-)
-
-FetchContent_MakeAvailable(pybind11)
+# ----------------------------------
+# Initialize project
+# ----------------------------------
 
 project(FightingGameSimulator VERSION 1.0 LANGUAGES CXX)
 
@@ -47,36 +38,84 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
+# ----------------------------------
+# Python configuration
+# ----------------------------------
+
+find_package(Python COMPONENTS Interpreter Development REQUIRED)
+
+# Tell Pybind11 to use modern FindPython mode
+set(PYBIND11_FINDPYTHON ON)
+
+# ----------------------------------
+# Dependencies
+# ----------------------------------
+
+include(FetchContent)
+
+# Pybind11
+FetchContent_Declare(
+    pybind11
+    GIT_REPOSITORY https://github.com/pybind/pybind11.git
+    GIT_TAG v3.0.1
+)
+
+# Standalone Asio
+FetchContent_Declare(
+    asio
+    GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
+    GIT_TAG asio-1-30-2
+)
+
+FetchContent_MakeAvailable(pybind11 asio)
+
+add_library(asio INTERFACE)
+
+target_include_directories(asio SYSTEM INTERFACE
+    "${asio_SOURCE_DIR}/asio/include"
+)
+
+target_compile_definitions(asio INTERFACE
+    ASIO_STANDALONE
+)
+
 find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 
-# Automatically finds Python 3 and its C headers/libraries
-find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
+# ----------------------------------
+# Executable
+# ----------------------------------
 
-
-
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS 
+    "algorithm/src/*.cpp"
+    "algorithm/src/include/*.h"
+    "algorithm/src/include/*.hpp"
+)
 qt_add_executable(FightingGameSimulator
-    algorithm/src/main.cpp
-    algorithm/src/include/gui.h
-    algorithm/src/gui.cpp
-    algorithm/src/include/json.hpp
-    algorithm/src/include/manage_map.h
-    algorithm/src/manage_map.cpp
-    algorithm/src/include/move_type.h
+    ${SOURCES}
 )
 
 target_compile_definitions(FightingGameSimulator PRIVATE
     PROJECT_ROOT="${CMAKE_SOURCE_DIR}"
+    QT_NO_KEYWORDS
+    ASIO_STANDALONE
 )
 
-target_link_libraries(FightingGameSimulator PRIVATE
+target_link_libraries(FightingGameSimulator PRIVATE 
+    ws2_32 wsock32
     Qt6::Widgets
-    Python3::Python
+    Python::Python
     pybind11::embed
+    asio
 )
+
+# ----------------------------------
+# Windows deployment
+# ----------------------------------
 
 if(WIN32)
-    set_target_properties(FightingGameSimulator PROPERTIES WIN32_EXECUTABLE FALSE)
-    # setting WIN32_EXECUTIBLE to false so that the 'cout' print statements are visible
+    set_target_properties(FightingGameSimulator PROPERTIES
+        WIN32_EXECUTABLE FALSE
+    )
 
     add_custom_command(TARGET FightingGameSimulator POST_BUILD
         COMMAND "${QT_ROOT}/bin/windeployqt.exe"

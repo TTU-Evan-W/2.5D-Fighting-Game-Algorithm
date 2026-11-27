@@ -6,18 +6,34 @@
  */
 #include "include/GamepadHandler.h"
 
+// void GamepadHandler::start() {
+//     if (m_running.exchange(true)) {
+//         return; // Already running
+//     }
+
+//     m_workerThread = THREAD(&GamepadHandler::workerLoop, this);
+// }
+
+// void GamepadHandler::stop() {
+//     if (!m_running.exchange(false)) {
+//         return; // Already stopped
+//     }
+
+//     if (m_workerThread.joinable()) {
+//         m_workerThread.join();
+//     }
+// }
+
 void GamepadHandler::start() {
     if (m_running.exchange(true)) {
         return; // Already running
     }
 
-    m_workerThread = THREAD(&GamepadHandler::workerLoop, this);
+    m_workerThread = std::thread(&GamepadHandler::workerLoop, this);
 }
 
 void GamepadHandler::stop() {
-    if (!m_running.exchange(false)) {
-        return; // Already stopped
-    }
+    m_running.store(false, std::memory_order_relaxed);
 
     if (m_workerThread.joinable()) {
         m_workerThread.join();

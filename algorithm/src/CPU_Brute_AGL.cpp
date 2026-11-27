@@ -1,5 +1,5 @@
 
-#include "CPU_Brute_AGL.h"
+#include "include/CPU_Brute_AGL.h"
 
 // Check whether a move is valid
 bool CPUAlgorithm::isValidMove(

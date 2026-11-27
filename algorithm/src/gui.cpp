@@ -1,6 +1,7 @@
 #include "include/gui.h"
 #include "include/manage_map.h"
 #include "include/json.hpp"
+#include "include/GamepadHandler.h"
 
 #include <QApplication>
 #include <QComboBox>
@@ -458,6 +459,9 @@ QWidget *MainWindow::createAlgorithmGroup()
 
         //map_demo();
         openCharacterMap(selectedGame.toStdString(), selectedCharacter.toStdString());
+
+        GamepadHandler gamepad_handler;
+        gamepad_handler.start();
     });
 
     connect(stopButton, &QPushButton::clicked,

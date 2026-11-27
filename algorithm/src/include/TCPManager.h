@@ -7,10 +7,10 @@
  */
 
 
-#define ASIO_STANDALONE
+//#define ASIO_STANDALONE
 #define _WIN32_WINNT 0x0A00 // Target: Windows 10/11
 
-#include <asio-master/include/asio.hpp>
+#include <asio.hpp>
 #include "gamepad.h"
 
 using asio::ip::tcp;
@@ -39,7 +39,7 @@ private:
 	tcp::socket sock;
 
 	DataPacket incoming{};
-	DataPacket received_data{};
+	//DataPacket received_data{};
 	std::mutex data_mtx;
 
 	std::thread worker_thread;

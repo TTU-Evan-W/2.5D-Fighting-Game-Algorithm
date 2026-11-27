@@ -58,7 +58,7 @@ private:
 	chosen_alg m_algorithm;
 	bool m_botIsP1;
 
-	LoadedActions m_loaded;
+	//LoadedActions m_loaded;
 	std::deque<Token> m_queue;
 	Token m_current;
 	int m_phase = 0;
