@@ -29,6 +29,18 @@ set(CMAKE_PREFIX_PATH "${QT_ROOT}")
 
 endif()
 
+## Install pybind11 dependency
+
+include(FetchContent)
+
+FetchContent_Declare(
+    pybind11
+    GIT_REPOSITORY https://github.com/pybind/pybind11.git
+    GIT_TAG v3.0.1
+)
+
+FetchContent_MakeAvailable(pybind11)
+
 project(FightingGameSimulator VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -40,19 +52,31 @@ find_package(Qt6 6.10 REQUIRED COMPONENTS Widgets)
 # Automatically finds Python 3 and its C headers/libraries
 find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
 
+
+
 qt_add_executable(FightingGameSimulator
     algorithm/src/main.cpp
     algorithm/src/include/gui.h
     algorithm/src/gui.cpp
     algorithm/src/include/json.hpp
-    algorithm/src/include/create_map.h
-    algorithm/src/create_map.cpp
+    algorithm/src/include/manage_map.h
+    algorithm/src/manage_map.cpp
+    algorithm/src/include/move_type.h
 )
 
-target_link_libraries(FightingGameSimulator PRIVATE Qt6::Widgets Python3::Python)
+target_compile_definitions(FightingGameSimulator PRIVATE
+    PROJECT_ROOT="${CMAKE_SOURCE_DIR}"
+)
+
+target_link_libraries(FightingGameSimulator PRIVATE
+    Qt6::Widgets
+    Python3::Python
+    pybind11::embed
+)
 
 if(WIN32)
-    set_target_properties(FightingGameSimulator PROPERTIES WIN32_EXECUTABLE TRUE)
+    set_target_properties(FightingGameSimulator PROPERTIES WIN32_EXECUTABLE FALSE)
+    # setting WIN32_EXECUTIBLE to false so that the 'cout' print statements are visible
 
     add_custom_command(TARGET FightingGameSimulator POST_BUILD
         COMMAND "${QT_ROOT}/bin/windeployqt.exe"

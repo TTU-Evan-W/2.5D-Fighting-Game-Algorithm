@@ -1,4 +1,6 @@
 #include "include/gui.h"
+#include "include/manage_map.h"
+#include "include/json.hpp"
 
 #include <QApplication>
 #include <QComboBox>
@@ -13,6 +15,8 @@
 #include <QVBoxLayout>
 #include <QDebug>
 #include <string>
+#include <iostream>
+#include <fstream>
 
 // ==========================================
 // Constructor
@@ -445,16 +449,15 @@ QWidget *MainWindow::createAlgorithmGroup()
                 .arg(selectedBotPlayer())
         );
 
-        // selected algorithm, game, and character logic
-        std::string selected_algorithm = algorithmSelector->currentText().toStdString();
-        std::string selectedGame = gameSelector->currentText().toStdString();
-        std::string selectedCharacter = characterSelector->currentText().toStdString();
+        // selected game and character logic
+        QString selectedGame = gameSelector->currentText();
+        QString selectedCharacter = characterSelector->currentText();
 
-        qDebug() << "Algorithm:" << selected_algorithm;
-        qDebug() << "Game:" << selectedGame;
-        qDebug() << "Character:" << selectedCharacter;
+        std::cout << "Game:" << selectedGame.toStdString() << std::endl;
+        std::cout << "Character:" << selectedCharacter.toStdString() << std::endl;
 
-        // call algorithm HERE
+        //map_demo();
+        openCharacterMap(selectedGame.toStdString(), selectedCharacter.toStdString());
     });
 
     connect(stopButton, &QPushButton::clicked,
@@ -595,7 +598,39 @@ void MainWindow::releaseAllButtons()
 }
 
 // open character map json file
-void openCharacterMap(std::string game){
+void MainWindow::openCharacterMap(std::string game, std::string character) {
+    std::string filename;
+
+    if(game == "Mortal Kombat 11"){
+        filename = "mortal_kombat_11_map.json";
+    } else if (game == "Injustice 2"){
+        //filename = PROJECT_ROOT + "/algorithm/json_files/ij2_character_map.json";
+        std::cout << PROJECT_ROOT << std::endl;
+    } else {
+        std::cout << "Game not recognized: " << game << std::endl;
+        return;
+    }
+    
+    std::ifstream file(filename);
+    if (!file.is_open()) {
+        std::cout << "Failed to open file: " << filename << std::endl;
+        return;
+    }
+
+    nlohmann::json jsonData;
+    try {
+        file >> jsonData;
+    } catch (const nlohmann::json::parse_error& e) {
+        std::cout << "JSON parse error: " << e.what() << std::endl;
+        return;
+    }
+
+    if (jsonData.contains(character)) {
+        nlohmann::json characterData = jsonData[character];
+        std::cout << "Character data for " << character << ": " << characterData.dump(4) << std::endl;
+    } else {
+        std::cout << "Character not found in JSON: " << character << std::endl;
+    }
 
 }
 

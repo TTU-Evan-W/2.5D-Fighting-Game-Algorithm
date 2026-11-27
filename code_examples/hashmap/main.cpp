@@ -1,89 +1,284 @@
 #include <iostream>
+#include <fstream>
 #include <string>
+#include <cstdint>
 #include <unordered_map>
+#include <iomanip>
+#include <stdexcept>
 
-// --------------------------------------------------
-// Button combination IDs
-// --------------------------------------------------
+#include "json.hpp"
 
-enum ButtonCombination {
-    BUTTON_1       = 1,
-    BUTTON_2       = 2,
-    BUTTON_3       = 3,
-    BUTTON_4       = 4,
-    BUTTON_1_2     = 5,
-    BUTTON_3_4     = 6
-};
+using json = nlohmann::json;
 
-// --------------------------------------------------
-// FrameData structure
-// --------------------------------------------------
+// ==================================================
+// FRAME DATA STRUCTURE
+// ==================================================
 
 struct FrameData {
-    int startup;
-    int active;
-    int recovery;
+    int startup = 0;
+    int active = 0;
+    int recovery = 0;
 
-    int blockAdvantage;
-    int hitAdvantage;
+    int blockAdvantage = 0;
+    int hitAdvantage = 0;
 
-    bool canCancel;
+    bool canCancel = false;
 };
 
-// --------------------------------------------------
-// Move structure
-// --------------------------------------------------
+// ==================================================
+// MOVE STRUCTURE
+// ==================================================
 
 struct Move {
+
+    // Original members
     std::string name;
     std::string category;
 
-    int inputID;
-    double damagePercent;
+    int inputID = 0;
+    double damagePercent = 0.0;
 
     FrameData frames;
 
-    bool meterBurnAvailable;
+    bool meterBurnAvailable = false;
+
+    // JSON mapping members
+    std::string notation;
+
+    std::string hexCode;
+    uint64_t decimalCode = 0;
+
+    bool hasNumericCode = false;
+
+    std::string symbolicCode;
 };
 
-// --------------------------------------------------
-// Button combination lookup
-// --------------------------------------------------
+// ==================================================
+// SPECIAL MOVE STRUCTURE
+// ==================================================
 
-std::string getButtonCombination(int id) {
+struct SpecialMove {
 
-    switch (id) {
-        case BUTTON_1:   return "Button 1";
-        case BUTTON_2:   return "Button 2";
-        case BUTTON_3:   return "Button 3";
-        case BUTTON_4:   return "Button 4";
-        case BUTTON_1_2: return "Button 1 + Button 2";
-        case BUTTON_3_4: return "Button 3 + Button 4";
+    std::string description;
 
-        default: return "Unknown";
+    std::string hexCode;
+
+    uint64_t decimalCode = 0;
+};
+
+// ==================================================
+// MAPPING DATABASE
+// ==================================================
+
+struct MappingDatabase {
+
+    // Button descriptions
+    std::unordered_map<std::string, std::string> notationKey;
+
+    // Normal move mappings
+    std::unordered_map<std::string, Move> moves;
+
+    // Reverse lookup: decimal code -> notation
+    std::unordered_map<uint64_t, std::string> movesByDecimal;
+
+    // Special move mappings
+    std::unordered_map<std::string, SpecialMove> specialMoves;
+};
+
+// ==================================================
+// LOAD JSON MAPPINGS
+// ==================================================
+
+bool loadMappings(const std::string& filename, MappingDatabase& database
+) {
+
+    std::ifstream file(filename);
+
+    if (!file.is_open()) {
+
+        std::cerr << "Failed to open JSON file: "
+                  << filename << '\n';
+
+        return false;
+    }
+
+    try {
+
+        json data;
+        file >> data;
+
+        // ------------------------------------------
+        // Load notation_key
+        // ------------------------------------------
+
+        for (const auto& [key, value] :
+             data.at("notation_key").items()) {
+
+            database.notationKey[key] =
+                value.get<std::string>();
+        }
+
+        // ------------------------------------------
+        // Load MoveHEX
+        // ------------------------------------------
+
+        for (const auto& [notation, value] :
+             data.at("MoveHEX").items()) {
+
+            Move& move = database.moves[notation];
+
+            move.notation = notation;
+
+            if (value.is_string()) {
+
+                std::string code =
+                    value.get<std::string>();
+
+                if (code == "MoveListThrow") {
+
+                    move.symbolicCode = code;
+                }
+                else {
+
+                    move.hexCode = code;
+                }
+            }
+        }
+
+        // ------------------------------------------
+        // Load MoveDEC
+        // ------------------------------------------
+
+        for (const auto& [notation, value] :
+             data.at("MoveDEC").items()) {
+
+            Move& move = database.moves[notation];
+
+            move.notation = notation;
+
+            if (value.is_number_unsigned() ||
+                value.is_number_integer()) {
+
+                move.decimalCode =
+                    value.get<uint64_t>();
+
+                move.hasNumericCode = true;
+
+                database.movesByDecimal[
+                    move.decimalCode
+                ] = notation;
+            }
+            else if (value.is_string()) {
+
+                move.symbolicCode =
+                    value.get<std::string>();
+            }
+        }
+
+        // ------------------------------------------
+        // Load SpecialDec
+        // ------------------------------------------
+
+        for (const auto& [description, values] :
+             data.at("SpecialDec").items()) {
+
+            SpecialMove special{};
+
+            special.description = description;
+
+            special.hexCode =
+                values.at(0).get<std::string>();
+
+            special.decimalCode =
+                values.at(1).get<uint64_t>();
+
+            database.specialMoves[description] =
+                special;
+        }
+
+    }
+    catch (const std::exception& e) {
+
+        std::cerr << "JSON loading error: "
+                  << e.what() << '\n';
+
+        return false;
+    }
+
+    return true;
+}
+
+// ==================================================
+// PRINT BUTTON NOTATION
+// ==================================================
+
+void printNotation(const MappingDatabase& database) {
+
+    std::cout << "\n========== BUTTON NOTATION ==========\n";
+
+    for (const auto& [key, value] :
+         database.notationKey) {
+
+        std::cout << key << " = " << value << '\n';
     }
 }
 
-// --------------------------------------------------
-// Print a move
-// --------------------------------------------------
+// ==================================================
+// PRINT MOVE
+// ==================================================
 
 void printMove(const Move& move) {
 
     std::cout << "\n========== MOVE INFORMATION ==========\n";
 
+    // Original move information
+
     std::cout << "Name: " << move.name << '\n';
-    std::cout << "Category: " << move.category << '\n';
 
-    std::cout << "Input ID: " << move.inputID << '\n';
-    std::cout << "Input: " << getButtonCombination(move.inputID) << '\n';
+    std::cout << "Category: "
+              << move.category << '\n';
 
-    std::cout << "Damage: " << move.damagePercent << "%\n";
+    std::cout << "Input ID: "
+              << move.inputID << '\n';
+
+    std::cout << "Damage: "
+              << move.damagePercent << "%\n";
+
+    // JSON mapping information
+
+    std::cout << "\nInput Mapping:\n";
+
+    std::cout << "Notation: "
+              << move.notation << '\n';
+
+    std::cout << "HEX: "
+              << (move.hexCode.empty()
+                  ? "N/A" : move.hexCode) << '\n';
+
+    if (move.hasNumericCode) {
+
+        std::cout << "DEC: "
+                  << move.decimalCode << '\n';
+    }
+
+    if (!move.symbolicCode.empty()) {
+
+        std::cout << "Symbolic Code: "
+                  << move.symbolicCode << '\n';
+    }
+
+    // Frame data
 
     std::cout << "\nFrame Data:\n";
-    std::cout << "Startup: " << move.frames.startup << '\n';
-    std::cout << "Active: " << move.frames.active << '\n';
-    std::cout << "Recovery: " << move.frames.recovery << '\n';
+
+    std::cout << "Startup: "
+              << move.frames.startup << '\n';
+
+    std::cout << "Active: "
+              << move.frames.active << '\n';
+
+    std::cout << "Recovery: "
+              << move.frames.recovery << '\n';
 
     std::cout << "Block Advantage: "
               << move.frames.blockAdvantage << '\n';
@@ -92,128 +287,245 @@ void printMove(const Move& move) {
               << move.frames.hitAdvantage << '\n';
 
     std::cout << "Can Cancel: "
-              << (move.frames.canCancel ? "Yes" : "No") << '\n';
+              << (move.frames.canCancel ? "Yes" : "No")
+              << '\n';
 
     std::cout << "Meter Burn Available: "
-              << (move.meterBurnAvailable ? "Yes" : "No") << '\n';
+              << (move.meterBurnAvailable ? "Yes" : "No")
+              << '\n';
 
     std::cout << "======================================\n";
 }
 
-// --------------------------------------------------
-// Main
-// --------------------------------------------------
+// ==================================================
+// PRINT ALL MOVE MAPPINGS
+// ==================================================
+
+void printAllMappings(const MappingDatabase& database) {
+
+    std::cout << "\n========== MOVE MAPPINGS ==========\n";
+
+    for (const auto& [notation, move] :
+         database.moves) {
+
+        std::cout << "\nNotation: "
+                  << notation << '\n';
+
+        std::cout << "HEX: "
+                  << (move.hexCode.empty()
+                      ? "N/A" : move.hexCode) << '\n';
+
+        if (move.hasNumericCode) {
+
+            std::cout << "DEC: "
+                      << move.decimalCode << '\n';
+        }
+
+        if (!move.symbolicCode.empty()) {
+
+            std::cout << "Symbolic: "
+                      << move.symbolicCode << '\n';
+        }
+    }
+}
+
+// ==================================================
+// PRINT SPECIAL MOVES
+// ==================================================
+
+void printSpecialMoves(const MappingDatabase& database) {
+
+    std::cout << "\n========== SPECIAL MOVES ==========\n";
+
+    for (const auto& [description, special] :
+         database.specialMoves) {
+
+        std::cout << "\nDescription: "
+                  << special.description << '\n';
+
+        std::cout << "HEX: "
+                  << special.hexCode << '\n';
+
+        std::cout << "DEC: "
+                  << special.decimalCode << '\n';
+    }
+}
+
+// ==================================================
+// FIND MOVE BY NOTATION
+// ==================================================
+
+void findMove(const MappingDatabase& database, const std::string& notation) {
+
+    auto it = database.moves.find(notation);
+
+    if (it == database.moves.end()) {
+
+        std::cout << "\nMove not found: "
+                  << notation << '\n';
+
+        return;
+    }
+
+    std::cout << "\nMove found!\n";
+
+    printMove(it->second);
+}
+
+// ==================================================
+// FIND MOVE BY DECIMAL CODE
+// ==================================================
+
+void findMoveByDecimal(const MappingDatabase& database, uint64_t decimal) {
+
+    auto it = database.movesByDecimal.find(decimal);
+
+    if (it == database.movesByDecimal.end()) {
+
+        std::cout << "\nNo move found for decimal code: "
+                  << decimal << '\n';
+
+        return;
+    }
+
+    findMove(database, it->second);
+}
+
+// ==================================================
+// POPULATE CHARACTER MOVE DATA
+// ==================================================
+
+void populateExampleMoves(MappingDatabase& database) {
+
+    // Example: Quick Punch
+
+    Move& quickPunch = database.moves["X"];
+
+    quickPunch.name = "Quick Punch";
+    quickPunch.category = "Normal";
+
+    quickPunch.inputID = 1;
+    quickPunch.damagePercent = 3.5;
+
+    quickPunch.frames = {
+        7,      // Startup
+        2,      // Active
+        12,     // Recovery
+        -2,     // Block Advantage
+        5,      // Hit Advantage
+        true    // Can Cancel
+    };
+
+    quickPunch.meterBurnAvailable = false;
+
+
+    // Example: Heavy Punch
+
+    Move& heavyPunch = database.moves["Y"];
+
+    heavyPunch.name = "Heavy Punch";
+    heavyPunch.category = "Normal";
+
+    heavyPunch.inputID = 2;
+    heavyPunch.damagePercent = 5.0;
+
+    heavyPunch.frames = {
+        12, 3, 18, -5, 3, true
+    };
+
+    heavyPunch.meterBurnAvailable = false;
+
+
+    // Example: Heavy Attack
+
+    Move& heavyAttack = database.moves["A"];
+
+    heavyAttack.name = "Heavy Attack";
+    heavyAttack.category = "Normal";
+
+    heavyAttack.inputID = 3;
+    heavyAttack.damagePercent = 6.5;
+
+    heavyAttack.frames = {
+        15, 4, 22, -7, 2, false
+    };
+
+    heavyAttack.meterBurnAvailable = false;
+}
+
+// ==================================================
+// MAIN
+// ==================================================
 
 int main() {
 
-    // Hashmap:
-    // Key   = Button combination ID
-    // Value = Move structure
-
-    std::unordered_map<int, Move> moves;
-
-    // Populate hashmap with six moves
-
-    moves.emplace(BUTTON_1, Move{
-        "Quick Punch",
-        "Normal",
-        BUTTON_1,
-        3.5,
-        {7, 2, 12, -2, 5, true},
-        false
-    });
-
-    moves.emplace(BUTTON_2, Move{
-        "Heavy Punch",
-        "Normal",
-        BUTTON_2,
-        5.0,
-        {12, 3, 18, -5, 3, true},
-        false
-    });
-
-    moves.emplace(BUTTON_3, Move{
-        "Quick Kick",
-        "Normal",
-        BUTTON_3,
-        4.0,
-        {9, 2, 14, -3, 6, true},
-        false
-    });
-
-    moves.emplace(BUTTON_4, Move{
-        "Heavy Kick",
-        "Normal",
-        BUTTON_4,
-        6.5,
-        {15, 4, 22, -7, 2, false},
-        false
-    });
-
-    moves.emplace(BUTTON_1_2, Move{
-        "Double Punch",
-        "Combo",
-        BUTTON_1_2,
-        8.0,
-        {10, 3, 20, -4, 8, true},
-        true
-    });
-
-    moves.emplace(BUTTON_3_4, Move{
-        "Double Kick",
-        "Combo",
-        BUTTON_3_4,
-        9.5,
-        {14, 4, 24, -6, 10, true},
-        true
-    });
-
     // ----------------------------------------------
-    // Display all moves
+    // Create mapping database
     // ----------------------------------------------
 
-    std::cout << "Total moves: " << moves.size() << '\n';
+    MappingDatabase database;
 
-    for (const auto& [id, move] : moves) {
-        printMove(move);
+    // ----------------------------------------------
+    // Load JSON mappings
+    // ----------------------------------------------
+
+    if (!loadMappings("standard_mappings.json", database)) {
+
+        return 1;
     }
 
-    // ----------------------------------------------
-    // Look up a move using its button combination ID
-    // ----------------------------------------------
+    std::cout << "JSON mappings loaded successfully!\n";
 
-    int searchID = BUTTON_1_2;
+    std::cout << "\nDatabase Statistics:\n";
 
-    std::cout << "\nSearching for input ID: " << searchID << '\n';
+    std::cout << "Notation entries: "
+              << database.notationKey.size() << '\n';
 
-    auto it = moves.find(searchID);
+    std::cout << "Move entries: "
+              << database.moves.size() << '\n';
 
-    if (it != moves.end()) {
-        std::cout << "Move found!\n";
-        printMove(it->second);
-    }
-    else {
-        std::cout << "No move found for that input.\n";
-    }
+    std::cout << "Special move entries: "
+              << database.specialMoves.size() << '\n';
 
     // ----------------------------------------------
-    // Iterate through all six possible combinations
+    // Populate example character data
     // ----------------------------------------------
 
-    std::cout << "\nAvailable button combinations:\n";
+    populateExampleMoves(database);
 
-    for (int i = 1; i <= 6; ++i) {
+    // ----------------------------------------------
+    // Print mappings
+    // ----------------------------------------------
 
-        auto result = moves.find(i);
+    printNotation(database);
 
-        if (result != moves.end()) {
-            std::cout << i << ": "
-                      << getButtonCombination(i)
-                      << " -> "
-                      << result->second.name
-                      << '\n';
-        }
-    }
+    printAllMappings(database);
+
+    printSpecialMoves(database);
+
+    // ----------------------------------------------
+    // Search by notation
+    // ----------------------------------------------
+
+    std::cout << "\n\n========== NOTATION SEARCH ==========\n";
+
+    findMove(database, "X");
+
+    findMove(database, "F + X");
+
+    findMove(database, "B + U + A");
+
+    // ----------------------------------------------
+    // Search by decimal code
+    // ----------------------------------------------
+
+    std::cout << "\n\n========== DECIMAL SEARCH ==========\n";
+
+    findMoveByDecimal(database, 983040);
+
+    findMoveByDecimal(database, 983041);
+
+    findMoveByDecimal(database, 1114152);
 
     return 0;
 }
