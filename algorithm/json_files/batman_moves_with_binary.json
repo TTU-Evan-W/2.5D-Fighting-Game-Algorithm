@@ -1007,13 +1007,13 @@
         {
           "standard_mapping": "D",
           "hex": "n/a",
-          "decimal": 2,
+          "decimal": 4,
           "binary": "n/a"
         },
         {
           "standard_mapping": "B + Y",
           "hex": "n/a",
-          "decimal": 1048577,
+          "decimal": 1048578,
           "binary": "n/a"
         }
       ],
