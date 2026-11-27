@@ -10,10 +10,7 @@
 using json = nlohmann::json;
 
 // Load JSON mappings
-void loadMappings(
-    const std::string& filename,
-    MappingDatabase& database
-) {
+void loadMappings(const std::string& filename, MappingDatabase& database) {
     std::ifstream file(filename);
 
     if (!file.is_open()) {
@@ -198,7 +195,7 @@ void populateExampleMoves(MappingDatabase& database) {
     }
 }
 
-int demo(){
+int map_demo(){
     MappingDatabase database;
 
     try {

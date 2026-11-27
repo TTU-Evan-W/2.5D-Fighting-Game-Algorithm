@@ -79,4 +79,4 @@ const Move* findMoveByDecimal(const MappingDatabase& database, uint64_t decimalC
 
 void populateExampleMoves(MappingDatabase& database);
 
-int demo();
+int map_demo();

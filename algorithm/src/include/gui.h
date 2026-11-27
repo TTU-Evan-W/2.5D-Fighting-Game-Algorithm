@@ -91,7 +91,7 @@ private:
     void updateAlgorithmStatus();
 
     // opening character map json
-    void openCharacterMap(std::string);
+    void openCharacterMap(std::string, std::string);
 
     // Styling
     void applyStyle();
