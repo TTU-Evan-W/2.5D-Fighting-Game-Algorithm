@@ -1,8 +1,8 @@
 ﻿# 2.5D Fighting Game Algorithm
 
-[![Test Compile Main GUI](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-main-gui.yml/badge.svg)](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-main-gui.yml)
+[![Test Compile Algorithm (Windows x86-64)](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-algorithm.yml/badge.svg)](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-algorithm.yml)
 
-[![Test Compile Code Examples](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-code-examples.yml/badge.svg)](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-code-examples.yml)
+[![Test Compile Code Examples (Linux x86-64)](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-code-examples.yml/badge.svg)](https://github.com/TTU-Evan-W/2.5D-Fighting-Game-Algorithm/actions/workflows/test-compile-code-examples.yml)
 
 - [Link for OneDrive](https://1drv.ms/f/c/ba75609cba595f10/IgBD6nVoV04BRK2kAuBUs4URAe62DG9nNTJidyVIyzaSasA) (DELETE & PRIVATE LINK WHEN PROJECT IS MADE PUBLIC)
 
