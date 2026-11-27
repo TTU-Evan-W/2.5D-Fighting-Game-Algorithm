@@ -383,7 +383,7 @@
       "max_range": 170.0,
       "command_mappings": [
         {
-          "standard_mapping": "U + A",
+          "standard_mapping": "THRW",
           "hex": "???",
           "decimal": 2228225,
           "binary": "???"
