@@ -11,6 +11,9 @@ main
 # mac junk file
 .DS_Store
 
+# system-specific CMakePresets.json file
+CMakePresets.json
+
 # vscode settings/preferences folder
 .vscode
 /C++ (Algorithm)/.vs
