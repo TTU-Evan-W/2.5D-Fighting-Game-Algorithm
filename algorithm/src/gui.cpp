@@ -3,6 +3,7 @@
 #include "include/json.hpp"
 #include "include/GamepadHandler.h"
 #include "include/GameProcess.h"
+#include "include/AlgorithmCore.h"
 
 #include <QApplication>
 #include <QComboBox>
@@ -16,6 +17,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QDebug>
+#include <QMessageBox>
 #include <string>
 #include <iostream>
 #include <fstream>
@@ -124,8 +126,8 @@ QWidget *MainWindow::createGameGroup()
 
     gameSelector = new QComboBox();
     gameSelector->addItems({
-        "Mortal Kombat 11",
-        "Injustice 2"
+        "Injustice 2",
+        "Mortal Kombat 11"
     });
 
     gameSelector->setMinimumWidth(180);
@@ -208,9 +210,9 @@ void MainWindow::updateCharacterList()
     else if (gameSelector->currentText() == "Injustice 2")
     {
         characterSelector1->addItems({
+            "Bane",
             "Aquaman",
             "Atrocitus",
-            "Bane",
             "Batman",
             "Black Adam",
             "Black Canary",
@@ -289,10 +291,10 @@ void MainWindow::updateCharacterList()
     else if (gameSelector->currentText() == "Injustice 2")
     {
         characterSelector2->addItems({
+            "Batman",
             "Aquaman",
             "Atrocitus",
             "Bane",
-            "Batman",
             "Black Adam",
             "Black Canary",
             "Blue Beetle",
@@ -530,29 +532,19 @@ QWidget *MainWindow::createAlgorithmGroup()
     stopButton->setObjectName("dangerButton");
 
     connect(runButton, &QPushButton::clicked, this, [this]() {
-        // Placeholder until algorithm engine is connected
-        {
-            std::lock_guard<std::mutex> lock(errorMutex);
-            algorithmError.clear();
-        }
-
-        setAlgorithmRunning();
-
-        statusBar()->showMessage(
-            QString("Starting %1 for Player %2.")
-                .arg(algorithmSelector->currentText())
-                .arg(selectedBotPlayer())
-        );
 
         // selected game and character logic
-        QString selectedGame = gameSelector->currentText();
-        //std::cout << "Game: " << selectedGame.toStdString() << std::endl;
+        std::string selectedGame = gameSelector->currentText().toStdString();
+        //std::cout << "[Debug] Game: " << selectedGame.toStdString() << std::endl;
 
-        QString selectedCharacter1 = characterSelector1->currentText();
-        //std::cout << "Character 1: " << selectedCharacter1.toStdString() << std::endl;
+        std::string selectedCharacter1 = characterSelector1->currentText().toStdString();
+        //std::cout << "[Debug] Character 1: " << selectedCharacter1.toStdString() << std::endl;
 
-        QString selectedCharacter2 = characterSelector2->currentText();
-        //std::cout << "Character 2: " << selectedCharacter2.toStdString() << std::endl;
+        std::string selectedCharacter2 = characterSelector2->currentText().toStdString();
+        //std::cout << "[Debug] Character 2: " << selectedCharacter2.toStdString() << std::endl;
+
+        std::string selectedAlgorithm = algorithmSelector->currentText().toStdString();
+        //std::cout << "[Debug] Selected algorithm: " << selectedAlgorithm << std::endl;
 
         
         // PID search
@@ -560,23 +552,45 @@ QWidget *MainWindow::createAlgorithmGroup()
 
         DWORD pid = GameProcess::FindPID(selectedGameEnum);
 
+        // bool pid_found = false;
         if (pid != 0) {
-            std::cout << "Game found! PID: " << pid << "\n";
+            // Placeholder until algorithm engine is connected
+            {
+                std::lock_guard<std::mutex> lock(errorMutex);
+                algorithmError.clear();
+            }
+            // std::cout << "Game found! PID: " << pid << "\n";
+
+            setAlgorithmRunning();
+
+            statusBar()->showMessage(
+                QString("Starting %1 for Player %2.")
+                    .arg(algorithmSelector->currentText())
+                    .arg(selectedBotPlayer())
+            );
+            QMessageBox::critical(this, tr("Info"), tr("Selected game is found."));
+            // pid_found = true;
+
+            nlohmann::json player1 = openCharacterMap(selectedGame, selectedCharacter1);
+            
+            nlohmann::json player2 = openCharacterMap(selectedGame, selectedCharacter2);
+            
+
+            // How to access a player's json: std::cout << player1["notation_key"] << std::endl;
+
+            // AlgorithmCore alg_core("gamepad", pid, selectedGameEnum, selectedAlgorithm, true);    <- function call not working, 
+
+            // AlgorithmCore alg_core("gamepad", pid, selectedGameEnum, selectedAlgorithm, false);   <- function call not working
+
+            GamepadHandler gamepad_handler;
+            gamepad_handler.start();
+
         }
         else {
-            std::cout << "Game is not running.\n";
+            //std::cout << "Game is not running.\n";
+            QMessageBox::critical(this, tr("Error"), tr("Game is not running.\nMake sure the correct game is selected and is currently running."));
+            return;
         }
-
-
-
-        //map_demo();
-        nlohmann::json player1 = openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
-        nlohmann::json player2 = openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
-
-        std::cout << "[Debug] player1 json: " << player1 << std::endl << "[Debug]: player2 json: " << player2 << std::endl;
-
-        GamepadHandler gamepad_handler;
-        gamepad_handler.start();
     });
 
     connect(stopButton, &QPushButton::clicked,
