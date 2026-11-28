@@ -546,18 +546,18 @@ QWidget *MainWindow::createAlgorithmGroup()
 
         // selected game and character logic
         QString selectedGame = gameSelector->currentText();
-        std::cout << "Game: " << selectedGame.toStdString() << std::endl;
+        //std::cout << "Game: " << selectedGame.toStdString() << std::endl;
 
         QString selectedCharacter1 = characterSelector1->currentText();
-        std::cout << "Character 1: " << selectedCharacter1.toStdString() << std::endl;
+        //std::cout << "Character 1: " << selectedCharacter1.toStdString() << std::endl;
 
         QString selectedCharacter2 = characterSelector2->currentText();
-        std::cout << "Character 2: " << selectedCharacter2.toStdString() << std::endl;
+        //std::cout << "Character 2: " << selectedCharacter2.toStdString() << std::endl;
 
-        // Example: User selects Injustice 2
+        
+        // PID search
         Game selectedGameEnum = Game::INJUSTICE_2;
 
-        // Search for selected game
         DWORD pid = GameProcess::FindPID(selectedGameEnum);
 
         if (pid != 0) {
@@ -567,9 +567,13 @@ QWidget *MainWindow::createAlgorithmGroup()
             std::cout << "Game is not running.\n";
         }
 
+
+
         //map_demo();
-        openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
-        openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
+        nlohmann::json player1 = openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
+        nlohmann::json player2 = openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
+
+        std::cout << "[Debug] player1 json: " << player1 << std::endl << "[Debug]: player2 json: " << player2 << std::endl;
 
         GamepadHandler gamepad_handler;
         gamepad_handler.start();
@@ -713,26 +717,27 @@ void MainWindow::releaseAllButtons()
 }
 
 // open character map json file
-void MainWindow::openCharacterMap(std::string game, std::string character) {
-    std::string filename = JSON_DIR;
+nlohmann::json MainWindow::openCharacterMap(std::string game, std::string character) {
+    std::string cmap_filename = JSON_DIR;
 
     if(game == "Mortal Kombat 11"){
-        filename+= "/mk11_character_map.json";
+        cmap_filename+= "/mk11_character_map.json";
     } 
     else if (game == "Injustice 2"){
-        //filename = PROJECT_ROOT + "/algorithm/json_files/ij2_character_map.json";
+        //cmap_filename = PROJECT_ROOT + "/algorithm/json_files/ij2_character_map.json";
         //std::cout << JSON_DIR << std::endl;
-        filename += "/ij2_character_map.json";
+        cmap_filename += "/ij2_character_map.json";
     } 
     else {
         std::cout << "Game not recognized: " << game << std::endl;
-        return;
+        return "";
     }
     
-    std::ifstream file(filename);
+    // Open character map json file
+    std::ifstream file(cmap_filename);
     if (!file.is_open()) {
-        std::cout << "Failed to open file: " << filename << std::endl;
-        return;
+        std::cout << "Failed to open file: " << cmap_filename << std::endl;
+        return "";
     }
 
     nlohmann::json jsonData;
@@ -740,15 +745,57 @@ void MainWindow::openCharacterMap(std::string game, std::string character) {
         file >> jsonData;
     } catch (const nlohmann::json::parse_error& e) {
         std::cout << "JSON parse error: " << e.what() << std::endl;
-        return;
+        return "";
     }
 
-    if (jsonData.contains(character)) {
+    // convert character to all lowercase letters
+    std::transform(character.begin(), character.end(), character.begin(),[](unsigned char c) { 
+        return std::tolower(c); 
+    });
+
+    if (jsonData.contains(character)) { // searching for character in <insert_game>_character_map.json
         nlohmann::json characterData = jsonData[character];
-        std::cout << "Character data for " << character << ": " << characterData.dump(4) << std::endl;
+        //std::cout << "Found character data for " << character << ": " << characterData.dump(4) << std::endl;
+
+        if(jsonData[character].contains("filename")){ // searching for file path for specific character's json file
+            //std::cout << "Found filename for " + character + ", file path: " << jsonData[character]["filename"] << std::endl;
+
+            // ugly but works:
+            std::string cmoves_filename = JSON_DIR;
+            cmoves_filename += '/';
+            cmoves_filename += characterData["filename"];
+
+            //std::cout << "[Debug] cmoves filename: " << cmoves_filename << std::endl;
+
+            // Open character map json file
+            std::ifstream file(cmoves_filename);
+            if (!file.is_open()) {
+                std::cout << "Failed to open file: " << cmoves_filename << std::endl;
+                return "";
+            }
+
+            nlohmann::json jsonCharacterData;
+            try {
+                file >> jsonCharacterData;
+            } catch (const nlohmann::json::parse_error& e) {
+                std::cout << "JSON parse error: " << e.what() << std::endl;
+                return "";
+            }
+
+            //] jsonCharacterData: " << jsonCharacterData << std::endl;
+            return jsonCharacterData;
+
+        }
+        else {
+            std::cerr << "Does not contain ['filename']" << std::endl;
+            return "";
+        }
     } else {
-        std::cout << "Character not found in JSON: " << character << std::endl;
+        std::cerr << "Character not found in JSON: " << character << std::endl;
+        return "";
     }
+
+    // std::cout << "[Debug] jsonData: " << jsonData << std::endl;
 
 }
 

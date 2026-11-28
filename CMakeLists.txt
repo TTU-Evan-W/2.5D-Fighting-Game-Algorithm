@@ -104,6 +104,7 @@ target_compile_definitions(FightingGameSimulator PRIVATE
     ASIO_STANDALONE
     PYTHON_SCRIPT_DIR="${CMAKE_SOURCE_DIR}/algorithm/src/python"
     JSON_DIR="${CMAKE_SOURCE_DIR}/algorithm/json_files"
+    MODEL_DIR="${CMAKE_SOURCE_DIR}/algorithm/model"
 )
 
 target_link_libraries(FightingGameSimulator PRIVATE 

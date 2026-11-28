@@ -20,18 +20,6 @@ Gamepad::Gamepad(const char* pyScriptPath)
         // Add the directory containing controller.py
         sys.attr("path").attr("insert")(0, pyScriptPath);
 
-        // Debug: Print Python search paths
-        py::list paths = sys.attr("path");
-
-        std::cout << "Python search paths:" << std::endl;
-
-        for (auto path : paths) {
-            std::cout << "  " << py::str(path).cast<std::string>() << std::endl;
-        }
-
-		std::cout << "Script directory: " << pyScriptPath << std::endl;
-		std::cout << "Current directory: " << std::filesystem::current_path() << std::endl;
-
         // Import controller.py
         gamepad = py::module_::import("controller");
     }

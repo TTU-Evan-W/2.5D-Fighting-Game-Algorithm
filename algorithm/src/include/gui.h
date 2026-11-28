@@ -11,6 +11,7 @@
 #include "GamepadHandler.h"
 #include "TCPManager.h"
 #include "AlgorithmCore.h"
+#include "json.hpp"
 
 #include <memory>
 
@@ -107,7 +108,7 @@ private:
     void updateAlgorithmStatus();
 
     // opening character map json
-    void openCharacterMap(std::string, std::string);
+    nlohmann::json openCharacterMap(std::string, std::string);
 
     // Styling
     void applyStyle();
