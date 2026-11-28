@@ -7,6 +7,8 @@ aqtinstall.log
 
 # random binaries from code_examples directory
 main
+get-pid
+get_pid
 
 # mac junk file
 .DS_Store
@@ -22,3 +24,6 @@ CMakePresets.json
 
 # Additional CPP Libraries (Keep C++ downloaded libraries from being overridden)
 cpp_libraries
+
+# Python cache junk
+__pycache__/

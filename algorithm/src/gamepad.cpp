@@ -9,6 +9,7 @@
 #include "include/gamepad.h"
 #include <iostream>
 #include <filesystem>
+#include <pybind11/stl.h>
 
 // "pyScriptPath" needs to be the FULL OR RELATIVE path directory of the script (header file also contains the default path)
 Gamepad::Gamepad(const char* pyScriptPath)

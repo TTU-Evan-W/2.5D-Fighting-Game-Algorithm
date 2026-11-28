@@ -2,6 +2,7 @@
 #include "include/manage_map.h"
 #include "include/json.hpp"
 #include "include/GamepadHandler.h"
+#include "include/GameProcess.h"
 
 #include <QApplication>
 #include <QComboBox>
@@ -553,12 +554,25 @@ QWidget *MainWindow::createAlgorithmGroup()
         QString selectedCharacter2 = characterSelector2->currentText();
         std::cout << "Character 2: " << selectedCharacter2.toStdString() << std::endl;
 
-        //map_demo();
-        openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
-        openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
+        // Example: User selects Injustice 2
+        Game selectedGameEnum = Game::INJUSTICE_2;
 
-        GamepadHandler gamepad_handler;
-        gamepad_handler.start();
+        // Search for selected game
+        DWORD pid = GameProcess::FindPID(selectedGameEnum);
+
+        if (pid != 0) {
+            std::cout << "Game found! PID: " << pid << "\n";
+        }
+        else {
+            std::cout << "Game is not running.\n";
+        }
+
+        //map_demo();
+        // openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
+        // openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
+
+        // GamepadHandler gamepad_handler;
+        // gamepad_handler.start();
     });
 
     connect(stopButton, &QPushButton::clicked,

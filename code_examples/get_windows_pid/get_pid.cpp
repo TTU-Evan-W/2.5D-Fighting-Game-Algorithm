@@ -1,56 +1,74 @@
 #include <windows.h>
+#include <tlhelp32.h>
 #include <iostream>
-#include <vector>
 #include <string>
+#include <vector>
 
 #define WIN32_LEAN_AND_MEAN
-#define NOMINAX
+#define NOMINMAX
 
-// Callback function executed for every top-level window found
-BOOL CALLBACK EnumWindowsProc(HWND hwnd, LPARAM lParam) {
-    // Filter 1: Skip windows that are hidden or invisible
-    if (!IsWindowVisible(hwnd)) {
-        return TRUE;
-    }
-
-    // Filter 2: Skip windows without titles
-    int length = GetWindowTextLengthW(hwnd);
-    if (length == 0) {
-        return TRUE;
-    }
-
-    // Filter 3: Prevent capturing sub-panes/child controls 
-    HWND owner = GetWindow(hwnd, GW_OWNER);
-    if (owner != NULL) {
-        return TRUE;
-    }
-
-    // Retrieve the window title text
-    std::vector<wchar_t> title(length + 1);
-    GetWindowTextW(hwnd, title.data(), length + 1);
-    std::wstring windowTitle(title.data());
-
-    // Filter 4: Ignore the Windows Desktop shell itself
-    if (windowTitle == L"Program Manager" || windowTitle == L"Start") {
-        return TRUE;
-    }
-
-    // Optional: Get the Process ID linked to this specific window
-    DWORD processId;
-    GetWindowThreadProcessId(hwnd, &processId);
-
-    // Print the valid open application window
-    std::wcout << L"Window: " << windowTitle << L" (PID: " << processId << L")\n";
-
-    return TRUE; // Continue enumerating windows
-}
+struct GameProcess {
+    std::wstring name;
+    std::wstring executable;
+    DWORD pid = 0;
+};
 
 int main() {
-    std::wcout << L"Listing all active application windows:\n";
-    
-    // Start the enumeration loop
-    EnumWindows(EnumWindowsProc, 0);
+
+    // Games to search for
+    std::vector<GameProcess> games = {
+        { L"Injustice 2", L"Injustice2.exe" },
+        { L"Mortal Kombat 11", L"MK11.exe" }
+    };
+
+    // Create a snapshot of all running processes
+    HANDLE snapshot = CreateToolhelp32Snapshot(
+        TH32CS_SNAPPROCESS, 0
+    );
+
+    if (snapshot == INVALID_HANDLE_VALUE) {
+        std::wcerr << L"Failed to create process snapshot.\n";
+        return 1;
+    }
+
+    PROCESSENTRY32W entry{};
+    entry.dwSize = sizeof(PROCESSENTRY32W);
+
+    // Enumerate all processes
+    if (Process32FirstW(snapshot, &entry)) {
+
+        do {
+            for (auto& game : games) {
+
+                if (_wcsicmp(
+                    entry.szExeFile,
+                    game.executable.c_str()
+                ) == 0) {
+
+                    game.pid = entry.th32ProcessID;
+                }
+            }
+
+        } while (Process32NextW(snapshot, &entry));
+    }
+
+    CloseHandle(snapshot);
+
+    // Display results
+    std::wcout << L"Game Process Search Results:\n\n";
+
+    for (const auto& game : games) {
+
+        std::wcout << game.name << L": ";
+
+        if (game.pid != 0) {
+            std::wcout << L"RUNNING (PID: "
+                       << game.pid << L")\n";
+        }
+        else {
+            std::wcout << L"NOT RUNNING\n";
+        }
+    }
 
     return 0;
 }
-
