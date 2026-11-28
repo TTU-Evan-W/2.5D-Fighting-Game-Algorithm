@@ -8,6 +8,12 @@
 #include <atomic>
 #include <mutex>
 
+#include "GamepadHandler.h"
+#include "TCPManager.h"
+#include "AlgorithmCore.h"
+
+#include <memory>
+
 class QComboBox;
 class QPushButton;
 class QLabel;
@@ -21,7 +27,7 @@ class MainWindow : public QMainWindow
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow() override = default;
+    ~MainWindow();
 
     // Algorithm status management
     enum class AlgorithmStatus {
@@ -67,6 +73,14 @@ private:
     QString algorithmError;
 
     QTimer *statusTimer;
+
+    // 
+    GamepadHandler gamepadHandler;
+    std::unique_ptr<HostTCPManager> tcpManager;
+    std::unique_ptr<AlgorithmCore> algorithm;
+
+    // Thread Inputs
+    bool isPlayer1 = true;
 
     // GUI construction
     void createUI();

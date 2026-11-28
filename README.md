@@ -125,7 +125,7 @@ Wait until the script says "Installation completed successfully."
 Prerequisites:
 1. Install Visual C++ build tools @ https://visualstudio.microsoft.com/visual-cpp-build-tools/
 - <i>When the setup window pops up, do not install anything extra, just click the Install button at the bottom right </i>
-2. Install Python 3.14 
+2. Install Python 3.14 (Or any version between that and 3.9)
 - <i> Do not install version 3.15; it will fail to install project dependencies as it is too new for the necessary python programs </i>
 - <i> Check the box to install python to path </i>
 3. Install CMake

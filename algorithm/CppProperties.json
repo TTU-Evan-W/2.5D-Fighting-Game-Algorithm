@@ -1,11 +1,12 @@
 {
   "environments": [
     {
-      "PYTHON_39_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python39\\include",
-      "PYTHON_310_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python310\\include",
-      "PYTHON_311_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python311\\include",
-      "PYTHON_312_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python312\\include",
-      "PYTHON_313_INC" : "${env.LOCALAPPDATA}\\Programs\\Python\\Python313\\include"
+      "PYTHON_39_INC": "${env.LOCALAPPDATA}\\Programs\\Python\\Python39\\include",
+      "PYTHON_310_INC": "${env.LOCALAPPDATA}\\Programs\\Python\\Python310\\include",
+      "PYTHON_311_INC": "${env.LOCALAPPDATA}\\Programs\\Python\\Python311\\include",
+      "PYTHON_312_INC": "${env.LOCALAPPDATA}\\Programs\\Python\\Python312\\include",
+      "PYTHON_313_INC": "${env.LOCALAPPDATA}\\Programs\\Python\\Python313\\include",
+      "PYTHONHOME": "C:\\Users\\mraqu\\AppData\\Local\\Python\\pythoncore-3.13-64"
     }
   ],
   "configurations": [
