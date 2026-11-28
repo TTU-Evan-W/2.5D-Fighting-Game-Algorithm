@@ -98,7 +98,7 @@ void MainWindow::createUI()
 
 QWidget *MainWindow::createGameGroup()
 {
-    QGroupBox *group = new QGroupBox("Game Selection");
+    QGroupBox *group = new QGroupBox("Game and CHaracter Selection");
     QHBoxLayout *layout = new QHBoxLayout(group);
 
     // Game selector
@@ -113,10 +113,14 @@ QWidget *MainWindow::createGameGroup()
     gameSelector->setMinimumWidth(180);
 
     // Character selector
-    QLabel *characterLabel = new QLabel("Character:");
+    QLabel *characterLabel1 = new QLabel("Character 1:");
+    QLabel *characterLabel2 = new QLabel("Character 2:");
 
-    characterSelector = new QComboBox();
-    characterSelector->setMinimumWidth(180);
+    characterSelector1 = new QComboBox();
+    characterSelector1->setMinimumWidth(180);
+
+    characterSelector2 = new QComboBox();
+    characterSelector2->setMinimumWidth(180);
 
     // Populate characters for the initially selected game
     updateCharacterList();
@@ -133,11 +137,14 @@ QWidget *MainWindow::createGameGroup()
 
     layout->addWidget(gameLabel);
     layout->addWidget(gameSelector);
-
     layout->addSpacing(20);
 
-    layout->addWidget(characterLabel);
-    layout->addWidget(characterSelector);
+    layout->addWidget(characterLabel1);
+    layout->addWidget(characterSelector1);
+
+    layout->addSpacing(20);
+    layout->addWidget(characterLabel2);
+    layout->addWidget(characterSelector2);
 
     layout->addStretch();
 
@@ -146,11 +153,11 @@ QWidget *MainWindow::createGameGroup()
 
 void MainWindow::updateCharacterList()
 {
-    characterSelector->clear();
+    characterSelector1->clear();
 
     if (gameSelector->currentText() == "Mortal Kombat 11")
     {
-        characterSelector->addItems({
+        characterSelector1->addItems({
             "Baraka",
             "Cassie Cage",
             "Cetrion",
@@ -189,7 +196,88 @@ void MainWindow::updateCharacterList()
     }
     else if (gameSelector->currentText() == "Injustice 2")
     {
-        characterSelector->addItems({
+        characterSelector1->addItems({
+            "Aquaman",
+            "Atrocitus",
+            "Bane",
+            "Batman",
+            "Black Adam",
+            "Black Canary",
+            "Blue Beetle",
+            "Brainiac",
+            "Captain Cold",
+            "Cheetah",
+            "Cyborg",
+            "Darkseid",
+            "Deadshot",
+            "Doctor Fate",
+            "Firestorm",
+            "Flash",
+            "Green Arrow",
+            "Green Lantern",
+            "Harley Quinn",
+            "Hellboy",
+            "Joker",
+            "Poison Ivy",
+            "Red Hood",
+            "Robin",
+            "Scarecrow",
+            "Starfire",
+            "Supergirl",
+            "Superman",
+            "Swamp Thing",
+            "Wonder Woman",
+            "Enchantress",
+            "The Atom",
+            "TMNT"
+        });
+    }
+
+
+    characterSelector2->clear();
+
+    if (gameSelector->currentText() == "Mortal Kombat 11")
+    {
+        characterSelector2->addItems({
+            "Baraka",
+            "Cassie Cage",
+            "Cetrion",
+            "D'Vorah",
+            "Erron Black",
+            "Frost",
+            "Geras",
+            "Jacqui Briggs",
+            "Jade",
+            "Jax Briggs",
+            "Johnny Cage",
+            "Kabal",
+            "Kano",
+            "Kitana",
+            "Kollector",
+            "Kotal Kahn",
+            "Kung Lao",
+            "Liu Kang",
+            "Noob Saibot",
+            "Raiden",
+            "Scorpion",
+            "Shang Tsung",
+            "Shao Kahn",
+            "Skarlet",
+            "Sonya Blade",
+            "Sub-Zero",
+            "Terminator",
+            "Nightwolf",
+            "Sindel",
+            "Spawn",
+            "Fujin",
+            "Sheeva",
+            "Robocop",
+            "Rambo"
+        });
+    }
+    else if (gameSelector->currentText() == "Injustice 2")
+    {
+        characterSelector2->addItems({
             "Aquaman",
             "Atrocitus",
             "Bane",
@@ -452,13 +540,17 @@ QWidget *MainWindow::createAlgorithmGroup()
 
         // selected game and character logic
         QString selectedGame = gameSelector->currentText();
-        QString selectedCharacter = characterSelector->currentText();
+        std::cout << "Game: " << selectedGame.toStdString() << std::endl;
 
-        std::cout << "Game:" << selectedGame.toStdString() << std::endl;
-        std::cout << "Character:" << selectedCharacter.toStdString() << std::endl;
+        QString selectedCharacter1 = characterSelector1->currentText();
+        std::cout << "Character 1: " << selectedCharacter1.toStdString() << std::endl;
+
+        QString selectedCharacter2 = characterSelector2->currentText();
+        std::cout << "Character 2: " << selectedCharacter2.toStdString() << std::endl;
 
         //map_demo();
-        openCharacterMap(selectedGame.toStdString(), selectedCharacter.toStdString());
+        openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
+        openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
 
         GamepadHandler gamepad_handler;
         gamepad_handler.start();

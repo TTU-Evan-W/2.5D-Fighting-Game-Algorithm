@@ -40,7 +40,9 @@ public:
 private:
     // Game selection
     QComboBox *gameSelector;
-    QComboBox *characterSelector;
+    
+    QComboBox *characterSelector1;
+    QComboBox *characterSelector2;
 
     // Bot player selection
     QRadioButton *player1Radio;
