@@ -54,9 +54,9 @@ MainWindow::~MainWindow()
         tcpManager.get()->~HostTCPManager();
     }
 
-    if (algorithm) {
-        algorithm.get()->stop();
-        algorithm.get()->~AlgorithmCore();
+    if (algorithmHandler) {
+        algorithmHandler.get()->stop();
+        algorithmHandler.get()->~AlgorithmCore();
     }
 
     gamepadHandler.releaseAll();
@@ -503,13 +503,12 @@ QWidget *MainWindow::createAlgorithmGroup()
     algorithmSelector = new QComboBox;
 
     algorithmSelector->addItems({
-        "Manual Control",
-        "Brute Force",
-        "Breadth-First Search (BFS)",
-        "Depth-First Search (DFS)",
-        "A* Search",
-        "Genetic Algorithm",
-        "Custom Algorithm"
+        G_MANUAL,
+        G_BRUTE_FORCE,
+        G_GENETIC_TRN,
+        G_GENETIC,
+        G_QLEARN_TRN, 
+        G_QLEARN
     });
 
     auto *description = new QLabel(
@@ -569,9 +568,6 @@ QWidget *MainWindow::createAlgorithmGroup()
         //map_demo();
         openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
         openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
-
-        GamepadHandler gamepad_handler;
-        gamepad_handler.start();
     });
 
     connect(stopButton, &QPushButton::clicked,
@@ -609,6 +605,48 @@ void MainWindow::setAlgorithmRunning()
         AlgorithmStatus::Running,
         std::memory_order_release
     );
+
+    isTraining = false;
+
+    bool manualChosen = false;
+
+    switch (algorithmTable[algorithmSelector->currentText()])
+    {
+    case G_MANUAL_I:
+        manualChosen = true;
+        std::cout << "Selecting: MANUAL" << std::endl;
+        break;
+    case G_BRUTE_FORCE_I:
+        algorithmChosen = alg_BruteForce;
+        std::cout << "Selecting: BF" << std::endl;
+        break;
+    case G_GENETIC_TRN_I:
+        isTraining = true;
+        std::cout << "With training...";
+    case G_GENETIC_I:
+        algorithmChosen = alg_Genetic;
+        std::cout << "Selecting: Genetic" << std::endl;
+        break;
+    case G_QLEARN_TRN_I:
+        isTraining = true;
+        std::cout << "With training...";
+    case G_QLEARN_I:
+        algorithmChosen = alg_QLearning;
+        std::cout << "Selecting: QLearning" << std::endl;
+    }
+    std::cout << "Is player 1 && training: " << isPlayer1 << " | " << isTraining << std::endl;
+
+    if (manualChosen)
+    {
+        tcpManager = std::make_unique<HostTCPManager>();
+    }
+    else 
+    {// gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
+        algorithmHandler = std::make_unique<AlgorithmCore>(
+            gamepadHandler, /*insert PID variable*/, /*insert program name string variable*/,
+            isPlayer1, isPlayer1 ? player1MoveMap : player2MoveMap, 
+            isPlayer1 ? player2MoveMap : player1MoveMap);
+    }
 }
 
 void MainWindow::setAlgorithmStopped()
@@ -622,6 +660,14 @@ void MainWindow::setAlgorithmStopped()
         AlgorithmStatus::NotRunning,
         std::memory_order_release
     );
+
+    if (algorithmHandler)
+        algorithmHandler.get()->stop();
+
+    algorithmHandler.reset();
+    tcpManager.reset();
+
+    gamepadHandler.releaseAll();
 }
 
 void MainWindow::setAlgorithmError(const QString &error)

@@ -7,9 +7,11 @@
  * @brief     Source file that serves as a wrapper between what algorithm you choose to run and how it handles gamepad inputs.
  */
 
-AlgorithmCore::AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm, bool botIsP1)
+AlgorithmCore::AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm, bool botIsP1, const std::unordered_map<uint64_t, Move>& botMoves, const std::unordered_map<uint64_t, Move>& oppMoves, bool isTraining)
     : m_mem(pID, pName)
     , m_state(m_mem)
+    , m_botMoves(std::move(botMoves))
+    , m_oppMoves(std::move(m_oppMoves))
 {
     m_algorithm = chosenAlgorithm;
     m_gamepad = &gamepad;

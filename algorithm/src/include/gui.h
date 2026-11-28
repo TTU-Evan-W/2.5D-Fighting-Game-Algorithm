@@ -11,8 +11,34 @@
 #include "GamepadHandler.h"
 #include "TCPManager.h"
 #include "AlgorithmCore.h"
+#include "manage_map.h"
 
 #include <memory>
+
+#define GAMEPAD_TCP_HOOK gamepadHandler.setInput(tcpManager.get()->convertDataToBitMask(tcpManager.get()->get_latest_data(), 0.5f));
+
+#define G_MANUAL "Manual Control"
+#define G_BRUTE_FORCE "Brute Force Algorithm"
+#define G_GENETIC "Genetic Algorithm"
+#define G_GENETIC_TRN "Genetic Algorithm (Training)"
+#define G_QLEARN "QLearning"
+#define G_QLEARN_TRN "QLearning (Training)"
+
+#define G_MANUAL_I 1
+#define G_BRUTE_FORCE_I 2
+#define G_GENETIC_I 3
+#define G_GENETIC_TRN_I 4
+#define G_QLEARN_I 5
+#define G_QLEARN_TRN_I 6
+
+static const QHash<QString, int> algorithmTable = {
+    { G_MANUAL,      G_MANUAL_I },
+    { G_BRUTE_FORCE, G_BRUTE_FORCE_I },
+    { G_GENETIC,     G_GENETIC_I },
+    { G_GENETIC_TRN, G_GENETIC_TRN_I },
+    { G_QLEARN,      G_QLEARN_I },
+    { G_QLEARN_TRN,  G_QLEARN_TRN_I }
+};
 
 class QComboBox;
 class QPushButton;
@@ -56,6 +82,8 @@ private:
 
     // Algorithm selection
     QComboBox *algorithmSelector;
+    chosen_alg algorithmChosen;
+    bool isTraining = false;
 
     void updateCharacterList();
 
@@ -76,13 +104,17 @@ private:
 
     QTimer *statusTimer;
 
-    // 
+    // Handlers
     GamepadHandler gamepadHandler;
     std::unique_ptr<HostTCPManager> tcpManager;
-    std::unique_ptr<AlgorithmCore> algorithm;
+    std::unique_ptr<AlgorithmCore> algorithmHandler;
 
-    // Thread Inputs
+
     bool isPlayer1 = true;
+
+    // HashMaps (for moves)
+    std::unordered_map<uint64_t, Move> player1MoveMap;
+    std::unordered_map<uint64_t, Move> player2MoveMap;
 
     // GUI construction
     void createUI();

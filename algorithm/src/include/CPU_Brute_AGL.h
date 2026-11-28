@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <unordered_map>
+#include "manage_map.h"
 
 // Other action bitmasks
 #define ACTION_NONE       (uint64_t{0})
