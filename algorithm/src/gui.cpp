@@ -143,14 +143,7 @@ QWidget *MainWindow::createGameGroup()
     updateCharacterList();
 
     // Update characters whenever the game changes
-    connect(
-        gameSelector,
-        &QComboBox::currentTextChanged,
-        this,
-        [this](const QString &) {
-            updateCharacterList();
-        }
-    );
+    connect(gameSelector, &QComboBox::currentTextChanged, this, [this](const QString &) { updateCharacterList(); });
 
     layout->addWidget(gameLabel);
     layout->addWidget(gameSelector);
@@ -437,13 +430,7 @@ QWidget *MainWindow::createControllerGroup()
 
     releaseButton->setObjectName("dangerButton");
 
-    connect(releaseButton, &QPushButton::clicked,
-            this, [this]() {
-        releaseAllButtons();
-        statusBar()->showMessage(
-            "All controller buttons released.", 2500
-        );
-    });
+    connect(releaseButton, &QPushButton::clicked, this, [this]() { releaseAllButtons(); statusBar()->showMessage("All controller buttons released.", 2500);});
 
     outer->addWidget(releaseButton);
 
