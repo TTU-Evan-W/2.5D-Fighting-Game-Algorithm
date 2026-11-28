@@ -6,6 +6,8 @@
 
 int main(int argc, char *argv[])
 {
+    _putenv_s("PYTHONHOME", PYTHON_EXE_PATH);
+
     QApplication app(argc, argv);
 
     MainWindow window;

@@ -41,9 +41,26 @@ MainWindow::MainWindow(QWidget *parent)
 
     statusTimer->start(100);
 
+    gamepadHandler.start();
+
     updateAlgorithmStatus();
 
     statusBar()->showMessage("Ready.");
+}
+
+MainWindow::~MainWindow()
+{
+    if (tcpManager) {
+        tcpManager.get()->~HostTCPManager();
+    }
+
+    if (algorithm) {
+        algorithm.get()->stop();
+        algorithm.get()->~AlgorithmCore();
+    }
+
+    gamepadHandler.releaseAll();
+    gamepadHandler.stop();
 }
 
 // ==========================================
@@ -342,6 +359,7 @@ QWidget *MainWindow::createBotControlGroup()
                 "Bot control assigned to Player 1.", 2500
             );
         }
+        isPlayer1 = checked;
     });
 
     connect(player2Radio, &QRadioButton::toggled,
