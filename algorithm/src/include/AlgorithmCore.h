@@ -11,6 +11,7 @@
 #include "Action.h"
 #include "Genetic.h"
 #include "QLearning.h"
+#include "manage_map.h"
 
 #define FRAME_LENGTH_PRESS 2
 #define FRAME_LENGTH_RELEASE 2
@@ -39,7 +40,9 @@ public:
 	GamepadHandler* m_gamepad;
 
 	// Initialize Algorithm
-	AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm, bool botIsP1);
+	AlgorithmCore(GamepadHandler& gamepad, int pID, const std::string& pName, chosen_alg chosenAlgorithm, 
+		bool botIsP1, const std::unordered_map<uint64_t, Move>& botMoves, const std::unordered_map<uint64_t, Move>& oppMoves,
+		bool isTraining);
 	virtual ~AlgorithmCore() = default;
 
 	void run();
@@ -51,6 +54,9 @@ public:
 	}
 
 private:
+	const std::unordered_map<uint64_t, Move>& m_botMoves;
+	const std::unordered_map<uint64_t, Move>& m_oppMoves;
+
 	uint64_t m_currentInputs;
 	std::atomic<bool> m_running{ false };
 	std::thread           m_workerThread;
