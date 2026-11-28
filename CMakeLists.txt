@@ -44,8 +44,8 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Python COMPONENTS Interpreter Development REQUIRED)
 
-# Get Python executable path
-set(PYTHON_EXE_PATH "${Python3_EXECUTABLE}")
+# # Get Python executable path
+# set(PYTHON_EXE_PATH "${Python3_EXECUTABLE}")
 
 # Tell Pybind11 to use modern FindPython mode
 set(PYBIND11_FINDPYTHON ON)
@@ -101,7 +101,7 @@ target_compile_definitions(FightingGameSimulator PRIVATE
     PROJECT_ROOT="${CMAKE_SOURCE_DIR}"
     QT_NO_KEYWORDS
     ASIO_STANDALONE
-    PYTHON_EXE_PATH="${PYTHON_EXE_PATH}"
+    # PYTHON_EXE_PATH="${PYTHON_EXE_PATH}"
 )
 
 target_link_libraries(FightingGameSimulator PRIVATE 
