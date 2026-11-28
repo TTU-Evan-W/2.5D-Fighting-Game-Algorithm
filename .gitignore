@@ -19,3 +19,6 @@ main
 
 # Additional CPP Libraries (Keep C++ downloaded libraries from being overridden)
 cpp_libraries
+
+# Visual studio device-specific configuration file
+CMakePresets.json 
