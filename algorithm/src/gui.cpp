@@ -568,11 +568,11 @@ QWidget *MainWindow::createAlgorithmGroup()
         }
 
         //map_demo();
-        // openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
-        // openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
+        openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
+        openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
 
-        // GamepadHandler gamepad_handler;
-        // gamepad_handler.start();
+        GamepadHandler gamepad_handler;
+        gamepad_handler.start();
     });
 
     connect(stopButton, &QPushButton::clicked,
@@ -714,14 +714,17 @@ void MainWindow::releaseAllButtons()
 
 // open character map json file
 void MainWindow::openCharacterMap(std::string game, std::string character) {
-    std::string filename;
+    std::string filename = JSON_DIR;
 
     if(game == "Mortal Kombat 11"){
-        filename = "mortal_kombat_11_map.json";
-    } else if (game == "Injustice 2"){
+        filename+= "/mk11_character_map.json";
+    } 
+    else if (game == "Injustice 2"){
         //filename = PROJECT_ROOT + "/algorithm/json_files/ij2_character_map.json";
-        std::cout << PROJECT_ROOT << std::endl;
-    } else {
+        //std::cout << JSON_DIR << std::endl;
+        filename += "/ij2_character_map.json";
+    } 
+    else {
         std::cout << "Game not recognized: " << game << std::endl;
         return;
     }

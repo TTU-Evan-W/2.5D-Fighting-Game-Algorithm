@@ -103,6 +103,7 @@ target_compile_definitions(FightingGameSimulator PRIVATE
     QT_NO_KEYWORDS
     ASIO_STANDALONE
     PYTHON_SCRIPT_DIR="${CMAKE_SOURCE_DIR}/algorithm/src/python"
+    JSON_DIR="${CMAKE_SOURCE_DIR}/algorithm/json_files"
 )
 
 target_link_libraries(FightingGameSimulator PRIVATE 
