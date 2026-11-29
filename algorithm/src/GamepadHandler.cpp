@@ -42,7 +42,8 @@ void GamepadHandler::stop() {
 
 void GamepadHandler::workerLoop() {
     // Constructed AND destroyed on this thread — keeps all Python/pybind11 calls single-threaded
-    Gamepad gamepad;
+    //Gamepad gamepad;
+    Gamepad gamepad(PYTHON_SCRIPT_DIR);
 
     uint64_t lastApplied = UINT64_MAX;
 

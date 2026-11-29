@@ -12,20 +12,20 @@
 #define ACTION_MOVE_LEFT  (uint64_t{1} << 1)
 #define ACTION_MOVE_RIGHT (uint64_t{1} << 2)
 
-// Move data structure
-struct Move {
-    std::string name;
-    std::string type;
+// // Move data structure
+// struct Move {
+//     std::string name;
+//     std::string type;
 
-    int damage = 0;
-    int blockDamage = 0;
-    int startupFrames = 0;
+//     int damage = 0;
+//     int blockDamage = 0;
+//     int startupFrames = 0;
 
-    float range = 0.0f;
+//     float range = 0.0f;
 
-    bool requiresAirborne = false;
-    bool isThrow = false;
-};
+//     bool requiresAirborne = false;
+//     bool isThrow = false;
+// };
 
 // Input parameters from the flowchart
 struct CPUInputs {

@@ -13,7 +13,7 @@ bool CPUAlgorithm::isValidMove(
     }
 
     // Check airborne requirement
-    if (move.requiresAirborne &&
+    if (move.in_air_required &&
         !inputs.isPlayerAirborne) {
         return false;
     }

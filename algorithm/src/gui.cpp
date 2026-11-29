@@ -2,6 +2,8 @@
 #include "include/manage_map.h"
 #include "include/json.hpp"
 #include "include/GamepadHandler.h"
+#include "include/GameProcess.h"
+#include "include/AlgorithmCore.h"
 
 #include <QApplication>
 #include <QComboBox>
@@ -15,6 +17,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QDebug>
+#include <QMessageBox>
 #include <string>
 #include <iostream>
 #include <fstream>
@@ -130,8 +133,8 @@ QWidget *MainWindow::createGameGroup()
 
     gameSelector = new QComboBox();
     gameSelector->addItems({
-        "Mortal Kombat 11",
-        "Injustice 2"
+        "Injustice 2",
+        "Mortal Kombat 11"
     });
 
     gameSelector->setMinimumWidth(180);
@@ -150,14 +153,7 @@ QWidget *MainWindow::createGameGroup()
     updateCharacterList();
 
     // Update characters whenever the game changes
-    connect(
-        gameSelector,
-        &QComboBox::currentTextChanged,
-        this,
-        [this](const QString &) {
-            updateCharacterList();
-        }
-    );
+    connect(gameSelector, &QComboBox::currentTextChanged, this, [this](const QString &) { updateCharacterList(); });
 
     layout->addWidget(gameLabel);
     layout->addWidget(gameSelector);
@@ -221,9 +217,9 @@ void MainWindow::updateCharacterList()
     else if (gameSelector->currentText() == "Injustice 2")
     {
         characterSelector1->addItems({
+            "Bane",
             "Aquaman",
             "Atrocitus",
-            "Bane",
             "Batman",
             "Black Adam",
             "Black Canary",
@@ -302,10 +298,10 @@ void MainWindow::updateCharacterList()
     else if (gameSelector->currentText() == "Injustice 2")
     {
         characterSelector2->addItems({
+            "Batman",
             "Aquaman",
             "Atrocitus",
             "Bane",
-            "Batman",
             "Black Adam",
             "Black Canary",
             "Blue Beetle",
@@ -444,13 +440,7 @@ QWidget *MainWindow::createControllerGroup()
 
     releaseButton->setObjectName("dangerButton");
 
-    connect(releaseButton, &QPushButton::clicked,
-            this, [this]() {
-        releaseAllButtons();
-        statusBar()->showMessage(
-            "All controller buttons released.", 2500
-        );
-    });
+    connect(releaseButton, &QPushButton::clicked, this, [this]() { releaseAllButtons(); statusBar()->showMessage("All controller buttons released.", 2500);});
 
     outer->addWidget(releaseButton);
 
@@ -548,33 +538,65 @@ QWidget *MainWindow::createAlgorithmGroup()
     stopButton->setObjectName("dangerButton");
 
     connect(runButton, &QPushButton::clicked, this, [this]() {
-        // Placeholder until algorithm engine is connected
-        {
-            std::lock_guard<std::mutex> lock(errorMutex);
-            algorithmError.clear();
-        }
-
-        setAlgorithmRunning();
-
-        statusBar()->showMessage(
-            QString("Starting %1 for Player %2.")
-                .arg(algorithmSelector->currentText())
-                .arg(selectedBotPlayer())
-        );
 
         // selected game and character logic
-        QString selectedGame = gameSelector->currentText();
-        std::cout << "Game: " << selectedGame.toStdString() << std::endl;
+        std::string selectedGame = gameSelector->currentText().toStdString();
+        //std::cout << "[Debug] Game: " << selectedGame.toStdString() << std::endl;
 
-        QString selectedCharacter1 = characterSelector1->currentText();
-        std::cout << "Character 1: " << selectedCharacter1.toStdString() << std::endl;
+        std::string selectedCharacter1 = characterSelector1->currentText().toStdString();
+        //std::cout << "[Debug] Character 1: " << selectedCharacter1.toStdString() << std::endl;
 
-        QString selectedCharacter2 = characterSelector2->currentText();
-        std::cout << "Character 2: " << selectedCharacter2.toStdString() << std::endl;
+        std::string selectedCharacter2 = characterSelector2->currentText().toStdString();
+        //std::cout << "[Debug] Character 2: " << selectedCharacter2.toStdString() << std::endl;
 
-        //map_demo();
-        openCharacterMap(selectedGame.toStdString(), selectedCharacter1.toStdString());
-        openCharacterMap(selectedGame.toStdString(), selectedCharacter2.toStdString());
+        std::string selectedAlgorithm = algorithmSelector->currentText().toStdString();
+        //std::cout << "[Debug] Selected algorithm: " << selectedAlgorithm << std::endl;
+
+        
+        // PID search
+        Game selectedGameEnum = Game::INJUSTICE_2;
+
+        DWORD pid = GameProcess::FindPID(selectedGameEnum);
+
+        // bool pid_found = false;
+        if (pid != 0) {
+            // Placeholder until algorithm engine is connected
+            {
+                std::lock_guard<std::mutex> lock(errorMutex);
+                algorithmError.clear();
+            }
+            // std::cout << "Game found! PID: " << pid << "\n";
+
+            setAlgorithmRunning();
+
+            statusBar()->showMessage(
+                QString("Starting %1 for Player %2.")
+                    .arg(algorithmSelector->currentText())
+                    .arg(selectedBotPlayer())
+            );
+            QMessageBox::critical(this, tr("Info"), tr("Selected game is found."));
+            // pid_found = true;
+
+            nlohmann::json player1 = openCharacterMap(selectedGame, selectedCharacter1);
+            
+            nlohmann::json player2 = openCharacterMap(selectedGame, selectedCharacter2);
+            
+
+            // How to access a player's json: std::cout << player1["notation_key"] << std::endl;
+
+            // AlgorithmCore alg_core("gamepad", pid, selectedGameEnum, selectedAlgorithm, true);    <- function call not working, 
+
+            // AlgorithmCore alg_core("gamepad", pid, selectedGameEnum, selectedAlgorithm, false);   <- function call not working
+
+            GamepadHandler gamepad_handler;
+            gamepad_handler.start();
+
+        }
+        else {
+            //std::cout << "Game is not running.\n";
+            QMessageBox::critical(this, tr("Error"), tr("Game is not running.\nMake sure the correct game is selected and is currently running."));
+            return;
+        }
     });
 
     connect(stopButton, &QPushButton::clicked,
@@ -649,11 +671,12 @@ void MainWindow::setAlgorithmRunning()
         tcpInputTimer->start(15);
     }
     else 
-    {// gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
-        algorithmHandler = std::make_unique<AlgorithmCore>(
-            gamepadHandler, /*insert PID variable*/, /*insert program name string variable*/,
-            isPlayer1, isPlayer1 ? player1MoveMap : player2MoveMap, 
-            isPlayer1 ? player2MoveMap : player1MoveMap);
+    {
+    // gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
+    //     algorithmHandler = std::make_unique<AlgorithmCore>(
+    //         gamepadHandler, /*insert PID variable*/, /*insert program name string variable*/,
+    //         isPlayer1, isPlayer1 ? player1MoveMap : player2MoveMap, 
+    //         isPlayer1 ? player2MoveMap : player1MoveMap);
     }
 }
 
@@ -769,23 +792,27 @@ void MainWindow::releaseAllButtons()
 }
 
 // open character map json file
-void MainWindow::openCharacterMap(std::string game, std::string character) {
-    std::string filename;
+nlohmann::json MainWindow::openCharacterMap(std::string game, std::string character) {
+    std::string cmap_filename = JSON_DIR;
 
     if(game == "Mortal Kombat 11"){
-        filename = "mortal_kombat_11_map.json";
-    } else if (game == "Injustice 2"){
-        //filename = PROJECT_ROOT + "/algorithm/json_files/ij2_character_map.json";
-        std::cout << PROJECT_ROOT << std::endl;
-    } else {
+        cmap_filename+= "/mk11_character_map.json";
+    } 
+    else if (game == "Injustice 2"){
+        //cmap_filename = PROJECT_ROOT + "/algorithm/json_files/ij2_character_map.json";
+        //std::cout << JSON_DIR << std::endl;
+        cmap_filename += "/ij2_character_map.json";
+    } 
+    else {
         std::cout << "Game not recognized: " << game << std::endl;
-        return;
+        return "";
     }
     
-    std::ifstream file(filename);
+    // Open character map json file
+    std::ifstream file(cmap_filename);
     if (!file.is_open()) {
-        std::cout << "Failed to open file: " << filename << std::endl;
-        return;
+        std::cout << "Failed to open file: " << cmap_filename << std::endl;
+        return "";
     }
 
     nlohmann::json jsonData;
@@ -793,15 +820,57 @@ void MainWindow::openCharacterMap(std::string game, std::string character) {
         file >> jsonData;
     } catch (const nlohmann::json::parse_error& e) {
         std::cout << "JSON parse error: " << e.what() << std::endl;
-        return;
+        return "";
     }
 
-    if (jsonData.contains(character)) {
+    // convert character to all lowercase letters
+    std::transform(character.begin(), character.end(), character.begin(),[](unsigned char c) { 
+        return std::tolower(c); 
+    });
+
+    if (jsonData.contains(character)) { // searching for character in <insert_game>_character_map.json
         nlohmann::json characterData = jsonData[character];
-        std::cout << "Character data for " << character << ": " << characterData.dump(4) << std::endl;
+        //std::cout << "Found character data for " << character << ": " << characterData.dump(4) << std::endl;
+
+        if(jsonData[character].contains("filename")){ // searching for file path for specific character's json file
+            //std::cout << "Found filename for " + character + ", file path: " << jsonData[character]["filename"] << std::endl;
+
+            // ugly but works:
+            std::string cmoves_filename = JSON_DIR;
+            cmoves_filename += '/';
+            cmoves_filename += characterData["filename"];
+
+            //std::cout << "[Debug] cmoves filename: " << cmoves_filename << std::endl;
+
+            // Open character map json file
+            std::ifstream file(cmoves_filename);
+            if (!file.is_open()) {
+                std::cout << "Failed to open file: " << cmoves_filename << std::endl;
+                return "";
+            }
+
+            nlohmann::json jsonCharacterData;
+            try {
+                file >> jsonCharacterData;
+            } catch (const nlohmann::json::parse_error& e) {
+                std::cout << "JSON parse error: " << e.what() << std::endl;
+                return "";
+            }
+
+            //] jsonCharacterData: " << jsonCharacterData << std::endl;
+            return jsonCharacterData;
+
+        }
+        else {
+            std::cerr << "Does not contain ['filename']" << std::endl;
+            return "";
+        }
     } else {
-        std::cout << "Character not found in JSON: " << character << std::endl;
+        std::cerr << "Character not found in JSON: " << character << std::endl;
+        return "";
     }
+
+    // std::cout << "[Debug] jsonData: " << jsonData << std::endl;
 
 }
 
