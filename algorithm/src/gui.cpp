@@ -41,6 +41,13 @@ MainWindow::MainWindow(QWidget *parent)
 
     statusTimer->start(100);
 
+    tcpInputTimer = new QTimer(this);
+    tcpInputTimer->setTimerType(Qt::PreciseTimer);
+    connect(tcpInputTimer, &QTimer::timeout, this, [this]() {
+        if (tcpManager)
+            GAMEPAD_TCP_HOOK
+    });
+
     gamepadHandler.start();
 
     updateAlgorithmStatus();
@@ -639,6 +646,7 @@ void MainWindow::setAlgorithmRunning()
     if (manualChosen)
     {
         tcpManager = std::make_unique<HostTCPManager>();
+        tcpInputTimer->start(15);
     }
     else 
     {// gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
@@ -661,10 +669,13 @@ void MainWindow::setAlgorithmStopped()
         std::memory_order_release
     );
 
+    // Stop Algorithm Handler
     if (algorithmHandler)
         algorithmHandler.get()->stop();
-
     algorithmHandler.reset();
+
+    // Stop TCP Manager
+    tcpInputTimer->stop();
     tcpManager.reset();
 
     gamepadHandler.releaseAll();

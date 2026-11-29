@@ -102,7 +102,9 @@ private:
     std::mutex errorMutex;
     QString algorithmError;
 
+    // Timers
     QTimer *statusTimer;
+    QTimer* tcpInputTimer;
 
     // Handlers
     GamepadHandler gamepadHandler;

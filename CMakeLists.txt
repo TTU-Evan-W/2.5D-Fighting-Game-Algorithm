@@ -26,6 +26,16 @@ if(WIN32)
     )
 
     set(CMAKE_PREFIX_PATH "${QT_ROOT}")
+
+    # ----------------------------------
+    # Visual studio runs the compiler without MinGW's bin folder on PATH, so 
+    # g++ fails silently. This fixes that.
+    # ----------------------------------
+    file(TO_NATIVE_PATH "${MINGW_ROOT}/bin" MINGW_BIN)
+    set(ENV{PATH} "${MINGW_BIN};$ENV{PATH}")
+    set(CMAKE_C_COMPILER_LAUNCHER   "${CMAKE_COMMAND}" -E env "PATH=${MINGW_BIN}")
+    set(CMAKE_CXX_COMPILER_LAUNCHER "${CMAKE_COMMAND}" -E env "PATH=${MINGW_BIN}")
+    set(CMAKE_CXX_LINKER_LAUNCHER   "${CMAKE_COMMAND}" -E env "PATH=${MINGW_BIN}")
 endif()
 
 # ----------------------------------
