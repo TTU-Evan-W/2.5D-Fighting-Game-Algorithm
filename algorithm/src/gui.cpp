@@ -641,11 +641,12 @@ void MainWindow::setAlgorithmRunning()
         tcpManager = std::make_unique<HostTCPManager>();
     }
     else 
-    {// gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
-        algorithmHandler = std::make_unique<AlgorithmCore>(
-            gamepadHandler, /*insert PID variable*/, /*insert program name string variable*/,
-            isPlayer1, isPlayer1 ? player1MoveMap : player2MoveMap, 
-            isPlayer1 ? player2MoveMap : player1MoveMap);
+    {
+    // gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
+    //     algorithmHandler = std::make_unique<AlgorithmCore>(
+    //         gamepadHandler, /*insert PID variable*/, /*insert program name string variable*/,
+    //         isPlayer1, isPlayer1 ? player1MoveMap : player2MoveMap, 
+    //         isPlayer1 ? player2MoveMap : player1MoveMap);
     }
 }
 

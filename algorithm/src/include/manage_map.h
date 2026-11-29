@@ -37,7 +37,12 @@ struct Move {
 
     MoveType type = NA;
 
-    bool in_air_required;
+    bool in_air_required = false;
+    int range = 0;
+    int blockDamage = 0;
+    bool isThrow = false;
+    int startupFrames = 0;
+    int damage = 0;
 
     FrameData frames;
 
