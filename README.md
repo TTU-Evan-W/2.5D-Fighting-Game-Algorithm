@@ -8,7 +8,7 @@
 
 ## Team Members & Contributors
 - Matt Nokes - GUI implementation, json + map parsing functionality, CI/CD build tests, CMake and other build tools
-- Zach Seitner - ...
+- Zach Seitner - C++ json and brute force implementation. 
 - Evan White - Python implementation of TCP control and Gamepad (Controller) input, memory scanning and interpretation, and thread managing.
 
 ## Problem Description
