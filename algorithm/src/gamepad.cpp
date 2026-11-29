@@ -7,28 +7,30 @@
  *				button press detection of a gamepad.
  */
 #include "include/gamepad.h"
+#include <iostream>
+#include <filesystem>
+#include <pybind11/stl.h>
 
 // "pyScriptPath" needs to be the FULL OR RELATIVE path directory of the script (header file also contains the default path)
 Gamepad::Gamepad(const char* pyScriptPath)
 {
-	// Set up controller
-	try {
-		// Get the path for the script and add it 
-		// (in case we use subdirectories)
-		py::module_ sys = py::module_::import("sys");
-		
-		sys.attr("path").attr("append")(pyScriptPath);
+    try {
+        py::module_ sys = py::module_::import("sys");
 
-		gamepad = py::module_::import("controller");
-	}
-	catch (py::error_already_set& e) {
-		std::cerr << "Failed to load Python script: " << e.what() << std::endl;
-	}
+        // Add the directory containing controller.py
+        sys.attr("path").attr("insert")(0, pyScriptPath);
 
-	if (gamepad) {
-		// Gamepad script was loaded. Now we must get the buttons.
-		reload_buttons();
-	}
+        // Import controller.py
+        gamepad = py::module_::import("controller");
+    }
+    catch (py::error_already_set& e) {
+        std::cerr << "Failed to load Python script: "
+                  << e.what() << std::endl;
+    }
+
+    if (gamepad) {
+        reload_buttons();
+    }
 }
 
 Gamepad::~Gamepad()

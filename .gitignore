@@ -7,9 +7,14 @@ aqtinstall.log
 
 # random binaries from code_examples directory
 main
+get-pid
+get_pid
 
 # mac junk file
 .DS_Store
+
+# system-specific CMakePresets.json file
+CMakePresets.json
 
 # vscode settings/preferences folder
 .vscode
@@ -19,6 +24,9 @@ main
 
 # Additional CPP Libraries (Keep C++ downloaded libraries from being overridden)
 cpp_libraries
+
+# Python cache junk
+__pycache__/
 
 # Visual studio device-specific configuration file
 CMakePresets.json 

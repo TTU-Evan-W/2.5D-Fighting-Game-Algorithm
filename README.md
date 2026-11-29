@@ -133,8 +133,8 @@ Prerequisites:
 
 Once the prerequisites are satisfied:
 1. Open powershell and `cd` into the root directory of this project
-2. Run this powershell command: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
-
+2. Run this powershell script: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
+3. In the same powershell window, install the vgamepad python library: `pip install vgamepad`
 
 <b> 2. Build </b>
 

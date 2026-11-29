@@ -92,6 +92,7 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
     "algorithm/src/*.cpp"
     "algorithm/src/include/*.h"
     "algorithm/src/include/*.hpp"
+    "algorithm/src/python/*.py"
 )
 qt_add_executable(FightingGameSimulator
     ${SOURCES}
@@ -101,7 +102,9 @@ target_compile_definitions(FightingGameSimulator PRIVATE
     PROJECT_ROOT="${CMAKE_SOURCE_DIR}"
     QT_NO_KEYWORDS
     ASIO_STANDALONE
-    # PYTHON_EXE_PATH="${PYTHON_EXE_PATH}"
+    PYTHON_SCRIPT_DIR="${CMAKE_SOURCE_DIR}/algorithm/src/python"
+    JSON_DIR="${CMAKE_SOURCE_DIR}/algorithm/json_files"
+    MODEL_DIR="${CMAKE_SOURCE_DIR}/algorithm/model"
 )
 
 target_link_libraries(FightingGameSimulator PRIVATE 
