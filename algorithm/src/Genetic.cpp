@@ -1,118 +1,175 @@
-// Genetic.cpp
+/**
+ * @file      Genetic.cpp
+ * @brief     See Genetic.h
+ */
 #include "include/Genetic.h"
+
 #include <algorithm>
-#include <cfloat>
+#include <limits>
+#include <numeric>
+#include <sstream>
+#include <stdexcept>
 
-Genetic::Genetic(const std::vector<Action>& actions, unsigned seed)
-    : m_actions(actions), m_rng(seed)
+using json = nlohmann::json;
+
+Genetic::Genetic(int nActions, int nFeatures, unsigned seed)
+    : m_nActions(nActions), m_nFeatures(nFeatures), m_rng(seed)
 {
-    std::uniform_real_distribution<float> d(-1.0f, 1.0f);
-    m_pop.resize(POP_SIZE);
-    for (auto& ind : m_pop) {
-        ind.genome.resize(m_actions.size() * NUM_FEATURES);
-        for (float& w : ind.genome) w = d(m_rng);
-    }
-    m_best.assign(m_actions.size() * NUM_FEATURES, 0.0f);
+    for (int i = 0; i < cfg::GA_POP; ++i) m_pop.push_back(randomGenome());
+    m_best = m_pop[0];
 }
 
-void Genetic::buildFeatures(const Snapshot& s, float* f) const
+Genetic::Genome Genetic::randomGenome()
 {
-    int i = 0;
-    f[i++] = s.distNorm();
-    f[i++] = s.inShortReach ? 1.0f : 0.0f;
-    f[i++] = s.heightDiff;                          // signed, about -1..1
-    for (int c = 0; c < (int)MoveCat::COUNT; ++c)   // one-hot opponent move category (7 values)
-        f[i++] = ((int)s.oppMove == c) ? 1.0f : 0.0f;
-    f[i++] = s.myHealth;
-    f[i++] = s.oppHealth;
-    f[i++] = s.myMeter;
-    f[i++] = s.myMeter >= 0.25f ? 1.0f : 0.0f;      // one bar: roll escape affordable
-    f[i++] = s.myMeter >= 0.50f ? 1.0f : 0.0f;      // two bars: air escapes affordable
-    f[i++] = s.meAirborne ? 1.0f : 0.0f;
-    f[i++] = s.oppAirborne ? 1.0f : 0.0f;
-    f[i++] = s.meAirHitstun ? 1.0f : 0.0f;
-    // i == 19 here; one spare slot (wall distance, opponent meter)
-    f[i++] = 0.0f;
-    // NOTE: facingRight is deliberately NOT a feature. Everything above is side-agnostic,
-    // so one genome plays correctly on both sides of the screen.
+    std::normal_distribution<float> d(0.0f, 0.5f);
+    Genome g(static_cast<size_t>(m_nActions) * m_nFeatures);
+    for (float& w : g) w = d(m_rng);
+    return g;
 }
 
-const std::vector<float>& Genetic::activeGenome() const
+int Genetic::decide(const Snapshot&, const Features& f, const std::vector<bool>& legal, float)
 {
-    if (!m_training && m_hasBest) return m_best;
-    return m_pop[m_current].genome;
-}
-
-void Genetic::decide(const Snapshot& s, bool airEscapeOnly, std::deque<Token>& out)
-{
-    float f[NUM_FEATURES];
-    buildFeatures(s, f);
-    const std::vector<float>& g = activeGenome();
-
+    const Genome& w = m_eval ? m_best : m_pop[m_idx];
     int best = -1;
-    float bestScore = -FLT_MAX;
-    for (int a = 0; a < (int)m_actions.size(); ++a) {
-        if (!isLegal(m_actions[a], s, airEscapeOnly)) continue;   // action filter: never picks an illegal action
+    float bestScore = -std::numeric_limits<float>::infinity();
+    for (int a = 0; a < m_nActions; ++a) {
+        if (!legal[a]) continue;
         float score = 0.0f;
-        for (int k = 0; k < NUM_FEATURES; ++k) score += g[a * NUM_FEATURES + k] * f[k];
-        if (score > bestScore) { bestScore = score; best = a; }
+        const float* row = &w[static_cast<size_t>(a) * m_nFeatures];
+        for (int k = 0; k < m_nFeatures; ++k) score += row[k] * f[k];
+        if (best < 0 || score > bestScore) { best = a; bestScore = score; }
     }
-    if (best < 0) return;   // nothing legal: queue stays empty, so the bot idles this cycle
-    emitAction(m_actions[best], out);
+    return best < 0 ? 0 : best;
 }
 
-void Genetic::onTrialEnd(float fitness)
+void Genetic::endTrial(const TrialResult& r)
 {
-    if (!m_training) return;
-    Individual& ind = m_pop[m_current];
-    ind.fitnessSum += fitness;
-    ind.trials++;
-
-    if (ind.trials < TRIALS_PER_INDIVIDUAL) return;   // same genome gets another trial
-
-    if (ind.fitness() > m_bestFitness) {              // track the best AVERAGED individual
-        m_bestFitness = ind.fitness();
-        m_best = ind.genome;
-        m_hasBest = true;
-    }
-    if (++m_current >= POP_SIZE) nextGeneration();
+    if (m_eval) return;
+    m_scores.push_back(r.fitness());
+    if (static_cast<int>(m_scores.size()) < cfg::GA_TRIALS) return;
+    float sum = std::accumulate(m_scores.begin(), m_scores.end(), 0.0f);
+    m_avg.push_back(sum / m_scores.size());
+    m_scores.clear();
+    if (++m_idx == static_cast<int>(m_pop.size())) evolve();
 }
 
-int Genetic::tournament()
+const Genetic::Genome& Genetic::tournament()
 {
-    std::uniform_int_distribution<int> pick(0, POP_SIZE - 1);
-    int best = pick(m_rng);
-    for (int i = 1; i < TOURNAMENT_K; ++i) {
-        int c = pick(m_rng);
-        if (m_pop[c].fitness() > m_pop[best].fitness()) best = c;
-    }
-    return best;
+    std::vector<int> idx(m_pop.size());
+    std::iota(idx.begin(), idx.end(), 0);
+    std::shuffle(idx.begin(), idx.end(), m_rng);          // GA_TOURN distinct picks
+    int best = idx[0];
+    for (int i = 1; i < cfg::GA_TOURN; ++i) if (m_avg[idx[i]] > m_avg[best]) best = idx[i];
+    return m_pop[best];
 }
 
-void Genetic::nextGeneration()
+void Genetic::evolve()
 {
-    std::vector<int> order(POP_SIZE);
-    for (int i = 0; i < POP_SIZE; ++i) order[i] = i;
-    std::sort(order.begin(), order.end(), [&](int a, int b) { return m_pop[a].fitness() > m_pop[b].fitness(); });
+    std::vector<int> order(m_pop.size());
+    std::iota(order.begin(), order.end(), 0);
+    std::stable_sort(order.begin(), order.end(), [&](int a, int b) { return m_avg[a] > m_avg[b]; });
 
-    std::vector<Individual> next;
-    for (int e = 0; e < ELITES; ++e) {                 // elites carried over unchanged
-        Individual c; c.genome = m_pop[order[e]].genome;
-        next.push_back(std::move(c));
-    }
+    m_best = m_pop[order[0]];
+    m_bestFit = m_avg[order[0]];
+    float mean = std::accumulate(m_avg.begin(), m_avg.end(), 0.0f) / m_avg.size();
+    float worst = *std::min_element(m_avg.begin(), m_avg.end());
+    m_history.push_back({ static_cast<float>(m_generation), m_bestFit, mean, worst });
+    genReady = true;
+    genReport[0] = static_cast<float>(m_generation);
+    genReport[1] = m_bestFit;
+    genReport[2] = mean;
+    genReport[3] = worst;
+
+    std::vector<Genome> next;
+    for (int e = 0; e < cfg::GA_ELITE; ++e) next.push_back(m_pop[order[e]]);
     std::uniform_real_distribution<float> chance(0.0f, 1.0f);
-    std::normal_distribution<float> noise(0.0f, MUTATION_SIGMA);
-    while ((int)next.size() < POP_SIZE) {
-        const auto& pa = m_pop[tournament()].genome;
-        const auto& pb = m_pop[tournament()].genome;
-        Individual child; child.genome.resize(pa.size());
-        for (size_t i = 0; i < pa.size(); ++i) {       // uniform crossover, then mutation
-            child.genome[i] = (chance(m_rng) < 0.5f) ? pa[i] : pb[i];
-            if (chance(m_rng) < MUTATION_RATE) child.genome[i] += noise(m_rng);
+    std::normal_distribution<float> noise(0.0f, cfg::GA_MUT_SIGMA);
+    while (next.size() < m_pop.size()) {
+        const Genome& a = tournament();
+        const Genome& b = tournament();
+        Genome child(a.size());
+        for (size_t i = 0; i < a.size(); ++i) {
+            child[i] = chance(m_rng) < 0.5f ? a[i] : b[i];              // uniform crossover
+            if (chance(m_rng) < cfg::GA_MUT_RATE) child[i] += noise(m_rng);  // mutation
         }
         next.push_back(std::move(child));
     }
     m_pop = std::move(next);
-    m_current = 0;
-    m_generation++;
+    ++m_generation;
+    m_idx = 0;
+    m_avg.clear();
+}
+
+std::string Genetic::status() const
+{
+    std::ostringstream o;
+    o.setf(std::ios::fixed);
+    o.precision(2);
+    if (m_eval) { o << "best of generation " << (m_generation - 1) << " (fit " << m_bestFit << ")"; return o.str(); }
+    o << "gen " << m_generation << " indiv " << (m_idx + 1) << '/' << m_pop.size()
+        << " match " << (m_scores.size() + 1) << '/' << cfg::GA_TRIALS << " best " << m_bestFit;
+    return o.str();
+}
+
+// ---- save format ----
+
+static json toRows(const std::vector<float>& g, int nA, int nF)
+{
+    json rows = json::array();
+    for (int a = 0; a < nA; ++a)
+        rows.push_back(std::vector<float>(g.begin() + static_cast<size_t>(a) * nF,
+            g.begin() + static_cast<size_t>(a + 1) * nF));
+    return rows;
+}
+
+static std::vector<float> fromRows(const json& rows, int nA, int nF)
+{
+    if (!rows.is_array() || static_cast<int>(rows.size()) != nA)
+        throw std::runtime_error("saved genome has a different shape");
+    std::vector<float> g;
+    g.reserve(static_cast<size_t>(nA) * nF);
+    for (const auto& r : rows) {
+        auto v = r.get<std::vector<float>>();
+        if (static_cast<int>(v.size()) != nF) throw std::runtime_error("saved genome has a different shape");
+        g.insert(g.end(), v.begin(), v.end());
+    }
+    return g;
+}
+
+json Genetic::toJson() const
+{
+    json d;
+    d["n_actions"] = m_nActions;
+    d["n_features"] = m_nFeatures;
+    d["generation"] = m_generation;
+    d["idx"] = m_idx;
+    d["scores"] = m_scores;
+    d["avg"] = m_avg;
+    d["best"] = toRows(m_best, m_nActions, m_nFeatures);
+    d["best_fit"] = m_bestFit;
+    json pop = json::array();
+    for (const Genome& g : m_pop) pop.push_back(toRows(g, m_nActions, m_nFeatures));
+    d["pop"] = pop;
+    json hist = json::array();
+    for (const auto& h : m_history) hist.push_back({ static_cast<int>(h[0]), h[1], h[2], h[3] });
+    d["history"] = hist;
+    return d;
+}
+
+void Genetic::loadJson(const json& d)
+{
+    if (d.at("n_actions").get<int>() != m_nActions || d.at("n_features").get<int>() != m_nFeatures)
+        throw std::runtime_error("saved genome has a different shape");
+    std::vector<Genome> pop;
+    for (const auto& g : d.at("pop")) pop.push_back(fromRows(g, m_nActions, m_nFeatures));
+    m_best = fromRows(d.at("best"), m_nActions, m_nFeatures);
+    m_pop = std::move(pop);
+    m_generation = d.at("generation").get<int>();
+    m_idx = d.at("idx").get<int>();
+    m_scores = d.at("scores").get<std::vector<float>>();
+    m_avg = d.at("avg").get<std::vector<float>>();
+    m_bestFit = d.at("best_fit").get<float>();
+    m_history.clear();
+    for (const auto& h : d.at("history"))
+        m_history.push_back({ h[0].get<float>(), h[1].get<float>(), h[2].get<float>(), h[3].get<float>() });
 }

@@ -23,7 +23,7 @@ MemUtil::MemUtil(const int pID, const std::string pName)
     {
         // Failed to get a handle
 		isProcessOpen = false;
-        this->moduleBaseAddress = NULL;
+        this->moduleBaseAddress = 0;
     }
 	    
     this->moduleBaseAddress = GetModuleBaseAddress(pID, std::wstring(pName.begin(), pName.end()));
@@ -126,6 +126,38 @@ bool MemUtil::readPlayerDataInjustice(IJ2_MapPlayers& gameMap)
         return false;
     if (!ReadProcessMemory(hProcess, (LPCVOID)gameMap.p2Info.objPtr, &gameMap.p2, sizeof(IJ2_PlayerEntity), nullptr))
 		return false;
+
+
+    uintptr_t p1SpecialMovePTR = 0;
+    uintptr_t p2SpecialMovePTR = 0;
+    char p1SM[64] = "";
+    char p2SM[64] = "";
+
+    if (ReadProcessMemory(hProcess, (LPCVOID)gameMap.p1.special_move_script, &p1SpecialMovePTR, sizeof(p1SpecialMovePTR), nullptr))
+    {
+        if (p1SpecialMovePTR == 0)
+            gameMap.p1SpecialMoveName = "";
+        else if (!ReadProcessMemory(hProcess, (LPCVOID)p1SpecialMovePTR, &p1SM, sizeof(char[64]), nullptr))
+            gameMap.p1SpecialMoveName = "";
+    }
+    else
+        gameMap.p1SpecialMoveName = "";
+
+    if (ReadProcessMemory(hProcess, (LPCVOID)gameMap.p2.special_move_script, &p2SpecialMovePTR, sizeof(p2SpecialMovePTR), nullptr))
+    {
+        if (p2SpecialMovePTR == 0)
+            gameMap.p2SpecialMoveName = "";
+        else if (!ReadProcessMemory(hProcess, (LPCVOID)p2SpecialMovePTR, &p2SM, sizeof(char[64]), nullptr))
+            gameMap.p2SpecialMoveName = "";
+    }
+    else
+        gameMap.p2SpecialMoveName = "";
+    
+    if (p1SM != "")
+        gameMap.p1SpecialMoveName = p1SM;
+
+    if (p2SM != "")
+        gameMap.p2SpecialMoveName = p2SM;
 
     return true;
 }

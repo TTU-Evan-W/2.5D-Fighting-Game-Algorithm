@@ -1,40 +1,42 @@
-// QLearning.h
 #pragma once
-#include <vector>
-#include <deque>
+/**
+ * @file      QLearning.h
+ * @brief     Plain Q-table, trained while it plays.
+ *            378 states = distance(3) x opponent move(7) x health(3) x meter(3) x opponent airborne(2).
+ */
 #include <random>
-#include "Snapshot.h"
-#include "Action.h"
+#include <vector>
 
-class QLearning {
+#include "Brain.h"
+
+class QLearning : public Brain {
 public:
-    // distance(3) x oppMove(7) x health(3) x meter(3) x oppAirborne(2)
-    static constexpr int NUM_STATES = 3 * 7 * 3 * 3 * 2;
+    static constexpr int N_STATES = 3 * 7 * 3 * 3 * 2;
+    static constexpr double HP_BAND = 0.15;   // compared in double
 
-    explicit QLearning(const std::vector<Action>& actions, unsigned seed = 54321);
+    explicit QLearning(int nActions, unsigned seed = 0);
 
-    void decide(const Snapshot& s, bool airEscapeOnly, float rewardSinceLast, std::deque<Token>& out);
-    void onInterrupted();                    // nothing to clear: the damage taken arrives as the next reward
-    void onTrialEnd(float winLossReward);    // terminal update, then clear last state/action
+    static int stateIndex(const Snapshot& s);
 
-    void setTraining(bool on) { m_training = on; }
-    const std::vector<float>& table() const { return m_q; }
-    void loadTable(const std::vector<float>& t) { if (t.size() == m_q.size()) m_q = t; }
+    std::string name() const override { return "qlearning"; }
+    void beginTrial(bool evalMode) override { m_eval = evalMode; m_prevState = -1; m_prevAction = -1; }
+    int decide(const Snapshot& s, const Features& f, const std::vector<bool>& legal, float reward) override;
+    void endTrial(const TrialResult& r) override;
+    std::string status() const override;
+    nlohmann::json toJson() const override;
+    void loadJson(const nlohmann::json& d) override;
 
-    float epsilon = 0.3f;          // exploration chance, decays over time
-    float alpha = 0.1f;            // learning rate
-    float gamma = 0.9f;            // discount
-    float epsilonMin = 0.05f;
-    float epsilonDecay = 0.9995f;  // multiplied in after each decision
+    float epsilon() const { return m_eps; }
+    int episodes() const { return m_episodes; }
 
 private:
-    const std::vector<Action>& m_actions;
-    std::vector<float> m_q;        // m_q[state * numActions + action]
-    int m_lastState = -1, m_lastAction = -1;
-    bool m_training = true;
+    int m_nActions;
     std::mt19937 m_rng;
+    std::vector<float> m_q;            // m_q[state * nActions + action]
+    float m_eps = cfg::Q_EPS_START;
+    int m_episodes = 0;
+    int m_prevState = -1, m_prevAction = -1;
+    bool m_eval = false;
 
-    int   buildState(const Snapshot& s) const;
-    float& q(int s, int a) { return m_q[(size_t)s * m_actions.size() + a]; }
-    float  qv(int s, int a) const { return m_q[(size_t)s * m_actions.size() + a]; }
+    float& q(int s, int a) { return m_q[static_cast<size_t>(s) * m_nActions + a]; }
 };

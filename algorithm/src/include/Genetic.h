@@ -1,49 +1,45 @@
-// Genetic.h
 #pragma once
-#include <vector>
-#include <deque>
+/**
+ * @file      Genetic.h
+ * @brief     Genetic algorithm. Genome = one weight row per action;
+ *            score of an action = its row . features; the bot plays the best legal score.
+ *            Each individual plays GA_TRIALS matches and its fitness is their average.
+ */
 #include <random>
-#include "Snapshot.h"
-#include "Action.h"
+#include <vector>
 
-class Genetic {
+#include "Brain.h"
+
+class Genetic : public Brain {
 public:
-    static constexpr int NUM_FEATURES = 20;
-    static constexpr int POP_SIZE = 16;
-    static constexpr int TRIALS_PER_INDIVIDUAL = 3;
-    static constexpr int ELITES = 2;
-    static constexpr int TOURNAMENT_K = 3;
-    static constexpr float MUTATION_RATE = 0.05f;   // chance per weight
-    static constexpr float MUTATION_SIGMA = 0.2f;
+    Genetic(int nActions, int nFeatures = N_FEATURES, unsigned seed = 0);
 
-    explicit Genetic(const std::vector<Action>& actions, unsigned seed = 12345);
-
-    // Called when FrameInput.needAction is true.
-    void decide(const Snapshot& s, bool airEscapeOnly, std::deque<Token>& out);
-    // Called when FrameInput.trialEnded is true.
-    void onTrialEnd(float fitness);
-
-    // Training off: always play the best genome found so far.
-    void setTraining(bool on) { m_training = on; }
-    const std::vector<float>& bestGenome() const { return m_best; }
-    void loadBest(const std::vector<float>& g) { if (g.size() == m_best.size()) { m_best = g; m_hasBest = true; } }
+    std::string name() const override { return "genetic"; }
+    void beginTrial(bool evalMode) override { m_eval = evalMode; }
+    int decide(const Snapshot& s, const Features& f, const std::vector<bool>& legal, float reward) override;
+    void endTrial(const TrialResult& r) override;
+    std::string status() const override;
+    nlohmann::json toJson() const override;
+    void loadJson(const nlohmann::json& d) override;
 
     int generation() const { return m_generation; }
-    int individual() const { return m_current; }
 
 private:
-    struct Individual { std::vector<float> genome; float fitnessSum = 0.0f; int trials = 0; float fitness() const { return trials ? fitnessSum / trials : 0.0f; } };
+    using Genome = std::vector<float>;            // nActions * nFeatures, row per action
 
-    const std::vector<Action>& m_actions;
-    std::vector<Individual> m_pop;
-    std::vector<float> m_best;   // best averaged genome seen so far (sized like a genome)
-    float m_bestFitness = -1.0f;
-    bool  m_hasBest = false, m_training = true;
-    int   m_current = 0, m_generation = 0;
+    int m_nActions, m_nFeatures;
     std::mt19937 m_rng;
+    std::vector<Genome> m_pop;
+    int m_generation = 0;
+    int m_idx = 0;                     // individual being tested
+    std::vector<float> m_scores;       // fitness of this individual's matches so far
+    std::vector<float> m_avg;          // averaged fitness of the finished individuals
+    Genome m_best;                     // winner of the last finished generation
+    float m_bestFit = 0.0f;
+    std::vector<std::array<float, 4>> m_history;   // generation, best, mean, worst
+    bool m_eval = false;
 
-    void buildFeatures(const Snapshot& s, float* f) const;
-    const std::vector<float>& activeGenome() const;
-    void nextGeneration();
-    int  tournament();
+    Genome randomGenome();
+    const Genome& tournament();
+    void evolve();
 };

@@ -1,42 +1,71 @@
-// Persist.cpp
+/**
+ * @file      Persist.cpp
+ * @brief     See Persist.h.
+ */
 #include "include/Persist.h"
+
+#include <cstdio>
+#include <filesystem>
 #include <fstream>
-#include "include/json.hpp"
+
 using json = nlohmann::json;
+namespace fs = std::filesystem;
 
-std::vector<std::string> actionNames(const std::vector<Action>& actions)
+std::string finalPath(const std::string& dir, const Brain& brain, const std::string& character)
 {
-    std::vector<std::string> n;
-    for (const auto& a : actions) n.push_back(a.name);
-    return n;
+    return (fs::path(dir) / (brain.name() + "_" + character + ".json")).string();
 }
 
-bool saveModel(const std::string& path, const std::string& type, const std::string& character,
-    const std::vector<Action>& actions, const std::vector<float>& data)
+std::string checkpointPath(const std::string& dir, const Brain& brain, const std::string& character)
 {
-    json j;
-    j["type"] = type;
-    j["character"] = character;
-    j["actions"] = actionNames(actions);
-    j["data"] = data;
-    std::ofstream f(path);
-    if (!f.is_open()) return false;
-    f << j.dump(1);
-    return true;
+    return (fs::path(dir) / (brain.name() + "_" + character + "_ckpt.json")).string();
 }
 
-bool loadModel(const std::string& path, const std::string& type, const std::string& character,
-    const std::vector<Action>& actions, std::vector<float>& data)
+bool saveBrain(const Brain& brain, const std::vector<Action>& actions,
+    const std::string& character, const std::string& path)
+{
+    json blob;
+    blob["format"] = 1;
+    blob["algorithm"] = brain.name();
+    blob["character"] = character;
+    blob["actions"] = actionNames(actions);
+    blob["data"] = brain.toJson();
+
+    std::error_code ec;
+    fs::path target(path);
+    if (target.has_parent_path()) fs::create_directories(target.parent_path(), ec);
+    fs::path tmp = target;
+    tmp.replace_extension(".tmp");
+    {
+        std::ofstream f(tmp);
+        if (!f.is_open()) return false;
+        f << blob.dump();
+        if (!f.good()) return false;
+    }
+    fs::rename(tmp, target, ec);          // replaces an existing file
+    if (ec) {
+        fs::remove(target, ec);
+        fs::rename(tmp, target, ec);
+    }
+    return !ec;
+}
+
+std::string loadBrain(Brain& brain, const std::vector<Action>& actions,
+    const std::string& character, const std::string& path)
 {
     std::ifstream f(path);
-    if (!f.is_open()) return false;
-    json j;
-    try { f >> j; }
-    catch (...) { return false; }
-    if (j.value("type", "") != type) return false;
-    if (j.value("character", "") != character) return false;
-    if (!j.contains("actions") || j["actions"].get<std::vector<std::string>>() != actionNames(actions)) return false;
-    if (!j.contains("data") || !j["data"].is_array()) return false;
-    data = j["data"].get<std::vector<float>>();
-    return true;
+    if (!f.is_open()) return "no file at " + path;
+    json blob;
+    try { f >> blob; }
+    catch (const std::exception& e) { return std::string("not valid JSON: ") + e.what(); }
+
+    if (blob.value("algorithm", "") != brain.name())
+        return "file is for " + blob.value("algorithm", std::string("?")) + ", not " + brain.name();
+    if (blob.value("character", "") != character)
+        return "file is for character " + blob.value("character", std::string("?"));
+    if (!blob.contains("actions") || blob["actions"].get<std::vector<std::string>>() != actionNames(actions))
+        return "the action list changed since this file was saved";
+    try { brain.loadJson(blob.at("data")); }
+    catch (const std::exception& e) { return e.what(); }
+    return "";
 }

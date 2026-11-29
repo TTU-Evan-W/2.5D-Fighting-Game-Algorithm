@@ -104,6 +104,9 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
     "algorithm/src/include/*.hpp"
     "algorithm/src/python/*.py"
 )
+foreach(f ${SOURCES})
+    message(STATUS "src: ${f}")
+endforeach()
 qt_add_executable(FightingGameSimulator
     ${SOURCES}
 )

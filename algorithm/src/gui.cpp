@@ -53,6 +53,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     gamepadHandler.start();
 
+    loadStandardMappings(JSON_DIR "/standard_mappings.json");
+
     updateAlgorithmStatus();
 
     statusBar()->showMessage("Ready.");
@@ -588,8 +590,7 @@ QWidget *MainWindow::createAlgorithmGroup()
 
             // AlgorithmCore alg_core("gamepad", pid, selectedGameEnum, selectedAlgorithm, false);   <- function call not working
 
-            GamepadHandler gamepad_handler;
-            gamepad_handler.start();
+            
 
         }
         else {
@@ -635,6 +636,9 @@ void MainWindow::setAlgorithmRunning()
         std::memory_order_release
     );
 
+    player1MoveMap = loadCharacterMoves(std::string(JSON_DIR) + "/" + characterSelector1->currentText().toStdString() + ".json");
+    player2MoveMap = loadCharacterMoves(std::string(JSON_DIR) + "/" + characterSelector2->currentText().toStdString() + ".json");
+
     isTraining = false;
 
     bool manualChosen = false;
@@ -672,11 +676,20 @@ void MainWindow::setAlgorithmRunning()
     }
     else 
     {
-    // gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
-    //     algorithmHandler = std::make_unique<AlgorithmCore>(
-    //         gamepadHandler, /*insert PID variable*/, /*insert program name string variable*/,
-    //         isPlayer1, isPlayer1 ? player1MoveMap : player2MoveMap, 
-    //         isPlayer1 ? player2MoveMap : player1MoveMap);
+        std::string programName = gameSelector->currentText() == "Injustice 2" ? "Injustice2.exe" : "MK11.exe";
+        int pID = GameProcess::FindPID(programName == "Injustice2.exe" ? Game::INJUSTICE_2 : Game::MORTAL_KOMBAT_11);
+        // gamepad, pid, program name, chosen alg, bot is p1, bot map, enemy map, training boolean
+        algorithmHandler = std::make_unique<AlgorithmCore>(
+            gamepadHandler, 
+            pID, 
+            programName,
+            algorithmChosen,
+            isPlayer1, isPlayer1 ? player1MoveMap : player2MoveMap, 
+            isPlayer1 ? player2MoveMap : player1MoveMap,
+            isTraining);
+
+        std::cout << "starting core: pid " << pID << ", ready " << algorithmHandler->isReady() << std::endl;
+        algorithmHandler.get()->run();
     }
 }
 
@@ -693,7 +706,7 @@ void MainWindow::setAlgorithmStopped()
     );
 
     // Stop Algorithm Handler
-    if (algorithmHandler)
+    if (algorithmHandler && algorithmHandler.get()->isRunning())
         algorithmHandler.get()->stop();
     algorithmHandler.reset();
 

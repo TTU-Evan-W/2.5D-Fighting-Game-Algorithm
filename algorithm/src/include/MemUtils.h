@@ -224,6 +224,7 @@ struct IJ2_PlayerInfoData {
     char pad_02D4[0x60];           // Distance between 0x60 => 0x334 - 0x2D4 = 0x60
     float meter;           // 0x334 -> 0.25 is one bar full, 0.5 is two bars full, 0.75 is three bars full, 1.0 is all bars full (SM available)
 };
+#pragma pack(pop) // Restore default packing
 
 struct IJ2_MapPlayers {
     IJ2_GameInfoData gameInfo;
@@ -231,8 +232,11 @@ struct IJ2_MapPlayers {
     IJ2_PlayerInfoData p1Info;
     IJ2_PlayerEntity p2;
     IJ2_PlayerInfoData p2Info;
+
+    std::string p1SpecialMoveName;
+    std::string p2SpecialMoveName;
 };
-#pragma pack(pop) // Restore default packing
+
 
 
 
