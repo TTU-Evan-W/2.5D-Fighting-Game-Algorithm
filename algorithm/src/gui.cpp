@@ -127,7 +127,7 @@ void MainWindow::createUI()
 
 QWidget *MainWindow::createGameGroup()
 {
-    QGroupBox *group = new QGroupBox("Game and CHaracter Selection");
+    QGroupBox *group = new QGroupBox("Game and Character Selection");
     QHBoxLayout *layout = new QHBoxLayout(group);
 
     // Game selector

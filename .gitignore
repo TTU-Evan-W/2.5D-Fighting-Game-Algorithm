@@ -27,6 +27,11 @@ cpp_libraries
 
 # Python cache junk
 __pycache__/
+__pycache__
+controller.cpython-*.pyc
+controller.cpython-314.pyc
+controller.cpython-39.pyc
+algorithm/src/python/pycache/
 
 # Visual studio device-specific configuration file
 CMakePresets.json 
