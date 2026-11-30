@@ -2,7 +2,7 @@
 /**
  * @file      Trainer.h
  * @brief     (Header only, so no new .cpp to add to the build.)
- *            The match loop shared by all three algorithms (same as trainer.py): reset with SHARE,
+ *            The match loop shared by all three algorithms: reset with SHARE,
  *            play one match deciding whenever the bot is free, score it, hand the result to the
  *            brain, autosave while training. AlgorithmCore runs it on its worker thread.
  *            The game and the pad sit behind two small interfaces so the loop can be tested
@@ -66,6 +66,7 @@ private:
     std::string m_character, m_modelDir;
     const std::atomic<bool>& m_running;
     int m_matches = 0;
+    bool m_useShare = true;   // training: reset practice mode with SHARE; playing: wait for the game's next round
 
     bool resetMatch();                                    // false when stopped
     std::optional<TrialResult> runTrial(bool evalMode);   // nullopt when stopped mid-match
@@ -74,7 +75,7 @@ private:
 };
 
 // ==========================================
-// Implementation (same as trainer.py)
+// Implementation
 // ==========================================
 
 using TrainerClock = std::chrono::steady_clock;
@@ -106,11 +107,27 @@ inline Trainer::Trainer(GameReader& reader, GamePad& pad, Brain& brain, const st
     , m_builder(oppMoves)
     , m_player([&pad](uint64_t mask) { pad.apply(mask); })
     , m_character(std::move(character)), m_modelDir(std::move(modelDir)), m_running(running)
-{}
+{
+}
 
 inline bool Trainer::resetMatch()
 {
     m_player.load({});
+    if (!m_useShare) {
+        // Not training (e.g. versus mode): never press SHARE. Play whenever the game says the
+        // fighters can act (canFightersAct from the match type flags), mid-round included.
+        // Both health bars above 0 keeps a KO frame from starting an empty round.
+        m_pad.releaseAll();
+        bool told = false;
+        while (m_running.load()) {
+            RawState raw;
+            if (m_reader.read(raw) && raw.canAct && raw.me.health > 0.0f && raw.opp.health > 0.0f)
+                return true;
+            if (!told) { std::cout << "Waiting until the fighters can act..." << std::endl; told = true; }
+            trainerSleep(0.05);
+        }
+        return false;
+    }
     bool everRead = false;
     RawState last;
     for (int attempt = 0; attempt < 2; ++attempt) {
@@ -205,7 +222,10 @@ inline std::optional<TrialResult> Trainer::runTrial(bool evalMode)
         prevOpp = oppHp;
         elapsed = static_cast<int>(raw.frame - start);
         if (meHp <= 0.0f || oppHp <= 0.0f) break;
-        if (elapsed >= cfg::TRIAL_FRAME_CAP || static_cast<int>(raw.frame - lastChange) >= cfg::STALL_FRAMES) break;
+        // The 60 s cap and 15 s stall guard only apply in practice training; in versus the round
+        // timer ends the round, and ending early would leave the bot idle until the next round.
+        if (m_useShare && (elapsed >= cfg::TRIAL_FRAME_CAP ||
+            static_cast<int>(raw.frame - lastChange) >= cfg::STALL_FRAMES)) break;
 
         Snapshot snap = m_builder.build(raw);
         attackFrames = raw.me.attacking ? attackFrames + 1 : 0;
@@ -292,6 +312,7 @@ inline void Trainer::save(bool final)
 inline std::string Trainer::run(bool training)
 {
     const bool learn = training && m_brain.learns();
+    m_useShare = training;   // only training resets with SHARE (practice mode); playing works in versus too
     if (m_brain.learns()) {
         // training resumes from the checkpoint first; playing uses the final model first
         std::vector<std::string> order = { finalPath(m_modelDir, m_brain, m_character),
@@ -311,9 +332,6 @@ inline std::string Trainer::run(bool training)
     }
     std::cout << m_actions.size() << " actions, " << (learn ? "training " : "playing ")
         << m_brain.name() << std::endl;
-
-    //std::cout << "Click into the game window now, starting in 5 seconds..." << std::endl;
-    //for (int i = 0; i < 50 && m_running.load(); ++i) trainerSleep(0.1);
 
     std::string error;
     try {

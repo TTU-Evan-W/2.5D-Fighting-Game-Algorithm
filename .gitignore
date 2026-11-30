@@ -30,3 +30,4 @@ __pycache__/
 
 # Visual studio device-specific configuration file
 CMakePresets.json 
+CMakeUserPresets.json
