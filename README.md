@@ -138,10 +138,8 @@ Once the prerequisites are satisfied:
 <b> 2. Build </b>
 
 Powershell method:
-1. `cd` into project root folder
-2. run `cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release`
-3. run `cmake --build build`
-- <i> If the project fails to build, re-run the setup_windows.ps1 script and then try the cmake commands again. </i>
+1. `cd` into project root folder (if not already)
+2. Run the build_windows.ps1 script: `powershell -ExecutionPolicy Bypass -File .\scripts\build_windows.ps1`
 
 VSCode method:
 1. Open VSCode
