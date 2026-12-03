@@ -52,6 +52,13 @@ if (!(Test-Path "$QtInstall\bin\qmake.exe")) {
 }
 
 # ----------------------------------
+# Install python vgamepad
+# ----------------------------------
+
+Write-Host "Installing python vgamepad module"
+py -m pip install vgamepad
+
+# ----------------------------------
 # Install MinGW-w64 13.1.0
 # ----------------------------------
 
@@ -72,6 +79,12 @@ if (!(Test-Path "$MinGWInstall\bin\g++.exe")) {
 } else {
     Write-Host "MinGW-w64 already installed."
 }
+
+# ---------------------------------
+# Set g++ path environment variable
+# ---------------------------------
+Write-Host "Adding g++ path environment variable to current shell"
+$env:PATH = "$PWD\.dependencies\Qt\Tools\mingw1310_64\bin;$PWD\.dependencies\Qt\6.10.0\mingw_64\bin;$env:PATH"
 
 # ----------------------------------
 # Verify installation

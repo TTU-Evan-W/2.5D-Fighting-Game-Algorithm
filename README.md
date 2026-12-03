@@ -134,9 +134,14 @@ Prerequisites:
 Once the prerequisites are satisfied:
 1. Open powershell and `cd` into the root directory of this project
 2. Run this powershell script: `powershell -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1`
-3. In the same powershell window, install the vgamepad python library: `pip install vgamepad`
 
 <b> 2. Build </b>
+
+Powershell method:
+1. `cd` into project root folder
+2. run `cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release`
+3. run `cmake --build build`
+- <i> If the project fails to build, re-run the setup_windows.ps1 script and then try the cmake commands again. </i>
 
 VSCode method:
 1. Open VSCode
@@ -148,19 +153,15 @@ VSCode method:
 7. Select the GCC 13.1.0-x86-64-w64-mingw32 (should have a file path to the right that includes '.dependencies' in the file path)
 8. Click the play button at the bottom left of the VSCode window. This will compile and run the project
 
-Powershell method:
-1. `cd` into project root folder
-2. run `cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release`
-3. run `cmake --build build`
-
 <b> 3. Run </b>
+
+Powershell method:
+- Run: `.\build\FightingGameSimulator.exe`
 
 VSCode method:
 
 - Click the play button at the bottom left of the VSCode window.
 
-Powershell method:
-- Run: `.\build\FightingGameSimulator.exe`
 ---
 **Generative AI Statement:**
 
