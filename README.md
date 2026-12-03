@@ -150,7 +150,7 @@ VSCode method:
 
 Powershell method:
 1. `cd` into project root folder
-2. run `cmake -B build`
+2. run `cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release`
 3. run `cmake --build build`
 
 <b> 3. Run </b>
